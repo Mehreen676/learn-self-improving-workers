@@ -171,6 +171,16 @@ This bootcamp, **Build and Sell Self Improving AI Workers**, teaches you to buil
 - **A book beside it.** The bootcamp is the hands-on companion to chapters 21 to 31 of [The AI Agent Factory](https://agentfactory.panaversity.org/). The book explains; the bootcamp is where you build.
 - **Proof, not attendance.** Each step is graded on the code you commit, a real run with its record and trace, the step's tests and, from step 8, its eval report. You record short defences at six milestones, build a capstone, and prepare for **CCDV-F** and **PCDV-F**.
 
+## How you learn: Read, Build, Defend
+
+This bootcamp is taught with the **Panaversity AI Learning Framework (PALF): Read, Build, Defend**:
+
+- **Read** the book at home, before class, for understanding.
+- **Build** the step in class and at home, in your own fork, for skill.
+- **Defend** your work, through design calls made with AI closed, project defences, AI-free challenges and grading against a public rubric, for proof.
+
+That is why the classes follow the steps, not the book's chapters. The reading moves home, and class time goes to building, where the instructor helps most. Come to class having read, or you will spend it catching up instead of building. [The Panaversity AI Learning Framework](ai-learning-framework.md) explains each stage for this bootcamp.
+
 ## Our philosophy: learn by doing
 
 You can't learn to drive by reading about driving; you learn by driving. Building with AI is the same: the book gives you the concepts, but the skill of directing an AI to build a worker, and judging whether what the worker did is right, comes only from doing it.
@@ -247,14 +257,14 @@ Your work stays in your own fork. Never open a pull request to the bootcamp's re
 - **In class, you build.** You plan the step with Claude in your own thread, read the plan, build it, run the worker and read its trace. The instructor shows how to check: read the stop reason, follow a run through its spans, run the golden set, read the ledger, and act as another company.
 - **Peer check: try to break a classmate's worker.** You swap seats: read your classmate's trace and `run.md`, try a run for another company, try an action that should need approval, and read their diff. Tell them what you found before they commit.
 - **The class works through a few practice questions together.** The instructor picks homework questions that students find hard and explains the deciding clue in each.
-- **Every class ends with a commit.** Nobody leaves until the work done in class is checked, committed and pushed in GitHub Desktop. Each finished step is tagged `step-NN-done`.
+- **Every class ends with a check and a commit.** Before the class ends, check, commit and push the work done in class in GitHub Desktop where you can. If you need more time, agree a completion plan with your instructor. Each finished step is tagged `step-NN-done`.
 - **The rest is done at home:** what the class didn't finish, the run evidence, the step's practice questions without AI, the reflection in `NOTES.md`, and the reading for the next class.
 - **Help fades as your skill grows.** In classes 1 to 3 the instructor runs the first prompt of each step and reviews the plan with you on the projector. In classes 4 to 9 you run the prompts and the instructor reviews your plans. In classes 10 to 18 you challenge and adapt the prompts, and in classes 19 and 20 you work on your own, from a brief.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/class-rhythm-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/class-rhythm-light.png">
-  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, write your design call and commit it, plan the step with Claude, build it, run the worker and read its trace, and let a classmate try to break it; nobody leaves until the work is committed and pushed; after class, finish the step, save the run evidence, answer the practice questions without AI and write the reflection. The instructor's help fades: shown prompts in classes 1 to 3, your own runs in 4 to 9, adapted prompts in 10 to 18, on your own in 19 and 20." width="100%">
+  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, write your design call and commit it, plan the step with Claude, build it, run the worker and read its trace, and let a classmate try to break it; the class ends with a check, a commit and a push, or an agreed completion plan; after class, finish the step, save the run evidence, answer the practice questions without AI and write the reflection. The instructor's help fades: shown prompts in classes 1 to 3, your own runs in 4 to 9, adapted prompts in 10 to 18, on your own in 19 and 20." width="100%">
 </picture>
 
 **Work in each class.** The class length is left open, but the total work is not. These are the bootcamp's own estimates for a learner who finished Part I, working with Claude Code, including the reading, in class and at home together. Nobody has measured them in class yet, so record your own hours in `NOTES.md`.

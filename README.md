@@ -61,6 +61,10 @@ In every step you set your own goal, make the AI explain its work instead of jus
 
 In this bootcamp, Claude writes most of the code, but it doesn't make your decisions. From step 3 you draw the worker's shape yourself in `ARCHITECTURE.md`, and Claude follows it. Some rules are **rails**, fixed because breaking them hurts a client (the company always comes from the sign-in, money never moves without a person's approval). The stack and names are **defaults** you may change with a reason. And every step has at least one **design call** that is yours: you write your options and your choice first, then Claude challenges it, and you decide. Every step's `NOTES.md` keeps a Decisions table that says who decided what. **[Be the architect, not Claude's orchestrator](docs/design-calls.md)** explains how, and how it is graded.
 
+## How you learn: Read, Build, Defend
+
+This bootcamp is taught with the **[Panaversity AI Learning Framework (PALF): Read, Build, Defend](docs/ai-learning-framework.md)**, the way the book and every Panaversity program work together. **Read** the book at home, for understanding. **Build** each step in your own fork, in a class or on your own, for skill. **Defend** your work, through design calls made with AI closed, project defences, AI-free challenges and grading against a public rubric, for proof that someone else can check. Classes follow the steps, not the book's chapters: you read before class, and class time goes to building, with the instructor beside you. Competence first; the certificate follows.
+
 ## Required entrepreneurial reading
 
 Every Panaversity bootcamp asks you to read **[Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/)**, four short pages in *The AI Agent Factory*, before you graduate. It explains AI-native services firms, which do a business service with AI Workers and sell the finished work instead of software. It shows how they are changing whole industries, and how graduates of the three bootcamps can start one: which service to pick, how to price the result, a 90-day plan, a worked example of the numbers and the risks.
