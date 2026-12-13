@@ -17,6 +17,14 @@ This bootcamp is the hands-on companion to the book [The AI Agent Factory, Secon
 
 > **🎓 Taking this bootcamp in a class? Start with the [Student Guide](docs/student-guide.md).** It explains how the classes work and, for each of the 20 classes, what you will be able to do, what you build, what happens in class and at home, and what to read before the next class.
 
+## The big idea: outcome as a service
+
+Clients don't want to be in the software business. They want the work done. In a [short keynote](https://www.facebook.com/share/v/1FLUJtzSXp/) in December 2026, the innovation strategist Shawn Kanungo argued that "SaaS is dead," that customers want to pay for "outcomes," and that "Prompting is dead. Ambient AI, an AI that's always on in the background is gonna be the future." That is one speaker's view, not proof, but *The AI Agent Factory* makes [outcome as a service](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/#outcome-as-a-service-the-theme-of-this-book) its main theme, and this bootcamp is where you build it.
+
+Stockroom's AP desk worker is an ambient worker sold by the outcome. From step 7 it wakes on schedules and webhooks instead of waiting for a prompt, in step 20 it becomes always on, and in step 23 Stockroom prices it per supplier invoice closed, not per seat. The bootcamp also teaches what the slogans leave out. An always-on worker still runs on a job definition a person wrote. Money never moves without a person's approval. Someone answers for every closed invoice. And the software doesn't disappear: it becomes the rails the worker uses, such as your MCP server, Neon and Stripe.
+
+> **AI Workers are the means. Trusted outcomes are the value. Human accountability is the foundation.**
+
 ## Why this bootcamp
 
 - **A hands-on way of learning.** You read the concepts in the book, then build them into one real worker, one small step at a time. By the end, everything you know, you have built yourself.

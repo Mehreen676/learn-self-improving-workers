@@ -150,6 +150,14 @@ The 20 classes take you through the README's seven milestones, so you can show s
 
 # Part 1: The bootcamp and how classes work
 
+## The big idea: outcome as a service
+
+Clients don't pay for software. They pay for work that is done, and done right. In a [short keynote](https://www.facebook.com/share/v/1FLUJtzSXp/) in December 2026, the innovation strategist Shawn Kanungo put it this way: "SaaS is dead," and "long live outcome as a service." It is one speaker's view, not proof, but it is the economic theme of *The AI Agent Factory* and of this bootcamp. The book's [outcome as a service](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/#outcome-as-a-service-the-theme-of-this-book) section makes the full case.
+
+> **AI Workers are the means. Trusted outcomes are the value. Human accountability is the foundation.**
+
+In this bootcamp you build an ambient worker sold by the outcome. Stockroom's AP desk worker wakes on schedules and webhooks (step 7), becomes always on (step 20) and is priced per supplier invoice closed (step 23), not per seat. Always on never means unwatched: it runs on a job definition you wrote, money never moves without a person's approval, and someone answers for every closed invoice.
+
 ## What a bootcamp is
 
 A bootcamp is a hands-on training program in which you learn a practical skill by doing real work, step by step, instead of listening to lectures. A course teaches you *about* a subject; a bootcamp makes you *able to do* it, and asks you to prove it with work you built.

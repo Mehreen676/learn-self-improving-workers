@@ -22,6 +22,8 @@ Stockroom doesn't sell seats of software here. It sells closed supplier invoices
 
 Selling the work changes what you are responsible for. A software seat is paid for whether or not it helps. A closed invoice is paid for only if it was closed, and closed correctly. So the meter must count from the record of the work, not from the model's claims, and the price must cover the mistakes you agree to put right.
 
+**Outcome as a service, in code.** Customers, in Shawn Kanungo's words, want to pay for "outcomes," and "you can charge way more for outcomes than software" ([Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/#outcome-as-a-service-the-theme-of-this-book)). A price per closed invoice makes that idea exact, and your definition of one closed invoice is the book's [outcome contract](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/#the-outcome-contract): the defined result, its acceptance criteria, the evidence, who answers for mistakes, and the margin. The credit for invoices done wrong is the other half: an outcome you charge for is an outcome you answer for.
+
 ## Why this technology in an AI Worker: outcome metering from the case record
 
 - **What it is.** A count of finished outcomes (closed invoices) per company, taken from the action ledger and the case record, and reported to Stripe as usage.

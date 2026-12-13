@@ -22,6 +22,8 @@ The worker now learns, but it still mostly wakes at 7 a.m. A worker that holds a
 
 Everything since step 1 has been a part. This step is the whole that a client buys: a worker with a job, that is reachable all day, remembers, improves under a gate, and never acts twice. It is also where you find out whether the parts fit, because events arrive out of order, answers come while a run is still working, and two runs want the same invoice.
 
+**Ambient, not unwatched.** A client can't depend on a worker that has to be prompted every morning. Here it becomes [ambient](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/#outcome-as-a-service-the-theme-of-this-book): "always on in the background," in Shawn Kanungo's phrase. What makes it safe to sell is everything you build around the loop here: the job definition, one writer per case, actions that never happen twice, and escalations that a person answers.
+
 ## Why this technology in an AI Worker: a Durable Object per case
 
 - **What it is.** A Cloudflare Durable Object named from the company and the case (`org:<orgId>:case:<invoiceId>`), which holds a lease so only one run works on that case at a time, and an alarm for its next follow-up.
