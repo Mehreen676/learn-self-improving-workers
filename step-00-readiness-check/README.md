@@ -4,6 +4,8 @@ Before you build a worker, check that you have the six things every later step a
 
 > 🏬 **Stockroom's ask:** Stockroom is about to sell its first service: closed supplier invoices for its customers, done by an AI Worker. Before it lets you build a worker that moves money, it wants proof that your set-up is safe and your spending is capped.
 
+> 🎓 **In a class?** This step is part of **class 1 of 20**, with step 01. Open the [class 1 workspace](../docs/classes/class-01.md) for the day's plan and prompts. In class: instructions 1 and 2. At home: the six checks, instructions 3 and 4. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 ## How it works
 
 1. **Set up.** Fork and clone this repo, and set up your Claude project ([Build it with Claude Code](#build-it-with-claude-code), instructions 1 and 2).
@@ -92,10 +94,10 @@ Your fork, cloned and added to a Claude project; a Console workspace with a spen
 
 **1. Fork and clone.** Fork [panaversity/learn-self-improving-workers](https://github.com/panaversity/learn-self-improving-workers), then clone your fork in GitHub Desktop (**File → Clone Repository**), choosing **For my own purposes**.
 
-**2. Make your Claude project.** Create a project in the Claude app, add your local `learn-self-improving-workers` folder and your GitHub fork, and put this in its instructions: *"Work in my local clone of learn-self-improving-workers. Read AGENTS.md first. Never commit or push: I review, commit and push in GitHub Desktop."* Start a new thread for Step 00.
+**2. Make your Claude project.** Create a project in the Claude app, add your local `learn-self-improving-workers` folder and your GitHub fork, and put this in its instructions: *"Work in my local clone of learn-self-improving-workers. Read AGENTS.md first. Never commit or push: I review, commit and push in GitHub Desktop."* Then add the bootcamp's own two skills to your Claude account: upload the zips in [`skills/`](../skills/) under **Customize → Skills**: **work-checker**, which checks a step before you commit it, and **practice-questions**, which asks you each step's practice questions one at a time ([Your two bootcamp skills](../README.md#your-two-bootcamp-skills)). In **Settings → Capabilities**, allow network access for code with `agentfactory.panaversity.org` among the allowed domains, so the practice questions can read the book. Start a new thread for Step 00.
 
 ```text
-Read AGENTS.md and the README in step-00-readiness-check/. Then tell me which permissions and accounts you can use on this computer in this thread, and check that you can't run git push. Don't change any files yet.
+Read AGENTS.md and the README in step-00-readiness-check/. Then tell me which permissions and accounts you can use on this computer in this thread, and check that you can't run git push. Then tell me whether you can use the work-checker and practice-questions skills here, what each is for in one sentence, and run both self-tests. Don't change any files yet.
 ```
 
 **3. Record your results.**
@@ -113,6 +115,7 @@ Step 00 isn't graded, but your later steps build on it.
 - [ ] Your fork is cloned and added to a Claude project told never to commit or push
 - [ ] Your Part I fork has `step-07-done` or later, and its cross-tenant tests pass
 - [ ] Your Console workspace for the bootcamp has a spending limit, and no key is committed
+- [ ] The work-checker and practice-questions skills are on your Claude account, and both self-tests pass
 - [ ] `NOTES.md` records a result for each of the six checks
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-00-done` and pushed

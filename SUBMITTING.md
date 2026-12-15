@@ -69,7 +69,7 @@ Tags are final. To fix something after tagging, commit the fix and add a new tag
 
 ## 8. Submit your work
 
-You submit **once**, through the form, and your work is judged from your fork.
+If you study on your own, you submit **once**, at the end, through the form. If you take the bootcamp in a class ([the semester edition](docs/semester-edition.md)), you submit **after each milestone**: after classes 3, 6, 9, 13, 16, 19 and 20 you update your form response with the last step you completed, its portal URL and your latest defence link, and each step is still tagged `step-NN-done` and graded on its own. Either way, your work is judged from your fork. So push everything first, then fill in the form.
 
 **📝 Submission form:** the link will be added here before the first cohort starts.
 
@@ -111,7 +111,7 @@ A numerical score can't make up for missing evidence of your own judgment, of ve
 
 **Practice questions (steps 1 to 25):** each step ends with 10 to 14 questions in the CCDV-F 1.1 style. The grader checks that `NOTES.md` records your score and, for each miss, its domain and the book section you re-read. The score itself is never graded: an honest 5 of 10 with its misses followed up is worth more than a 10 nobody can explain.
 
-**Exam steps (26 to 28):** these prepare you for the CCDV-F exam and aren't graded out of 10. Each is **complete** when every item in its submission checklist is in your fork and its `step-NN-done` tag is pushed. They have no run evidence, no eval report and no defence. A step that contains a question from a sample exam or a mock (in a file, a note or a prompt you saved) is not complete: record only question numbers, domains and book sections.
+**Exam steps (26 to 28):** these prepare you for the CCDV-F exam and aren't graded out of 10. Each is **complete** when every item in its submission checklist is in your fork and its `step-NN-done` tag is pushed. They have no run evidence, no eval report and no defence. A step that contains a question from a sample exam or a mock (in a file, a note or a prompt you saved) is not complete: record only question numbers, domains and book sections. Sitting Mock A or Mock B in the practice-questions skill's timed mode, as step 28 allows, is not copying: the skill shows each question only during the timed sitting and gives no help until it ends. The book's sample exam is always sat without AI.
 
 ## 10. Defend your project
 

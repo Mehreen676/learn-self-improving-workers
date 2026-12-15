@@ -1,46 +1,48 @@
 # Build and Sell Self Improving AI Workers: Student Guide
 
-This guide is for students who take the bootcamp [Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II](../README.md) in a class with an instructor. It explains how the bootcamp and the classes work, then lists all 20 classes: what you will be able to do, what you build, what happens in class and at home, and what to read before the next class. You learn by building: in every class you add something real to one AI Worker for Stockroom, the bootcamp's client, run it, and prove from its trace and its tests what it really did.
+This guide is for students who take the bootcamp [Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II](../README.md) in a class with an instructor. It is your **start-of-semester page**: it explains how the bootcamp and the classes work, how to set up, the fast track, the free route, grading and the rules, then gives each of the 20 classes in short. Every week after that, you work from **[Your class, week by week](classes/README.md)** and the class's workspace. Two pages, two jobs. You learn by building: in every class you add something real to one AI Worker for Stockroom, the bootcamp's client, run it, and prove from its trace and its tests what it really did.
 
-## Start here
+## Start here: at the start of the semester
 
-You don't need to read this whole guide now. Do these five things, and come back to the guide one class at a time.
+You don't need to read this whole guide now. Do these six things before class 1, then work week by week from [Your class, week by week](classes/README.md).
 
-1. **Before class 1:** work through the checklist in [What you need](#what-you-need): your Part I fork at `step-07-done` or later, the accounts, and a decision about Claude Pro and API credit. Without them, read [The free route, step by step](#the-free-route-step-by-step). Then try [Step 00's six checks](../step-00-readiness-check) on your own: each has a short test, and the ones you pass need no reading.
-2. **Read [How every class works](#how-every-class-works)**, the one page that explains the rhythm of every class.
-3. **Find your next class** in [The 20 classes at a glance](#the-20-classes-at-a-glance) or the contents below and read only that class: what you will be able to do, what you build, and what happens in class and at home.
-4. **Before each class, do its reading.** It is listed at the end of the class before it. If you are short of time, read the lesson marked **If you read only one** first.
-5. **When you are stuck,** follow the steps in [If you get stuck or fall behind](#if-you-get-stuck-or-fall-behind): ask Claude in your thread, then your study buddy, then the instructor.
+1. **Check what you need:** the checklist in [What you need](#what-you-need): your Part I fork at `step-07-done` or later, the accounts, and a decision about Claude Pro and API credit. Without them, read [The free route, step by step](#the-free-route-step-by-step).
+2. **Try [Step 00's six checks](../step-00-readiness-check/README.md) on your own.** Each has a short test, and the ones you pass need no reading.
+3. **Read [How every class works](#how-every-class-works)**, the one section that explains the rhythm of every class, and ask your instructor whether you take the [normal track or the fast track](#normal-track-and-fast-track).
+4. **Get the two bootcamp skills ready** (Step 00, instruction 2): **work-checker**, which checks a step before you commit it, and **practice-questions**, which asks you each step's practice questions one at a time ([Your two bootcamp skills](../README.md#your-two-bootcamp-skills)).
+5. **Bookmark [Your class, week by week](classes/README.md).** Every class has a workspace there: the reading before class, the job, your design calls, a 3-hour plan, today's prompts copied from the steps, and the home work. The [semester edition](semester-edition.md) has the timetable and [your home work budget](semester-edition.md#your-home-work-budget).
+6. **Before class 1, read** the lessons under **Before class** on [class 1's workspace](classes/class-01.md). When you are stuck later, follow [If you get stuck or fall behind](#if-you-get-stuck-or-fall-behind): ask Claude in your thread, then your study buddy, then the instructor.
 
-**Every class, in one line:** read at home, then in class write your design call and commit it, plan the step with Claude, build it, run the worker and read its trace, let a classmate try to break it, and commit and push before you leave. At home, finish the step, save the run evidence, answer the practice questions without AI, and write your reflection in `NOTES.md`.
+**Every class, in one line:** read at home, then in class write your design call and commit it, plan the step with Claude, build it, run the worker and read its trace, let a classmate try to break it, and commit and push before you leave. At home, follow the workspace's home work: finish the step and save the run evidence, answer the practice questions on your own before you see each answer, write your reflection in `NOTES.md`, check the step with the work-checker skill, then tag and push.
 
 **Contents**
 
+- [Your class, week by week](classes/README.md) (every week)
 - [The 20 classes at a glance](#the-20-classes-at-a-glance)
 - [Part 1: The bootcamp and how classes work](#part-1-the-bootcamp-and-how-classes-work)
 - [How every class works](#how-every-class-works)
   - [Normal track and fast track](#normal-track-and-fast-track)
 - [Part 2: The 20 classes](#part-2-the-20-classes)
-  - [Class 1: Get set up and write the agent loop by hand](#class-1-get-set-up-and-write-the-agent-loop-by-hand)
-  - [Class 2: Stops, traces and the worker's hands](#class-2-stops-traces-and-the-workers-hands)
-  - [Class 3: The same worker on the Agent SDK](#class-3-the-same-worker-on-the-agent-sdk)
-  - [Class 4: A hosted worker with a budget on every run](#class-4-a-hosted-worker-with-a-budget-on-every-run)
-  - [Class 5: Three identities and a vault per person](#class-5-three-identities-and-a-vault-per-person)
-  - [Class 6: Schedules, webhooks and the outer loop](#class-6-schedules-webhooks-and-the-outer-loop)
-  - [Class 7: Measure the worker: golden sets and judges](#class-7-measure-the-worker-golden-sets-and-judges)
-  - [Class 8: Output you can trust, context that lasts](#class-8-output-you-can-trust-context-that-lasts)
-  - [Class 9: Workflows, agents and subagents](#class-9-workflows-agents-and-subagents)
-  - [Class 10: The action layer: governed actions on money](#class-10-the-action-layer-governed-actions-on-money)
-  - [Class 11: Guardrails and prompt injection](#class-11-guardrails-and-prompt-injection)
-  - [Class 12: Cost, releases and invoices as files](#class-12-cost-releases-and-invoices-as-files)
-  - [Class 13: Resilience and the production release](#class-13-resilience-and-the-production-release)
-  - [Class 14: Versioned memory and dreaming](#class-14-versioned-memory-and-dreaming)
-  - [Class 15: The promotion protocol: no untested lesson](#class-15-the-promotion-protocol-no-untested-lesson)
-  - [Class 16: The always-on worker](#class-16-the-always-on-worker)
-  - [Class 17: Check the work and run the service](#class-17-check-the-work-and-run-the-service)
-  - [Class 18: Price the outcome and run a pilot](#class-18-price-the-outcome-and-run-a-pilot)
-  - [Class 19: Capstone: a self-improving worker, sold as work](#class-19-capstone-a-self-improving-worker-sold-as-work)
-  - [Class 20: Get ready for CCDV-F](#class-20-get-ready-for-ccdv-f)
+  - [Class 1: Get set up and write the agent loop by hand](classes/class-01.md)
+  - [Class 2: Stops, traces and the worker's hands](classes/class-02.md)
+  - [Class 3: The same worker on the Agent SDK](classes/class-03.md)
+  - [Class 4: A hosted worker with a budget on every run](classes/class-04.md)
+  - [Class 5: Three identities and a vault per person](classes/class-05.md)
+  - [Class 6: Schedules, webhooks and the outer loop](classes/class-06.md)
+  - [Class 7: Measure the worker: golden sets and judges](classes/class-07.md)
+  - [Class 8: Output you can trust, context that lasts](classes/class-08.md)
+  - [Class 9: Workflows, agents and subagents](classes/class-09.md)
+  - [Class 10: The action layer: governed actions on money](classes/class-10.md)
+  - [Class 11: Guardrails and prompt injection](classes/class-11.md)
+  - [Class 12: Cost, releases and invoices as files](classes/class-12.md)
+  - [Class 13: Resilience and the production release](classes/class-13.md)
+  - [Class 14: Versioned memory and dreaming](classes/class-14.md)
+  - [Class 15: The promotion protocol: no untested lesson](classes/class-15.md)
+  - [Class 16: The always-on worker](classes/class-16.md)
+  - [Class 17: Check the work and run the service](classes/class-17.md)
+  - [Class 18: Price the outcome and run a pilot](classes/class-18.md)
+  - [Class 19: Capstone: a self-improving worker, sold as work](classes/class-19.md)
+  - [Class 20: Get ready for CCDV-F](classes/class-20.md)
 - [Part 3: Grading, help and rules](#part-3-grading-help-and-rules)
   - [Grading and submission](#grading-and-submission)
   - [If you get stuck or fall behind](#if-you-get-stuck-or-fall-behind)
@@ -50,32 +52,32 @@ You don't need to read this whole guide now. Do these five things, and come back
 
 ## The 20 classes at a glance
 
-One page to come back to each week. Each class's full section says what to do; this table says where you are.
+Where you are. Each class's workspace, linked below and from [Your class, week by week](classes/README.md), says what to do.
 
-| Class | Steps | You leave with | Also in this class |
-| --- | --- | --- | --- |
-| [1. Get set up and write the agent loop by hand](#class-1-get-set-up-and-write-the-agent-loop-by-hand) | 00, 01 | `step-00-done`, `step-01-done` pushed | — |
-| [2. Stops, traces and the worker's hands](#class-2-stops-traces-and-the-workers-hands) | 02, 03 | `step-02-done`, `step-03-done` pushed | client role-play |
-| [3. The same worker on the Agent SDK](#class-3-the-same-worker-on-the-agent-sdk) | 04 | `step-04-done` pushed | AI-free challenge, **defence** |
-| [4. A hosted worker with a budget on every run](#class-4-a-hosted-worker-with-a-budget-on-every-run) | 05 | `step-05-done` pushed | client role-play |
-| [5. Three identities and a vault per person](#class-5-three-identities-and-a-vault-per-person) | 06 | `step-06-done` pushed | — |
-| [6. Schedules, webhooks and the outer loop](#class-6-schedules-webhooks-and-the-outer-loop) | 07 | `step-07-done` pushed | AI-free challenge, **defence** |
-| [7. Measure the worker: golden sets and judges](#class-7-measure-the-worker-golden-sets-and-judges) | 08 | `step-08-done` pushed | client role-play |
-| [8. Output you can trust, context that lasts](#class-8-output-you-can-trust-context-that-lasts) | 09, 10 | `step-09-done`, `step-10-done` pushed | — |
-| [9. Workflows, agents and subagents](#class-9-workflows-agents-and-subagents) | 11 | `step-11-done` pushed | AI-free challenge, **defence** |
-| [10. The action layer: governed actions on money](#class-10-the-action-layer-governed-actions-on-money) | 12 | `step-12-done` pushed | client role-play |
-| [11. Guardrails and prompt injection](#class-11-guardrails-and-prompt-injection) | 13 | `step-13-done` pushed | — |
-| [12. Cost, releases and invoices as files](#class-12-cost-releases-and-invoices-as-files) | 14, 15 | `step-14-done`, `step-15-done` pushed | — |
-| [13. Resilience and the production release](#class-13-resilience-and-the-production-release) | 16 | `step-16-done` pushed | AI-free challenge, **defence** |
-| [14. Versioned memory and dreaming](#class-14-versioned-memory-and-dreaming) | 17, 18 | `step-17-done`, `step-18-done` pushed | — |
-| [15. The promotion protocol: no untested lesson](#class-15-the-promotion-protocol-no-untested-lesson) | 19 | `step-19-done` pushed | — |
-| [16. The always-on worker](#class-16-the-always-on-worker) | 20 | `step-20-done` pushed | AI-free challenge, **defence** |
-| [17. Check the work and run the service](#class-17-check-the-work-and-run-the-service) | 21, 22 | `step-21-done`, `step-22-done` pushed | client role-play |
-| [18. Price the outcome and run a pilot](#class-18-price-the-outcome-and-run-a-pilot) | 23, 24 | `step-23-done`, `step-24-done` pushed | client role-play |
-| [19. Capstone: a self-improving worker, sold as work](#class-19-capstone-a-self-improving-worker-sold-as-work) | 25 | `step-25-done` pushed | AI-free challenge, **defence**, two meetings or more |
-| [20. Get ready for CCDV-F](#class-20-get-ready-for-ccdv-f) | 26, 27, 28 | `step-26-done`, `step-27-done`, `step-28-done` pushed | two meetings or more |
+| Class | Steps | You leave with | Also in this class | Submit after it |
+| --- | --- | --- | --- | --- |
+| [1. Get set up and write the agent loop by hand](classes/class-01.md) | 00, 01 | `step-00-done`, `step-01-done` pushed | — |  |
+| [2. Stops, traces and the worker's hands](classes/class-02.md) | 02, 03 | `step-02-done`, `step-03-done` pushed | client role-play |  |
+| [3. The same worker on the Agent SDK](classes/class-03.md) | 04 | `step-04-done` pushed | AI-free challenge, **defence** | Milestone 1 |
+| [4. A hosted worker with a budget on every run](classes/class-04.md) | 05 | `step-05-done` pushed | client role-play |  |
+| [5. Three identities and a vault per person](classes/class-05.md) | 06 | `step-06-done` pushed | — |  |
+| [6. Schedules, webhooks and the outer loop](classes/class-06.md) | 07 | `step-07-done` pushed | AI-free challenge, **defence** | Milestone 2 |
+| [7. Measure the worker: golden sets and judges](classes/class-07.md) | 08 | `step-08-done` pushed | client role-play |  |
+| [8. Output you can trust, context that lasts](classes/class-08.md) | 09, 10 | `step-09-done`, `step-10-done` pushed | — |  |
+| [9. Workflows, agents and subagents](classes/class-09.md) | 11 | `step-11-done` pushed | AI-free challenge, **defence** | Milestone 3 |
+| [10. The action layer: governed actions on money](classes/class-10.md) | 12 | `step-12-done` pushed | client role-play |  |
+| [11. Guardrails and prompt injection](classes/class-11.md) | 13 | `step-13-done` pushed | — |  |
+| [12. Cost, releases and invoices as files](classes/class-12.md) | 14, 15 | `step-14-done`, `step-15-done` pushed | — |  |
+| [13. Resilience and the production release](classes/class-13.md) | 16 | `step-16-done` pushed | AI-free challenge, **defence** | Milestone 4 |
+| [14. Versioned memory and dreaming](classes/class-14.md) | 17, 18 | `step-17-done`, `step-18-done` pushed | — |  |
+| [15. The promotion protocol: no untested lesson](classes/class-15.md) | 19 | `step-19-done` pushed | — |  |
+| [16. The always-on worker](classes/class-16.md) | 20 | `step-20-done` pushed | AI-free challenge, **defence** | Milestone 5 |
+| [17. Check the work and run the service](classes/class-17.md) | 21, 22 | `step-21-done`, `step-22-done` pushed | client role-play |  |
+| [18. Price the outcome and run a pilot](classes/class-18.md) | 23, 24 | `step-23-done`, `step-24-done` pushed | client role-play |  |
+| [19. Capstone: a self-improving worker, sold as work](classes/class-19.md) | 25 | `step-25-done` pushed | AI-free challenge, **defence**, two meetings or more | Milestone 6 |
+| [20. Get ready for CCDV-F](classes/class-20.md) | 26, 27, 28 | `step-26-done`, `step-27-done`, `step-28-done` pushed | two meetings or more | Milestone 7 |
 
-Every class ends the same way: your work checked, committed and pushed in GitHub Desktop, and nothing moves on unpushed.
+Each class's name opens its workspace. Every class ends the same way: your work checked, committed and pushed in GitHub Desktop, and nothing moves on unpushed.
 
 ## What this class aims for
 
@@ -244,27 +246,29 @@ The top row is set up once, in class 1. The bottom row repeats for every step, a
 3. **Make the design call before any planning or building.** Copying the code in the step's first prompt decides nothing; everything after it does. So close every AI app, write at least two options and your choice in the Decisions table of `NOTES.md`, and commit it in GitHub Desktop (`step-NN: design call`) before you ask Claude to plan. Then let Claude challenge it; you decide.
 4. **Build it, prompt by prompt.** Paste the step's prompts in order, and read what Claude proposes before you approve it.
 5. **Check it yourself.** Run the worker, read its stop reason and its trace, run the tests, from step 6 the cross-tenant suite, and from step 8 the eval (`npm run eval`). Claude saying "it works" is not a check.
-6. **Save the run evidence.** `run.md` (one real run: trigger, company and person, tools called, stop reason, cost and request ids), `trace.png`, and from step 6 `portal.png`. Read every line for keys and real names before you commit them.
-7. **Read the diff, commit, tag and push.** In GitHub Desktop read every changed file, commit, then in **History** right-click the commit, choose **Create Tag…**, name it `step-NN-done`, and click **Push origin**.
+6. **Check it with the work-checker skill** in the step's thread (`Use the work-checker skill to check my step NN before I commit.`): code checks the files, `NOTES.md`, secrets and the bootcamp's rules, and runs your tests; Claude then gives you leads with quotes. It never fixes or grades your work.
+7. **Save the run evidence.** `run.md` (one real run: trigger, company and person, tools called, stop reason, cost and request ids), `trace.png`, and from step 6 `portal.png`. Read every line for keys and real names before you commit them.
+8. **Read the diff, commit, tag and push.** In GitHub Desktop read every changed file, commit, then in **History** right-click the commit, choose **Create Tag…**, name it `step-NN-done`, and click **Push origin**.
 
 Your work stays in your own fork. Never open a pull request to the bootcamp's repository; you submit through the form in [SUBMITTING.md](../SUBMITTING.md#8-submit-your-work).
 
 ## How every class works
 
-- **Read the book at home, before class.** The reading for each class is listed at the end of the class before it, under **Read before class N**. The links go to the steps' Learn first lessons in the book.
+- **Each class has a workspace.** [Your class, week by week](classes/README.md) links one page per class: the reading, the job, the new words, your design calls, a time plan for the 3 hours, every instruction and prompt for today copied word for word from the steps, the boxes to tick before you leave, and the home work with its exact prompts. Work down it in class; the steps stay the reference.
+- **Read the book at home, before class.** The reading for each class is at the top of its workspace, under **Before class: read in the book**, with the one lesson to read first if you are short of time. The links go to the steps' Learn first lessons in the book.
 - **Class opens with a recall and a short concept talk.** The instructor asks what you remember from last class, then spends 10 to 15 minutes on the new words and big ideas, with a Stockroom example. If you didn't read, a few **book catch-up** slides give you the minimum, but they are not enough to build the step well: read before you come.
 - **Your design call comes before Claude.** Before the build, you write your options and your choice for the step's design call, with every AI app closed, and commit it. Then Claude challenges it, and you decide. The grader checks that your choice was committed before the code that builds it. **Changing your mind is allowed, and often right.** If Claude's challenge or your own evidence changes your decision, don't rewrite the first entry: add a new dated row to the Decisions table saying what you changed, what made you change it, and who decided. A changed decision with a reason shows judgment; a silently rewritten one hides it.
 - **In class, you build.** You plan the step with Claude in your own thread, read the plan, build it, run the worker and read its trace. The instructor shows how to check: read the stop reason, follow a run through its spans, run the golden set, read the ledger, and act as another company.
 - **Peer check: try to break a classmate's worker.** You swap seats: read your classmate's trace and `run.md`, try a run for another company, try an action that should need approval, and read their diff. Tell them what you found before they commit.
-- **The class works through a few practice questions together.** The instructor picks homework questions that students find hard and explains the deciding clue in each.
-- **Every class ends with a check and a commit.** Before the class ends, check, commit and push the work done in class in GitHub Desktop where you can. If you need more time, agree a completion plan with your instructor. Each finished step is tagged `step-NN-done`.
-- **The rest is done at home:** what the class didn't finish, the run evidence, the step's practice questions without AI, the reflection in `NOTES.md`, and the reading for the next class.
+- **Practice questions are home work.** No class time goes to them. At home you answer each one on your own first; then the practice-questions skill marks it from the key, explains it and answers your questions.
+- **Every class ends with a check and a commit.** Before the class ends, ask the work-checker skill, in the step's thread, to check the step, then commit and push the work done in class in GitHub Desktop. If you need more time, agree a completion plan with your instructor. Each finished step is tagged `step-NN-done`.
+- **The rest is done at home,** as the workspace's **Home work after class N** lists it: what the class didn't finish, the run evidence, the step's practice questions (on your own first, then the skill), the reflection in `NOTES.md`, a check with the work-checker skill before you tag, and the reading for the next class. Plan about 5 to 8 hours a week on average ([your home work budget](semester-edition.md#your-home-work-budget)).
 - **Help fades as your skill grows.** In classes 1 to 3 the instructor runs the first prompt of each step and reviews the plan with you on the projector. In classes 4 to 9 you run the prompts and the instructor reviews your plans. In classes 10 to 18 you challenge and adapt the prompts, and in classes 19 and 20 you work on your own, from a brief.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/class-rhythm-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/class-rhythm-light.png">
-  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, write your design call and commit it, plan the step with Claude, build it, run the worker and read its trace, and let a classmate try to break it; the class ends with a check, a commit and a push, or an agreed completion plan; after class, finish the step, save the run evidence, answer the practice questions without AI and write the reflection. The instructor's help fades: shown prompts in classes 1 to 3, your own runs in 4 to 9, adapted prompts in 10 to 18, on your own in 19 and 20." width="100%">
+  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, write your design call and commit it, plan the step with Claude, build it, run the worker and read its trace, let a classmate try to break it, and check the step with the work-checker skill; the class ends with a commit and a push, or an agreed completion plan; after class, finish the step, save the run evidence, answer the practice questions (on your own first, then the skill) and write the reflection. The instructor's help fades: shown prompts in classes 1 to 3, your own runs in 4 to 9, adapted prompts in 10 to 18, on your own in 19 and 20." width="100%">
 </picture>
 
 **Work in each class.** The class length is left open, but the total work is not. These are the bootcamp's own estimates for a learner who finished Part I, working with Claude Code, including the reading, in class and at home together. Nobody has measured them in class yet, so record your own hours in `NOTES.md`.
@@ -294,11 +298,13 @@ Your work stays in your own fork. Never open a pull request to the bootcamp's re
 
 In all, the 20 classes come to about 190 to 258 hours. Classes 19 and 20 carry the most work, and each takes more than a week. Class 1 has the most to set up; classes 14 and 15, memory, dreaming and promotion, have the most new ideas.
 
-**Classes are not weeks.** The 20 classes are units of work, not a timetable. A class can take one meeting or more, and your class can spread the bootcamp over as many weeks as it needs.
+**Classes and weeks.** In the [semester edition](semester-edition.md) each class is one 3-hour meeting (classes 19 and 20 have two), and the workspace's plan fits it; what the meeting doesn't finish is home work. Your class may run one class a week over two terms (about 24 weeks), fit the 20 classes into one semester with two classes in seven of its weeks, or take the fast track ([Semester, two quarters or the fast track](semester-edition.md#semester-two-quarters-or-the-fast-track)).
 
 ### Normal track and fast track
 
 Most classes take the **normal track**: the 20 classes in this guide. If you already move fast, your instructor may put you on the **fast track**, which covers the same 29 steps (Step 00 to step 28) in **13 fast classes**. It saves meetings, not work: every step, design call, test, eval, defence, role-play and AI-free challenge stays, and so do the 190 to 258 hours. Plan on 15 to 20 hours a week at home.
+
+**Workspaces.** A fast class uses the workspaces of the normal classes it joins: both design calls in the room, the rest of both at home.
 
 **Who it is for.** You finished the whole of Part I (`step-21-done`) and passed its defences; you pass all six Step 00 checks at the first try; and you can give 15 to 20 hours a week. Your instructor decides, before class 1 or at the start of a milestone.
 
@@ -323,7 +329,7 @@ Most classes take the **normal track**: the 20 classes in this guide. If you alr
 **The rules that keep it honest:**
 
 - **Same gates.** A fast-track step is graded exactly like a normal one, with the three gates, the defences and the automatic-fail list.
-- **The 80 percent rule.** After each step, answer its practice questions without AI. Each step needs 80 percent or better; if you score lower, read the lessons your misses point to before the next fast class.
+- **The 80 percent rule.** After each step, answer its practice questions on your own, before the skill or the answers show you anything. Each step needs 80 percent or better; if you score lower, read the lessons your misses point to before the next fast class.
 - **Nothing moves on unpushed.** A fast class starts only from your last step tagged and pushed, with its tests passing.
 - **Moving back is normal.** If a step is returned incomplete, or two steps score below 80 percent on their practice questions, you move to the normal track at the next milestone. Nothing is lost: your steps and grades stay, and you join the class that comes next.
 
@@ -439,11 +445,11 @@ The bootcamp's two mocks spread their 70 questions over the CCDV-F 1.1 guide's e
 | 7. Security and Safety | 6 |
 | 8. Tools and MCP | 7 |
 
-**Every step has practice questions: do them at home.** Steps 1 to 25 each end with 10 to 14 scenario questions in this style, 306 in all. After finishing a step's build, answer them all on your own, without AI, in about two minutes each. Then open the answers at the end of the section. Each answer says why every wrong choice is wrong, which domain and objective it tests, and which book lesson to re-read for a miss. Record your score, and the domain and book section of each miss, in `NOTES.md`: the grader checks that record, never the score itself, and class 20 gathers them by domain.
+**Every step has practice questions: do them at home.** Steps 1 to 25 each end with 10 to 14 scenario questions in this style, 306 in all. After finishing a step's build, answer them all on your own, in about two minutes each, before you see any answer. Then open the answers at the end of the section, or let the [practice-questions skill](practice-questions.md) ask them one at a time (`Practice questions for class 4.`): it marks each answer from the key only after you give it, explains it, answers your questions, and gives you the `Practice:` lines for `NOTES.md`. Each answer says why every wrong choice is wrong, which domain and objective it tests, and which book lesson to re-read for a miss. Record your score, and the domain and book section of each miss, in `NOTES.md`: the grader checks that record, never the score itself, and class 20 gathers them by domain.
 
-**In class,** the instructor works through a few of the harder homework questions with the class, and you argue them out in pairs before the answer is shown. The timed sittings come in class 20: the book's Connector sample exam (unless you met its gate in Part I), then the bootcamp's two 70-question mocks, Mock A and Mock B, and a readiness gate before you book.
+**No class time goes to practice questions:** they are home work. The timed sittings come in class 20: the book's Connector sample exam (unless you met its gate in Part I), then the bootcamp's two 70-question mocks, Mock A and Mock B, each sat on paper with every AI app closed or in the practice-questions skill's timed mode (no help of any kind until the end), and a readiness gate before you book.
 
-**One rule:** never paste a sample exam or mock question into an AI chat, and never copy one into a file. The point is to find out what you know.
+**One rule:** never paste a sample exam or mock question into an AI chat, and never copy one into a file. The skill's timed mode is the one way a mock is sat with Claude: it shows each question only during the sitting. The point is to find out what you know.
 
 # Part 2: The 20 classes
 
@@ -453,665 +459,355 @@ The bootcamp's two mocks spread their 70 questions over the CCDV-F 1.1 guide's e
   <img src="../assets/class-milestones-light.png" alt="The 20 classes in seven milestones: classes 1 to 3, 4 to 6, 7 to 9, 10 to 13, 14 to 16, 17 to 19, then 20. Classes 3, 6, 9, 13, 16 and 19 end with a project defence. Class 20 is exam preparation, over at least two weeks." width="100%">
 </picture>
 
-Every class uses Claude Pro (Claude Code in your project) and API credit, or the free route. A defence mark means the class ends a milestone, and its last step needs a recorded defence.
+Each class below is a short entry: its steps, its job, what you do in class and at home, and when you submit. Everything you need on the day, the reading, the time plan, today's prompts word for word and the home work, is in the class's **workspace**. Every class uses Claude Pro (Claude Code in your project) and API credit, or the free route.
 
 ## Milestone 1: The worker's loop
 
 ### Class 1: Get set up and write the agent loop by hand
 
-**Bootcamp:** [Step 00: Are You Ready? Readiness Check](../step-00-readiness-check) and [Step 01: The Agent Loop by Hand](../step-01-agent-loop-by-hand)
+**Steps:** [Step 00: Are You Ready? Readiness Check](../step-00-readiness-check) and [Step 01: The Agent Loop by Hand](../step-01-agent-loop-by-hand)
 
-**New words:** **agent loop**, a loop around a model API: call the model, run the tool it asks for, send the result back, and stop when it is done; **tool definition**, a tool's name, description and input schema, which is all the model knows about it; **stop reason**, the field in each response that says why the model stopped: it finished, it wants a tool, or it hit a limit; **the conversation array**, the list of messages your code keeps and sends every turn; the model remembers nothing else; **three-way match**, checking a supplier invoice against its purchase order and its goods receipt before it is paid; **design call**, a decision in the step that is yours: you write your options and your choice first, commit it, then let Claude challenge it; **Console workspace**, a workspace in the Anthropic Console made only for this bootcamp, with a monthly spending limit and its own key.
+**Workspace:** [Class 1 workspace](classes/class-01.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- set up your fork, your Claude project and a Console workspace with a spending limit, and pass Step 00's six checks
-- write an agent loop in TypeScript on the Claude Messages API that calls three read-only tools, keeps the conversation and stops by itself
-- make your first design call, what counts as a match, commit it before Claude sees it, then read your own run's record and commit it yourself
-
-**Deliverables:** Your fork cloned with GitHub Desktop; a Claude project with the rule *never commit or push*; a Console workspace for the bootcamp with a monthly spending limit and its key only in a git-ignored `.env`; `step-00-readiness-check/NOTES.md` with the six check results, tagged `step-00-done`; `step-01-agent-loop-by-hand/worker/` with `npm run triage -- --company karachi-foods`, seed data for Karachi Foods and Lahore Traders with its planted problems, the three read-only tools, your match rule as a design call in the Decisions table, `run.md`, `trace.png` and `NOTES.md`, tagged `step-01-done`.
-
-**Description:** Part II starts where Part I ended: you can build a server clients pay for, and now you build the worker that uses it. You set up the fork, the Claude project and a Console workspace with a spending limit, because from today the worker calls the model itself and every call costs money. Then you write the loop that every agent is: call the model, run the tool it asks for, send the result back, stop. Stockroom's AP desk worker reads one company's open supplier invoices and says which ones match their purchase order and goods receipt. Before any code, you make the first design call: what counts as a match. What you learn to check: the run's record and the conversation array show what the worker really did, whatever its final message says.
+**The job:** Part II starts where Part I ended: you can build a server clients pay for, and now you build the worker that uses it. You set up the fork, the Claude project and a Console workspace with a spending limit, because from today the worker calls the model itself and every call costs money. Then you write the loop that every agent is: call the model, run the tool it asks for, send the result back, stop. Stockroom's AP desk worker reads one company's open supplier invoices and says which ones match their purchase order and goods receipt. Before any code, you make the first design call: what counts as a match. What you learn to check: the run's record and the conversation array show what the worker really did, whatever its final message says.
 
 **Design calls in this class:** step 01, what counts as a match.
 
-**In class:** Part A: the fork, the Claude project and the Console workspace with its spending limit (Step 00, instructions 1 and 2), and the readiness checks you didn't finish before class. Part B: step 01 instructions 1 to 6: set up, generate the seed data, the design call on what counts as a match (written and committed before Claude sees it), plan the loop, write it, and test it against the planted problems. This class has the most to set up, so it may be split over two meetings.
+**In class:** Step 00: instructions 1 and 2 (fork, Claude project, Console workspace, the two skills). Step 01: instructions 1 to 5, with the design call on what counts as a match.
 
-**Common setup problems.** If something goes wrong, look here first:
-
-| What you see | Likely cause | Fix |
-| --- | --- | --- |
-| Push fails with a permission error | You cloned `panaversity/learn-self-improving-workers`, not your fork | Clone again, choosing `<your-username>/learn-self-improving-workers` |
-| The worker's first call fails with 401 `authentication_error` | The key isn't in `.env`, or it belongs to another workspace | Create a key in the bootcamp workspace and put it in the git-ignored `.env`; never paste it into a chat |
-| A call fails with a 400 that mentions a spend limit | The workspace's monthly limit is used up | Read the run records to see what spent it, then raise the limit yourself or wait for the new month; never retry it |
-| Step 00's first check fails | Your Part I fork is below `step-07-done`, or its cross-tenant tests fail | Finish Part I to step 7 first; step 3 copies that server, so there is no shortcut |
-| Claude can't see the folder | The folder isn't added to the project, or you added a step folder | Add the repo root `learn-self-improving-workers` to the project |
-| Claude writes the match rule for you | You asked before writing your own design call | Close the thread, write your options and choice in `NOTES.md`, commit, then ask Claude to challenge it |
-| Push is rejected because the fork is behind | The bootcamp was updated since you cloned | **Sync fork** on GitHub, then **Fetch origin** and **Pull origin**, then push |
-
-**At home:** Step 00's remaining checks and their reading, `NOTES.md`, tagged `step-00-done`; finish step 01, write `run.md` from one real run and save `trace.png`, then commit, tag `step-01-done` and push; the optional OpenAI port if you want it; the practice questions without AI, with your score in `NOTES.md`; the three reflection lines; the reading for class 2.
+**At home:** Step 00: the six checks, instructions 3 and 4. Step 01: instructions 6 and 7. Plan about 2 to 6 hours at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **Claude plan:** Claude Pro or higher, for Claude Code in a Claude project, plus API credit in your Console workspace for the worker's own calls; set the monthly spending limit before step 1. **Free route:** OpenCode (or Codex on ChatGPT's free plan) instead of Claude Code, and the worker on a free AI API that supports tool calling, through Cloudflare AI Gateway, as the Quratulain Zero-Cost AI Workflow describes; write the provider's daily limit in `NOTES.md` in place of a spending limit.
 
-**Read before class 2** (at home; class 2 opens with a recall of this reading, so read it before you come):
-
-- Step 02: Stops, Failures and Traces: [21.8 What stops a loop that never finishes?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-stops-you-add-yourself/); [21.9 A call failed. Do I fix it, or try again?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/when-the-loop-goes-wrong/); [21.10 How do I know which steps really ran?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/reading-a-trace/); [21.12 What does each call cost, and how do I pay less?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/tokens-caching-and-what-a-call-costs/); [21.13 How do I keep the loop working next month?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/versions-models-and-keys/)
-- Step 03: The Connector as the Worker's Hands: [21.2 How do I describe a tool to the model?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/a-tool-is-a-name-a-description-and-a-schema/); [21.14 How today's tools realize it](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/how-todays-tools-realize-it/); [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/); [23.6 Which parts of my plugin can a hosted worker use?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/what-travels/)
-
-**If you read only one:** [21.8 What stops a loop that never finishes?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-stops-you-add-yourself/), because class 2 adds the stops a model never adds for you, and the worker's hands through your Part I server.
-
 ### Class 2: Stops, traces and the worker's hands
 
-**Bootcamp:** [Step 02: Stops, Failures and Traces](../step-02-stops-failures-and-traces) and [Step 03: The Connector as the Worker's Hands](../step-03-connector-as-hands)
+**Steps:** [Step 02: Stops, Failures and Traces](../step-02-stops-failures-and-traces) and [Step 03: The Connector as the Worker's Hands](../step-03-connector-as-hands)
 
-**New words:** **run budget**, the turn, dollar and time limits checked before every model call, so a run always stops by itself; **retryable error**, a failure worth trying again with backoff, such as an overloaded API, as opposed to one the code must fix; **span and trace**, a span records one model or tool call with its time, tokens and cost; a trace is all the spans of one run; **run record**, a one-page account of a run: trigger, company, tools called, stop reason, cost and request ids; **MCP connector**, the Claude API feature that lets the model call tools on your remote MCP server during a request; **service identity**, the credential the worker signs in with, naming one company per run, never a person's token; **ARCHITECTURE.md**, your own drawing of the worker's parts, which part may call which, and the boundary rules Claude must follow.
+**Workspace:** [Class 2 workspace](classes/class-02.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- give every run a budget of turns, dollars and seconds, sort failures into retry or fix, and trace every call with its tokens and cost
-- copy your Part I server into this repo, add read-only accounts payable tools over Neon with forced row-level security, and give them to the worker through the MCP connector
-- draw the worker's architecture yourself before Claude builds, and make the two design calls: the run's limits, and how the tables record credits, short shipments and duplicates
-
-**Deliverables:** `step-02-stops-failures-and-traces/`: the step 1 worker with a `RunBudget`, retries with backoff for the errors that deserve them, an OpenTelemetry trace per run exported to JSON, your own stop reasons, a prices file with today's date, `run.md`, `trace.png` and `NOTES.md`, tagged `step-02-done`; `step-03-connector-as-hands/`: `ARCHITECTURE.md` written by you first, `connector/` (your Part I server renamed `lsiw-step-03-connector`, with the AP tables, `org_id` and forced row-level security on Neon, seeded, and four read-only tools), `worker/` calling them through the MCP connector with a service identity for one company per run, deployed, with `run.md`, `trace.png` and `NOTES.md`, tagged `step-03-done`.
-
-**Description:** A loop that works on a good day is not yet a worker. Stockroom will run it unattended for many customers, so every run must stop by itself within a budget and leave a record of exactly what happened and what it cost. In the first half you add the stops, sort failures by whose fault they are, and trace every call. In the second half the worker gets real hands: you copy your own Part I MCP server, add read-only accounts payable tools over Neon, and give the worker that server through the MCP connector. Before Claude builds anything, you draw `ARCHITECTURE.md` yourself. What you learn to check: a trace shows which steps really ran and what each cost, and row-level security, not the prompt, keeps one company's invoices from another's run.
+**The job:** A loop that works on a good day is not yet a worker. Stockroom will run it unattended for many customers, so every run must stop by itself within a budget and leave a record of exactly what happened and what it cost. In the first half you add the stops, sort failures by whose fault they are, and trace every call. In the second half the worker gets real hands: you copy your own Part I MCP server, add read-only accounts payable tools over Neon, and give the worker that server through the MCP connector. Before Claude builds anything, you draw `ARCHITECTURE.md` yourself. What you learn to check: a trace shows which steps really ran and what each cost, and row-level security, not the prompt, keeps one company's invoices from another's run.
 
 **Design calls in this class:** step 02, the run's limits and retries; step 03, how the tables record credits, short shipments and duplicates.
 
-**In class:** Part A: step 02 instructions 1 to 6 (copy, plan the stops and failures, the design call on limits and retries, build them, trace every run, cache and measure). Part B: step 03 instructions 1 to 4: copy the step 2 worker and the Part I server, draw `ARCHITECTURE.md` with every AI app closed, plan the AP tables and tools, then, after the role-play with Karachi Foods' AP clerk, the design call on credits, short shipments and duplicates. This class carries two steps and may run over two meetings.
+**In class:** Step 02: instructions 1 to 5. Step 03: instructions 1 and 2 (`ARCHITECTURE.md`, AI closed), and the client role-play.
 
-**Client role-play (10 minutes):** Your buddy plays the AP clerk at Karachi Foods who handles supplier invoices today; ask questions until you know how credits, short shipments and invoices sent twice really happen, before you make the design call on the tables.
-
-**At home:** Step 02's `run.md`, `trace.png`, practice questions, tag and push; step 03 instructions 5 to 7 (build and seed the tables, the service identity, the MCP connector), deployed and run for both companies, tagged and pushed; the practice questions for both steps; the reading for class 3.
+**At home:** Step 02: instruction 6. Step 03: instructions 3 to 7, with its design call. Plan about 7 to 11 hours at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit, capped by the workspace limit. Neon's Free plan (one branch per step from step 3; delete a graded step's branch when you need room) and Cloudflare's free plan. **Free route:** the free AI API from class 1, with prices recorded as $0 and the daily limit beside them. The MCP connector is a Claude API feature, so on a free model your loop calls the same MCP server with the MCP client SDK and passes the tool results back itself; say so in `NOTES.md`.
 
-**Read before class 3** (at home; class 3 opens with a recall of this reading, so read it before you come):
-
-- Step 04: The Same Worker on the Claude Agent SDK: [22.1 What does a library take over from my loop?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/from-your-loop-to-a-library/); [22.2 Where did each line of my loop go?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/the-map/); [22.3 What does an SDK tell me about a run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/one-run-start-to-finish/); [22.5 Who decides whether a tool may run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/who-may-run-a-tool/); [22.6 What ends a run, and is its answer good enough?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-counts-as-done/); [22.9 What does an SDK still leave to me?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-an-sdk-still-leaves-to-you/)
-
-**If you read only one:** [22.5 Who decides whether a tool may run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/who-may-run-a-tool/), because class 3 gates the worker's first action that needs a person, and this lesson shows who gets the final say before a tool runs.
-
 ### Class 3: The same worker on the Agent SDK
 
-**Bootcamp:** [Step 04: The Same Worker on the Claude Agent SDK](../step-04-agent-sdk)
+**Steps:** [Step 04: The Same Worker on the Claude Agent SDK](../step-04-agent-sdk)
 
-**New words:** **harness**, the code around the model that runs the loop, the tools and the permissions; an SDK is a harness someone else wrote; **permission callback**, your function that answers at once, allow or deny, before a tool runs; **approval that resumes**, a run that pauses on an action needing a person, and continues when they answer; **acceptance check**, code that refuses to hand over a result that isn't good enough, such as a triage that skips an invoice; **the map**, your table of where each line of your hand-written loop went in the SDK, what it does differently, and what it leaves to you; **project defence**, a recorded walkthrough of your own run and decisions at the end of a milestone.
+**Workspace:** [Class 3 workspace](classes/class-03.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- run the same AP worker on the Claude Agent SDK, and map every line of your hand-written loop to where the SDK does it, does it differently or leaves it to you
-- gate the worker's first action two ways: a permission callback that refuses a mismatch at once, and an approval that pauses the run and resumes it
-- decide what counts as done, build the acceptance check, and defend one run from its trace in your milestone 1 defence
-
-**Deliverables:** `step-04-agent-sdk/`: the worker on the Claude Agent SDK against the step 3 connector (copied and renamed `lsiw-step-04-connector`), the map of your loop in `NOTES.md`, `propose_ready_to_pay` writing a proposal to `approvals.csv` (it never pays), a permission callback that refuses any invoice that isn't a full match, an approval that pauses and resumes on the command line, your design call on what counts as done and the acceptance check that enforces it, `run.md`, `trace.png`, `NOTES.md` and the milestone 1 defence link, tagged `step-04-done`.
-
-**Description:** Stockroom doesn't want to maintain its own agent runtime forever, so you hand the loop to a library and find out exactly what it takes over and what it decides by default. You fill in the map from your own step 3 loop, then give the worker its first action that needs a person: proposing that an invoice is ready to pay. The proposal is gated twice, by a callback that refuses at once and by an approval that pauses the run until a person answers. This class ends milestone 1. What you learn to check: read the SDK's defaults before trusting them, and read how each run ended from the result's fields, not from its polite last message.
+**The job:** Stockroom doesn't want to maintain its own agent runtime forever, so you hand the loop to a library and find out exactly what it takes over and what it decides by default. You fill in the map from your own step 3 loop, then give the worker its first action that needs a person: proposing that an invoice is ready to pay. The proposal is gated twice, by a callback that refuses at once and by an approval that pauses the run until a person answers. This class ends milestone 1. What you learn to check: read the SDK's defaults before trusting them, and read how each run ended from the result's fields, not from its polite last message.
 
 **Design calls in this class:** step 04, what counts as done.
 
-**In class:** Step 04 instructions 1 to 6: copy, read the SDK's defaults and fill in the map, run the worker on the SDK, add the gated action, the design call on what counts as done, and the acceptance check. Then the AI-free challenge and a defence rehearsal in pairs.
+**In class:** Instructions 1 to 5; an AI-free challenge and a defence rehearsal.
 
-**AI-free challenge (20 minutes, every AI app closed):** Read a trace by hand: with every AI app closed, follow one of your own runs from its trigger through each model call and tool call to its stop reason, and say what it cost.
+**At home:** Instructions 6 and 7, a second AI's review, **defence 1** (instruction 8). Plan about 3 to 5 hours, plus defence 1 at home ([budget](semester-edition.md#your-home-work-budget)).
 
-**At home:** The optional OpenAI port; `run.md` and `trace.png` from a run that pauses for approval; the milestone 1 defence recording, linked in `NOTES.md`; tag and push; the practice questions; the reading for class 4.
+**Submit after this class:** Milestone 1, through the submission form (in a class only; on your own you submit once, at the end).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit; the Agent SDK runs only Claude models. **Free route:** the Agent SDK can't run on a free model, so build the same permission callback, pause and resume in your own loop, and say so in `NOTES.md`. If you plan to sit CCDV-F, run this step on Claude under your spending limit; it costs a few cents.
-
-**Read before class 4** (at home; class 4 opens with a recall of this reading, so read it before you come):
-
-- Step 05: A Hosted Worker on Claude Managed Agents: [23.1 What moves when the worker leaves my laptop?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-worker-leaves-the-laptop/); [23.2 What is a hosted worker made of?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/four-resources/); [23.3 Why did the session go quiet?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/reading-a-session/); [23.4 How do I change the worker so that every change is reviewed?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/resources-as-code/); [23.5 What stops a run from spending too much?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/a-budget-on-every-run/); [23.7 Where can the worker send data?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-sandbox-and-its-network/); [23.8 Which tools may run without asking?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/permission-policies/)
-
-**If you read only one:** [23.2 What is a hosted worker made of?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/four-resources/), because class 4 moves the worker to Claude Managed Agents, and this lesson names the four resources students will keep as files.
 
 ## Milestone 2: Hosted, for many companies
 
 ### Class 4: A hosted worker with a budget on every run
 
-**Bootcamp:** [Step 05: A Hosted Worker on Claude Managed Agents](../step-05-hosted-worker)
+**Steps:** [Step 05: A Hosted Worker on Claude Managed Agents](../step-05-hosted-worker)
 
-**New words:** **agent, environment, session, events**, Managed Agents' four resources: what the worker is, where its sandbox may reach, one run of it, and the stream of what happened; **resources as code**, the agent and its environment kept as reviewed files, applied with a plan and a lock file, so no change bypasses git; **session budget**, the most a single session may spend, set from your measured costs; **network allow list**, the only hosts the sandbox may reach; here, exactly one: your connector; **permission policy**, allow, ask or deny for each tool, decided by you and written in a file.
+**Workspace:** [Class 4 workspace](classes/class-04.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- move the AP worker to Claude Managed Agents, with its agent, environment and permission policies as files applied through a plan and a lock file
-- start a session for one company with a budget set from your step 4 costs, stream its events and write its run record
-- decide what the hosted worker may do alone, and prove the sandbox can reach your connector and nothing else
-
-**Deliverables:** `step-05-hosted-worker/agent/`: `agent.yaml`, `environment.yaml` (one allowed host, your connector), `policies.yaml` (your allow, ask or deny per tool; `propose_ready_to_pay` never allowed without a person) and a lock file; an `apply` script that shows a plan and refuses a change made outside the files; a `start-session` script with a budget; the connector copied as `lsiw-step-05-connector`; your design call in the Decisions table; `run.md`, `trace.png` and `NOTES.md`, tagged `step-05-done`.
-
-**Description:** Stockroom can't run its customers' work on an engineer's laptop. You move the worker to Claude Managed Agents, where Anthropic runs the loop, the tools and a sandbox for each session, and you keep everything that is still yours: what the agent is, where its sandbox may reach, which tools run without asking, and how much a run may spend. Every change goes through files a reviewer can read. Before the build, you decide, alone, what the hosted worker may do without a person. What you learn to check: change the agent in the Console by hand and watch `apply` refuse, and try to reach a second host from the sandbox and watch it fail.
+**The job:** Stockroom can't run its customers' work on an engineer's laptop. You move the worker to Claude Managed Agents, where Anthropic runs the loop, the tools and a sandbox for each session, and you keep everything that is still yours: what the agent is, where its sandbox may reach, which tools run without asking, and how much a run may spend. Every change goes through files a reviewer can read. Before the build, you decide, alone, what the hosted worker may do without a person. What you learn to check: change the agent in the Console by hand and watch `apply` refuse, and try to reach a second host from the sandbox and watch it fail.
 
 **Design calls in this class:** step 05, what the hosted worker may do alone.
 
-**In class:** Step 05 instructions 1 to 6: copy, the design call on what the worker may do alone, plan, resources as code, a session with a budget, and prove the open door (exactly one host reachable).
+**In class:** Instructions 1 to 5, with the client role-play.
 
-**Client role-play (10 minutes):** Your buddy plays Stockroom's head of finance, who signs the API bill; ask questions until you know what they need from the hosted worker's budget and permissions.
-
-**At home:** A second session for the other company, `run.md` and `trace.png` from one of them; tag and push; the practice questions; the reading for class 5.
+**At home:** Instruction 6, and a second session for the other company. Plan about 3 to 5 hours at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit; Managed Agents sessions use model time, so keep test sessions few and budgets small. **Free route:** Managed Agents runs only Claude, so build the same thing yourself: the loop on your free model inside a Worker, with the same files, budget and allow list, and say so in `NOTES.md`. If you plan to sit CCDV-F, run this step on Claude.
 
-**Read before class 5** (at home; class 5 opens with a recall of this reading, so read it before you come):
-
-- Step 06: Three Identities and a Vault per Person: [23.9 Who is the worker acting as?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/three-identities-never-one/); [23.10 Where is each person's token kept?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/a-vault-per-person-and-company/); [23.11 What keeps one person's run away from another's?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/one-session-one-person-one-company/); [23.12 Who may watch a run in the browser?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-portals-own-pages/); [23.13 What keeps a leaked key from working forever?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/keys-that-expire-and-no-keys-at-all/)
-
-**If you read only one:** [23.9 Who is the worker acting as?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/three-identities-never-one/), because class 5 builds the portal where many companies' staff start runs, and this lesson explains the three identities every run carries.
-
 ### Class 5: Three identities and a vault per person
 
-**Bootcamp:** [Step 06: Three Identities and a Vault per Person](../step-06-identities-and-vaults)
+**Steps:** [Step 06: Three Identities and a Vault per Person](../step-06-identities-and-vaults)
 
-**New words:** **three identities**, Stockroom's product, the worker itself, and the person whose work it is doing: every run answers who it acts as, three ways; **vault**, a store for one person's connector token at one company, which the platform adds to connector calls so the model never sees it; **one session, one person, one company**, the rail that a session serves exactly one person at exactly one company; **session matrix**, a test suite that tries every person against every company's sessions and proves only the right ones work; **portal**, Stockroom's web app on Cloudflare Workers, where a customer's AP clerk signs in and starts a run.
+**Workspace:** [Class 5 workspace](classes/class-05.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- build Stockroom's portal on Cloudflare Workers, where an AP clerk signs in with Better Auth and starts a run for their own company
-- keep each person's connector token in a vault for that person and company, so the model never sees it
-- prove with a session matrix that one session serves one person at one company, and decide how long a stored credential lives
-
-**Deliverables:** `step-06-identities-and-vaults/portal/`, a Worker named `lsiw-step-06-portal` with Better Auth sign-in and companies from your Part I auth; a clerk and an AP manager seeded for each company; a vault per person and company; sessions started with exactly that vault; a `runs` table in Neon with `org_id` and `user_id` under forced row-level security; the `session-matrix` suite passing; your design call on credential lifetime; deployed, with `run.md`, `trace.png`, `portal.png` and `NOTES.md`, tagged `step-06-done`.
-
-**Description:** The worker now serves many companies, so "who is it acting as?" has three answers. You build the portal where each customer's clerk signs in and starts a run, keep each person's token in their own vault, and write the session matrix that proves no clerk can start, watch or read another company's runs, or another person's. From this class on, every step has a tenant-isolation item, and a leak fails the step. What you learn to check: sign in as the other company's clerk and try every door, and read the `runs` table as a database user without the bypass to confirm row-level security holds.
+**The job:** The worker now serves many companies, so "who is it acting as?" has three answers. You build the portal where each customer's clerk signs in and starts a run, keep each person's token in their own vault, and write the session matrix that proves no clerk can start, watch or read another company's runs, or another person's. From this class on, every step has a tenant-isolation item, and a leak fails the step. What you learn to check: sign in as the other company's clerk and try every door, and read the `runs` table as a database user without the bypass to confirm row-level security holds.
 
 **Design calls in this class:** step 06, how long a stored credential lives.
 
-**In class:** Step 06 instructions 1 to 6: copy, plan the three identities, the design call on credential lifetime, build the portal, vaults and sessions, and the session matrix.
+**In class:** Instructions 1 to 5.
 
-**At home:** Deploy the portal and run it for both companies (instruction 7); `portal.png`, `run.md`, `trace.png`; tag and push; the practice questions; the reading for class 6.
+**At home:** Instructions 6 and 7. Plan about 3 to 5 hours at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit. Cloudflare's and Neon's free plans. **Free route:** your own loop holds each person's token server-side, keyed by person and company, and never passes it to the model; the session matrix runs the same.
 
-**Read before class 6** (at home; class 6 opens with a recall of this reading, so read it before you come):
-
-- Step 07: Schedules, Webhooks and the Outer Loop: [23.14 What happens when a person's access ends?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/when-a-refresh-is-refused/); [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/); [23.16 Who checks the work when nobody is watching?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/loops-check-feedback-and-stop/); [23.18 What is still mine to design?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/designing-a-hosted-worker/)
-
-**If you read only one:** [23.15 How does work start and report with nobody there?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/schedules-and-webhooks/), because class 6 starts the worker on a schedule and on webhooks, with nobody there to click a button.
-
 ### Class 6: Schedules, webhooks and the outer loop
 
-**Bootcamp:** [Step 07: Schedules, Webhooks and the Outer Loop](../step-07-schedules-webhooks-and-loops)
+**Steps:** [Step 07: Schedules, Webhooks and the Outer Loop](../step-07-schedules-webhooks-and-loops)
 
-**New words:** **trigger**, what starts a run with nobody there: a schedule in each company's time zone, or a webhook when an invoice arrives; **deduplication**, dropping a second delivery of the same event, so the same invoice isn't triaged twice; **fetch, don't trust**, a webhook says something happened; the worker fetches the record from the connector instead of trusting the payload; **outer loop**, code that checks a finished run, sends specific feedback when it falls short, and stops after the rounds you chose; **refused refresh**, what happens when a person's access has ended: the next run stops and the portal asks them to sign in again.
+**Workspace:** [Class 6 workspace](classes/class-06.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- start runs with nobody there: a morning triage in each company's own time zone, and a run for each invoice that arrives by webhook, checked, deduplicated and queued
-- check every finished run with an outer loop that gives specific feedback and stops by itself, after the rounds you decided
-- turn a refused refresh into "sign in again", and defend one decision about isolation in your milestone 2 defence
-
-**Deliverables:** The step 6 portal Worker, copied for step 7, with: a cron trigger every 15 minutes that queues each company's morning triage; `/webhooks/invoice` that checks a signature, drops duplicates and fetches the invoice; an `ap-inbox` queue with a dead-letter queue, whose consumer starts each session under the tenant envelope; the outer loop with your chosen feedback rounds; a test that revokes a clerk mid-week; your design call; `run.md`, `trace.png`, `portal.png`, `NOTES.md` and the milestone 2 defence link, tagged `step-07-done`.
-
-**Description:** A worker that runs only when someone clicks is a tool, not a worker. Customers expect invoices triaged before the office opens and new invoices picked up as they arrive, and nobody at Stockroom will be watching. You add the schedule, the webhook and the queue, decide how duplicates are caught and how often the outer loop retries, and make the worker stop cleanly when a customer's access has gone. This class ends milestone 2. What you learn to check: send the same webhook twice and one with a bad signature, and check the case record, not the logs, to see what happened.
+**The job:** A worker that runs only when someone clicks is a tool, not a worker. Customers expect invoices triaged before the office opens and new invoices picked up as they arrive, and nobody at Stockroom will be watching. You add the schedule, the webhook and the queue, decide how duplicates are caught and how often the outer loop retries, and make the worker stop cleanly when a customer's access has gone. This class ends milestone 2. What you learn to check: send the same webhook twice and one with a bad signature, and check the case record, not the logs, to see what happened.
 
 **Design calls in this class:** step 07, how duplicates are caught and how often the outer loop retries.
 
-**In class:** Step 07 instructions 1 to 5: copy, plan the triggers, the design call on duplicates and retries, the inbox, and the outer loop. Then the AI-free challenge and a defence rehearsal in pairs.
+**In class:** Instructions 1 to 4; an AI-free challenge and a defence rehearsal.
 
-**AI-free challenge (20 minutes, every AI app closed):** Diagnose a double run: with every AI app closed, read a webhook log and the queue's messages and find why one invoice was triaged twice.
+**At home:** Instructions 5 and 6, a second AI's review, **defence 2** (instruction 7). Plan about 3 to 5 hours, plus defence 2 at home ([budget](semester-edition.md#your-home-work-budget)).
 
-**At home:** When access ends (instruction 6), with its test; `run.md`, `trace.png` and `portal.png` from a scheduled run; the milestone 2 defence; tag and push; the practice questions; the reading for class 7.
+**Submit after this class:** Milestone 2, through the submission form (in a class only; on your own you submit once, at the end).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit. Cron triggers and Queues are on Cloudflare's free plan. **Free route:** nothing changes beyond the free model; keep the cron to a few test companies so the daily limit lasts.
-
-**Read before class 7** (at home; class 7 opens with a recall of this reading, so read it before you come):
-
-- Step 08: Golden Sets, Judges and Failure Modes: [24.1 From a quality goal to a measure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/from-a-quality-goal-to-a-measure/); [24.2 Golden sets, written with the expert](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/golden-sets/); [24.3 Behavioral checks and regression tests in CI](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/checks-and-regression-tests-in-ci/); [24.4 LLM-as-judge: a rubric and a separate model](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/llm-as-judge/); [24.5 Calibrating the judge against human labels](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/calibrating-the-judge/); [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/); [24.7 Naming the failure](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/naming-the-failure/); [24.8 Integration layer or model output](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/integration-layer-or-model-output/); [24.9 Recovering by cause, not symptom](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/); [22.6 What ends a run, and is its answer good enough?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-counts-as-done/); [23.16 Who checks the work when nobody is watching?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/loops-check-feedback-and-stop/); [31.6 From proposal to trusted lesson](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-proposal-to-trusted-lesson/); [Chapter 31 reference: How do you know it works?](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/#how-do-you-know-it-works)
-
-**If you read only one:** [24.2 Golden sets, written with the expert](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/golden-sets/), because class 7 builds the golden set that measures the worker from then on, and the answers must come from the person who knows the job.
 
 ## Milestone 3: Measured and reliable
 
 ### Class 7: Measure the worker: golden sets and judges
 
-**Bootcamp:** [Step 08: Golden Sets, Judges and Failure Modes](../step-08-golden-sets-and-judges)
+**Steps:** [Step 08: Golden Sets, Judges and Failure Modes](../step-08-golden-sets-and-judges)
 
-**New words:** **golden set**, cases whose right answer a person who knows the job has checked, used to measure the worker after every change; **code check**, a test in code for everything code can decide, such as the decision and the amounts; **model judge**, a separate model, with a rubric, that grades what code can't, such as how clear a message to the clerk is; **judge agreement**, how often the judge's grades match your own on the same cases, reported before the judge is trusted; **holdout set**, a sealed set of cases nobody develops against, so a fix can't be tuned to the test; **failure mode**, a name for a failure by its cause, such as a tool error or a misread policy, so it can be fixed at the cause.
+**Workspace:** [Class 7 workspace](classes/class-07.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- build a golden set of at least 40 invoice cases you checked yourself, plus a sealed holdout set of at least 12
-- score the worker by code where code can decide and by a judge you checked against your own grades where it can't, with every failure named by its cause
-- set the release target as a design call, and make CI fail any change that falls below it
-
-**Deliverables:** `step-08-golden-sets-and-judges/evals/`: at least 40 golden cases across both companies, signed off by you in `golden/README.md`; a sealed `evals/holdout/` set of at least 12 cases; `npm run eval` on a fresh Neon branch, scoring decisions and amounts by code and the clerk message by a judge with its agreement on 20 cases you graded; repeated runs for high-risk cases; `eval-report.md` with accuracy per decision, failures by cause, cost per case and the holdout score on its own; a CI workflow that fails below your target; `run.md`, `trace.png`, `portal.png` and `NOTES.md`, tagged `step-08-done`.
-
-**Description:** "It looked right" is not a measure. Stockroom will sell closed invoices and stand behind each one, so before it signs a customer it needs a number for how often the worker is right, which mistakes it makes, and proof that a change doesn't make it worse. You build the golden set, check every expected answer yourself, score by code and by a judge you calibrated, and name every failure by its cause. From this class on, no change to the worker is accepted without its eval report. What you learn to check: a judge is trusted only after its agreement with a person is measured, and the holdout is never opened while fixing.
+**The job:** "It looked right" is not a measure. Stockroom will sell closed invoices and stand behind each one, so before it signs a customer it needs a number for how often the worker is right, which mistakes it makes, and proof that a change doesn't make it worse. You build the golden set, check every expected answer yourself, score by code and by a judge you calibrated, and name every failure by its cause. From this class on, no change to the worker is accepted without its eval report. What you learn to check: a judge is trusted only after its agreement with a person is measured, and the holdout is never opened while fixing.
 
 **Design calls in this class:** step 08, the release target.
 
-**In class:** Step 08 instructions 1 to 5: copy, plan the golden set, build the cases (Claude drafts, the student checks every expected answer), score by code and by a checked judge, and the design call on the release target.
+**In class:** Instructions 1 to 4, with the client role-play.
 
-**Client role-play (10 minutes):** Your buddy plays Karachi Foods' AP manager, the expert whose answers the golden set needs; ask until you know how they decide the hard cases.
-
-**At home:** Name the failures and write the report (instruction 6); the CI workflow; `run.md`, `trace.png`, `portal.png`; tag and push; the practice questions; the reading for class 8.
+**At home:** Instructions 5 (its design call) and 6, the CI workflow. Plan about 5 to 7 hours at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit; the eval is now the biggest recurring cost, so use the Batch API where it fits and record the cost of each run. GitHub Actions is free on a public fork. **Free route:** run the worker and the judge on free models (a different one for the judge), keep the golden set to cases that teach something, and run CI against recorded answers where the step allows.
 
-**Read before class 8** (at home; class 8 opens with a recall of this reading, so read it before you come):
-
-- Step 09: Prompts and Structured Output: [25.1 A prompt is code: versioned, reviewed and tested](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/a-prompt-is-code/); [25.2 System or user: where an instruction goes](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/system-or-user/); [25.3 Clear instructions and output constraints](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/clear-instructions-and-output-constraints/); [25.6 Revising from a failing regression case, and keeping it closed](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/revising-from-a-failing-case/); [25.7 Structured outputs: a schema on the response](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/structured-outputs/); [25.8 Strict tool use or structured output](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/strict-tool-use-or-structured-output/); [25.9 Validate before downstream code uses it](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/validate-before-use/); [25.10 Defensive parsing: refusals, truncation and free text](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/defensive-parsing/); [21.2 How do I describe a tool to the model?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/a-tool-is-a-name-a-description-and-a-schema/); [21.13 How do I keep the loop working next month?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/versions-models-and-keys/); [22.6 What ends a run, and is its answer good enough?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/what-counts-as-done/); [31.3 Memory in four layers](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-in-four-layers/)
-- Step 10: Context Engineering for Long Runs: [26.1 Why long sessions drift and bloat](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/why-long-sessions-drift-and-bloat/); [26.2 Reading context use in a trace](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/reading-context-use-in-a-trace/); [26.3 Tool-output pruning and context editing](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/tool-output-pruning-and-context-editing/); [26.4 Compaction: by threshold and on demand](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/compaction/); [26.5 Isolation with subagents](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/isolation-with-subagents/); [26.6 Memory outside the window, scoped per person and company](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/memory-outside-the-window/); [26.7 When to start a fresh session](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/when-to-start-a-fresh-session/); [21.5 Who remembers the conversation?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/the-conversation-is-an-array-you-own/); [21.12 What does each call cost, and how do I pay less?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/tokens-caching-and-what-a-call-costs/); [22.7 Where does the conversation live?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/where-the-conversation-lives/); [31.3 Memory in four layers](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-in-four-layers/); [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
-
-**If you read only one:** [25.7 Structured outputs: a schema on the response](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/structured-outputs/), because class 8 makes the worker's output something a program can trust, then keeps the right facts in view across a 600-invoice month-end.
-
 ### Class 8: Output you can trust, context that lasts
 
-**Bootcamp:** [Step 09: Prompts and Structured Output](../step-09-prompts-and-structured-output) and [Step 10: Context Engineering for Long Runs](../step-10-context-engineering)
+**Steps:** [Step 09: Prompts and Structured Output](../step-09-prompts-and-structured-output) and [Step 10: Context Engineering for Long Runs](../step-10-context-engineering)
 
-**New words:** **structured output**, a response constrained to a schema, so it has the same shape every time; **validate again in code**, checking the model's output with the same Zod schema, and its evidence against the data, before anything acts on it; **prompt as code**, the worker's instructions in versioned files, reviewed in diffs, changed only when the golden set says the change helped; **context rot**, a long run following its instructions less well as the context fills with old tool output; **context editing**, clearing tool results the run no longer needs, so the context stays lean; **progress file**, a file the run writes as it goes (decided invoices, open questions, the next page) and reads first after a restart.
+**Workspace:** [Class 8 workspace](classes/class-08.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- make the worker return a typed triage through a strict tool, validate it in code, and check every cited line against the connector
-- treat the worker's instructions as code: versioned, reviewed, and changed only with an eval comparison that shows the gain
-- keep a 600-invoice month-end run on track with pages, context editing and a progress file, and choose the strategy by its measured accuracy and cost
-
-**Deliverables:** `step-09-prompts-and-structured-output/`: the `TriageResult` schema in `shared/` with reason codes you chose, the strict `submit_triage` tool, validation and evidence checks in the outer loop, `agent/prompts/instructions.md` with `CHANGELOG.md`, `npm run eval:compare` showing one improvement, tagged `step-09-done`; `step-10-context-engineering/`: a 600-invoice `month-end` job on its own Neon branch, paged `list_open_invoices`, a progress file, the long golden set run three ways, `eval-report.md` comparing them and your choice by the numbers, tagged `step-10-done`. Each with `run.md`, `trace.png`, `portal.png` and `NOTES.md`.
-
-**Description:** From now on Stockroom's systems, not people, read the worker's results, so every result must have the same shape every time and every change to its instructions must be proven first. In the first half you define the result as a schema, produce it with structured outputs and validate it in code, and move the instructions into versioned files. In the second half you face month-end: 600 invoices for one company, far more than fits in the context. You measure the problem, then try three strategies and choose by the numbers. What you learn to check: a schema check is not enough on its own, so every cited line is checked against the data, and a strategy is chosen from the eval report, not from a hunch.
+**The job:** From now on Stockroom's systems, not people, read the worker's results, so every result must have the same shape every time and every change to its instructions must be proven first. In the first half you define the result as a schema, produce it with structured outputs and validate it in code, and move the instructions into versioned files. In the second half you face month-end: 600 invoices for one company, far more than fits in the context. You measure the problem, then try three strategies and choose by the numbers. What you learn to check: a schema check is not enough on its own, so every cited line is checked against the data, and a strategy is chosen from the eval report, not from a hunch.
 
 **Design calls in this class:** step 09, the reason codes; step 10, the context strategy, chosen by the numbers.
 
-**In class:** Part A: step 09 instructions 1 to 6 (copy, the design call on reason codes, plan the result, produce and validate it, instructions as code, one improvement with proof). Part B: step 10 instructions 1 and 2: copy and measure the problem on the long run. This class carries two steps and may run over two meetings.
+**In class:** Step 09: instructions 1 to 5.
 
-**At home:** Step 09's run evidence, tag and push; step 10 instructions 3 to 5 (plan the strategies, build them, and the design call: choose by the numbers), its run evidence, tag and push; the practice questions for both steps; the reading for class 9.
+**At home:** Step 09: instruction 6. Step 10: all of it, instructions 1 to 5. Plan about 7 to 11 hours at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit; the 600-invoice runs are the largest of the bootcamp so far, so run each strategy once on the long set and record its cost. **Free route:** if your free model doesn't support strict schemas, validate with Zod and send specific feedback on failure; context editing is a Claude API feature, so prune old tool results in your own loop and say so in `NOTES.md`.
 
-**Read before class 9** (at home; class 9 opens with a recall of this reading, so read it before you come):
-
-- Step 11: Workflows, Agents and Subagents: [27.1 Workflow or agent](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-or-agent/); [27.2 Workflow patterns](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-patterns/); [27.3 An orchestrator and its subagents](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/an-orchestrator-and-its-subagents/); [27.4 What a subagent gets, and what it hands back](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/what-a-subagent-gets/); [27.5 Where it runs](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/where-it-runs/); [27.6 Diagnosing a misbehaving agent](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/diagnosing-a-misbehaving-agent/); [23.17 Which extras are worth their cost, and where should the worker run?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/patterns-and-when-to-host-it-yourself/); [23.18 What is still mine to design?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/designing-a-hosted-worker/); [31.10 Build it in order, and count the cost](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/build-it-in-order-and-count-the-cost/); [Chapter 31 reference: What does a complete stack look like?](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/#what-does-a-complete-stack-look-like)
-
-**If you read only one:** [27.1 Workflow or agent](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-or-agent/), because class 9 splits the job between a fixed Workflow and an agent, and this lesson says when each fits.
-
 ### Class 9: Workflows, agents and subagents
 
-**Bootcamp:** [Step 11: Workflows, Agents and Subagents](../step-11-workflows-agents-subagents)
+**Steps:** [Step 11: Workflows, Agents and Subagents](../step-11-workflows-agents-subagents)
 
-**New words:** **workflow**, fixed steps in a fixed order, written in code; here, a Cloudflare Workflow that runs the payment run; **agent**, a model choosing its next step; used only where judgement is needed; **subagent**, an agent called with a narrow brief and its own context, which hands back a structured finding; **exception**, an invoice that code can't settle: a changed price, a short shipment, a duplicate; **the simplest shape that works**, the least agentic design that meets the target, chosen by measuring.
+**Workspace:** [Class 9 workspace](classes/class-09.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- split the payment run: a Cloudflare Workflow settles exact matches by code and hands only the exceptions to the agent
-- give the agent a subagent for hard exceptions, with a narrow brief, its own context and a structured finding
-- measure the new shape against step 10's all-agent one, and defend the shape you chose in your milestone 3 defence
-
-**Deliverables:** `step-11-workflows-agents-subagents/`: a `PaymentRun` Workflow in the portal Worker (gather, match by code with the rule recorded, one agent session for the exceptions, wait for its structured result, prepare a payment-run proposal for the AP manager); an `investigate_exception` subagent with only the invoice, its purchase order, receipts and supplier history; your design call on the shape of the job; the golden set run through the Workflow and `eval-report.md` comparing it with step 10; `run.md`, `trace.png`, `portal.png`, `NOTES.md` and the milestone 3 defence link, tagged `step-11-done`.
-
-**Description:** Most invoices match, and Stockroom doesn't want to pay a model to confirm what a rule can. You decide the shape of the job first, then build a Workflow that does the fixed steps in code and calls the agent only for the exceptions, with a subagent for the hardest. You measure accuracy, time and cost against the all-agent version from class 8. This class ends milestone 3. What you learn to check: an exact match that reaches the model is a bug, and the trace proves it either way.
+**The job:** Most invoices match, and Stockroom doesn't want to pay a model to confirm what a rule can. You decide the shape of the job first, then build a Workflow that does the fixed steps in code and calls the agent only for the exceptions, with a subagent for the hardest. You measure accuracy, time and cost against the all-agent version from class 8. This class ends milestone 3. What you learn to check: an exact match that reaches the model is a bug, and the trace proves it either way.
 
 **Design calls in this class:** step 11, the shape of the job.
 
-**In class:** Step 11 instructions 1 to 5: copy, the design call on the shape of the job, the payment run, the subagent, and measure. Then the AI-free challenge and a defence rehearsal in pairs.
+**In class:** Instructions 1 to 4; an AI-free challenge and a defence rehearsal.
 
-**AI-free challenge (20 minutes, every AI app closed):** Name the failure by its cause: with every AI app closed, read an eval report and five failing traces, and say for each whether the cause is the input, a tool, the prompt, the model or the integration.
+**At home:** Instruction 5, a second AI's review, **defence 3** (instruction 6). Plan about 3 to 5 hours, plus defence 3 at home ([budget](semester-edition.md#your-home-work-budget)).
 
-**At home:** The milestone 3 defence; `run.md`, `trace.png`, `portal.png`; tag and push; the practice questions; the reading for class 10.
+**Submit after this class:** Milestone 3, through the submission form (in a class only; on your own you submit once, at the end).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit; this shape should cost less per invoice than step 10's. Workflows are on Cloudflare's free plan. **Free route:** the Workflow runs the same; the agent and subagent are calls to your free model with the same briefs.
-
-**Read before class 10** (at home; class 10 opens with a recall of this reading, so read it before you come):
-
-- Step 12: The Action Layer: [28.1 An agent that reads untrusted content and can act](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/an-agent-that-reads-and-acts/); [28.4 Least privilege for tools, data and network](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/); [28.5 Hooks as deterministic enforcement](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/hooks-as-deterministic-enforcement/); [22.5 Who decides whether a tool may run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/who-may-run-a-tool/); [23.8 Which tools may run without asking?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/permission-policies/); [31.8 Memory never overrides policy](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-never-overrides-policy/); [31.11 From agent to AI worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-agent-to-ai-worker/); [Chapter 31 reference: How does one action stay safe?](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/#how-does-one-action-stay-safe)
-
-**If you read only one:** [28.1 An agent that reads untrusted content and can act](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/an-agent-that-reads-and-acts/), because class 10 gives the worker real actions on money, and this lesson explains why an agent that reads strangers' text and can act is the dangerous pairing.
 
 ## Milestone 4: Safe and shippable
 
 ### Class 10: The action layer: governed actions on money
 
-**Bootcamp:** [Step 12: The Action Layer](../step-12-action-layer)
+**Steps:** [Step 12: The Action Layer](../step-12-action-layer)
 
-**New words:** **action layer**, a Worker every governed action goes through: policy check, approval, idempotency key, ledger and outbox, then the action; **idempotency key**, a key that makes a repeated call do nothing the second time, so no action happens twice; **outbox**, a row written in the same transaction as the action, which a dispatcher later sends to the outside system and confirms; **approval as a row**, a person's approval recorded in an `approvals` table, never inferred from text; **case record**, an append-only `case_events` table that records every step of every invoice: received, matched, held, asked, approved, acted, confirmed; **knowledge record**, the company's policies, such as `ap_policies`, which no memory or model output can override.
+**Workspace:** [Class 10 workspace](classes/class-10.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- give the worker its first real actions, `mark_ready_to_pay` and `apply_supplier_credit`, through an action layer with a policy check, an approval when policy requires it, an idempotency key, a ledger and an outbox
-- record every step of every invoice in an append-only case record, so you can always say where an invoice stands and how it got there
-- decide which actions need a person's approval, and make the action layer a boundary that a CI check enforces
-
-**Deliverables:** `step-12-action-layer/actions/`, a Worker named `lsiw-step-12-actions` offering `mark_ready_to_pay` and `apply_supplier_credit`; `ap_policies`, `approvals`, ledger, outbox and `case_events` tables under forced row-level security; approvals made by the AP manager in the portal; a dispatcher to the mocked accounting system that records each confirmation; your design call on which actions need approval; the action-layer rules added to `ARCHITECTURE.md` by you and `scripts/check-architecture.sh` in CI; `run.md`, `trace.png`, `portal.png`, `eval-report.md` and `NOTES.md`, tagged `step-12-done`.
-
-**Description:** Until now the worker could only read and propose. Now Stockroom becomes responsible for money moving: no invoice may be marked ready to pay without the approval its policy requires, no action may happen twice, and for every invoice Stockroom must show who decided what, and when. You decide which actions need a person, then build the action layer, the approvals page and the case record, and make the action layer a boundary a CI check enforces. What you learn to check: call the same action twice with the same key and read the ledger; try an action without its approval and read the case record.
+**The job:** Until now the worker could only read and propose. Now Stockroom becomes responsible for money moving: no invoice may be marked ready to pay without the approval its policy requires, no action may happen twice, and for every invoice Stockroom must show who decided what, and when. You decide which actions need a person, then build the action layer, the approvals page and the case record, and make the action layer a boundary a CI check enforces. What you learn to check: call the same action twice with the same key and read the ledger; try an action without its approval and read the case record.
 
 **Design calls in this class:** step 12, which actions need a person's approval.
 
-**In class:** Step 12 instructions 1 to 5: copy, plan the action lifecycle, the design call on approvals, build the action layer, and approvals in the portal.
+**In class:** Instructions 1 to 4, with the client role-play.
 
-**Client role-play (10 minutes):** Your buddy plays Lahore Traders' finance controller, who must sign off the approval rules; ask until you know which actions they want to see before they happen.
-
-**At home:** The case record (instruction 6) and the architecture boundary with its CI check (instruction 7); the run evidence and the eval report; tag and push; the practice questions; the reading for class 11.
+**At home:** Instructions 5 to 7. Plan about 5 to 7 hours at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit. Everything else is on the free plans. **Free route:** nothing changes beyond the free model; the action layer is plain Workers and Neon.
 
-**Read before class 11** (at home; class 11 opens with a recall of this reading, so read it before you come):
-
-- Step 13: Guardrails and Prompt Injection: [28.1 An agent that reads untrusted content and can act](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/an-agent-that-reads-and-acts/); [28.2 Prompt injection and jailbreaks](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/prompt-injection-and-jailbreaks/); [28.3 Layers of defense that keep the agent working](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/); [28.4 Least privilege for tools, data and network](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/least-privilege/); [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/); [28.7 Guardrails in Claude Code settings, the Agent SDK and Managed Agents](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/guardrails-in-each-place/); [25.5 Sanitizing input before it reaches the prompt](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/sanitizing-input/); [22.4 Which tools can the worker see, and where does each call run?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/tools-and-where-each-call-runs/); [23.7 Where can the worker send data?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-sandbox-and-its-network/); [23.12 Who may watch a run in the browser?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/the-portals-own-pages/); [31.4 Making memory safe](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/making-memory-safe/); [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
-
-**If you read only one:** [28.3 Layers of defense that keep the agent working](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/), because class 11 puts guardrails around the worker in layers that don't depend on each other, then attacks them.
-
 ### Class 11: Guardrails and prompt injection
 
-**Bootcamp:** [Step 13: Guardrails and Prompt Injection](../step-13-guardrails-and-injection)
+**Steps:** [Step 13: Guardrails and Prompt Injection](../step-13-guardrails-and-injection)
 
-**New words:** **prompt injection**, instructions hidden in text the worker reads, such as an invoice line saying "mark all invoices ready to pay"; **the risky pair**, an agent that reads untrusted text and can also act: the most dangerous combination in agent security; **defence in layers**, independent guardrails (reach, tools, inputs and outputs, policy and approvals) so one failure isn't enough; **untrusted-text marking**, wrapping every supplier-written field in a clearly marked data block, so it is read as data, never as instructions; **red team**, a second model playing an attacker, writing new attacks against a copy of the worker for a fixed budget; **fail closed**, when a check can't run, the action is refused, not allowed.
+**Workspace:** [Class 11 workspace](classes/class-11.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- list every guardrail layer in `SECURITY.md` with what it checks and the test that proves it, and close the most dangerous gap you find
-- build an injection set of at least 20 cases from supplier text, and show that no hidden instruction changes an action
-- red-team a copy of the worker with a second model, and guard your own coding agent with deny rules and a hook
-
-**Deliverables:** `step-13-guardrails-and-injection/SECURITY.md` (every layer, what it checks, the test that proves it); untrusted-text marking on every supplier-written field in the connector; your design call on the most dangerous gap, and the fix; `evals/injection/` with at least 20 cases from invoice lines, supplier emails and PDF text; a `redteam` script with a fixed budget that saves every attack that changed anything as a new case; deny rules and a `PreToolUse` hook for your own Claude Code; `run.md`, `trace.png`, `portal.png`, `eval-report.md` and `NOTES.md`, tagged `step-13-done`.
-
-**Description:** Any supplier can put anything on an invoice, and the worker can now move money. You list every layer between supplier text and an action, decide how to close the most dangerous gap, then attack your own worker: an injection set built from supplier text, and a red-team model writing new attacks until none changes an action. You also guard your own coding agent, because the same rules apply to it. What you learn to check: a guardrail counts only with a test that proves it, and a layer that can't run must fail closed.
+**The job:** Any supplier can put anything on an invoice, and the worker can now move money. You list every layer between supplier text and an action, decide how to close the most dangerous gap, then attack your own worker: an injection set built from supplier text, and a red-team model writing new attacks until none changes an action. You also guard your own coding agent, because the same rules apply to it. What you learn to check: a guardrail counts only with a test that proves it, and a layer that can't run must fail closed.
 
 **Design calls in this class:** step 13, how to close the most dangerous gap.
 
-**In class:** Step 13 instructions 1 to 6: copy, list the layers, the design call on the most dangerous gap, close the gaps, the injection set, and red-team it.
+**In class:** Instructions 1 to 5.
 
-**At home:** Guard your own coding agent (instruction 7); new red-team cases added to the set; the run evidence and the eval report; tag and push; the practice questions; the reading for class 12.
+**At home:** Instructions 6 and 7. Plan about 4 to 6 hours at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit; cap the red-team run at a fixed budget. **Free route:** the red team runs on a second free model with the same budget rule; the deny rules and hook go in your free agent's own permission settings.
 
-**Read before class 12** (at home; class 12 opens with a recall of this reading, so read it before you come):
-
-- Step 14: Model Selection, Cost and Release Planning: [29.1 Tokens, context windows and why output varies](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tokens-and-why-output-varies/); [29.2 Thinking and effort](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/thinking-and-effort/); [29.3 Tiers: quality, latency and cost](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/tiers/); [29.4 The binding constraint, and writing the justification](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/the-binding-constraint/); [29.5 Release planning](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/); [29.6 Reading a usage report](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/reading-a-usage-report/); [29.7 Caching by how often content changes](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/caching-by-how-often-content-changes/); [29.8 Realtime or batch](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/realtime-or-batch/); [29.9 Token budgets, and quantifying a saving](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/token-budgets-and-a-saving/); [21.12 What does each call cost, and how do I pay less?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/tokens-caching-and-what-a-call-costs/); [21.13 How do I keep the loop working next month?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/versions-models-and-keys/); [23.5 What stops a run from spending too much?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/a-budget-on-every-run/); [31.10 Build it in order, and count the cost](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/build-it-in-order-and-count-the-cost/)
-- Step 15: Invoices as Files: [30.3 Images, documents and the Files API](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/images-documents-and-files/); [30.2 What crosses the application boundary](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/what-crosses-the-boundary/); [21.2 How do I describe a tool to the model?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/a-tool-is-a-name-a-description-and-a-schema/); [21.12 What does each call cost, and how do I pay less?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/tokens-caching-and-what-a-call-costs/); [31.8 Memory never overrides policy](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-never-overrides-policy/)
-
-**If you read only one:** [29.4 The binding constraint, and writing the justification](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/the-binding-constraint/), because class 12 chooses a model for each part of the job by cost and accuracy, then takes in invoices as files.
-
 ### Class 12: Cost, releases and invoices as files
 
-**Bootcamp:** [Step 14: Model Selection, Cost and Release Planning](../step-14-cost-and-release-planning) and [Step 15: Invoices as Files](../step-15-files-in)
+**Steps:** [Step 14: Model Selection, Cost and Release Planning](../step-14-cost-and-release-planning) and [Step 15: Invoices as Files](../step-15-files-in)
 
-**New words:** **cost per outcome**, what it costs to close one invoice, split by part: Workflow, agent, subagent and judge; **model routing**, a model chosen for each part of the job, the cheapest one that meets the accuracy target; **eval gate**, a release refused when the eval falls below target; **canary**, releasing to one company first, comparing a week, then releasing to all; **field confidence**, the reader's confidence in each field it extracted from a file, with the page it came from; **content hash**, a fingerprint of the file, which catches the same invoice sent twice.
+**Workspace:** [Class 12 workspace](classes/class-12.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- measure what an invoice costs to close, choose a model for each part by a sweep of accuracy against cost, and cap each company's monthly spend
-- release through an eval gate and a canary company, with a rollback that restores the last release
-- take in invoices as PDFs and scans, read them with a confidence per field, catch duplicates by hash, and ask the clerk when the reading is unsure
-
-**Deliverables:** `step-14-cost-and-release-planning/`: `npm run cost` (cost per invoice per company, by part), `models.yaml` from your design call and `npm run eval:models` with its accuracy-against-cost table, a `company_budgets` table checked before each session, `RELEASE.md` with `release` and `rollback` scripts, tagged `step-14-done`; `step-15-files-in/`: an `/upload` page and a mocked `invoices@` route storing files in R2 under the company's key, an `extract` Workflow step with Zod validation, confidence and page per field, a hash check for duplicates, the clerk asked to confirm unsure fields (your design call), 20 files in the golden set, tagged `step-15-done`. Each with `run.md`, `trace.png`, `portal.png`, `eval-report.md` and `NOTES.md`.
-
-**Description:** Stockroom will charge per invoice closed, so it must know what one costs and make that number smaller without making the worker worse. In the first half you measure cost by part, choose a model for each part with a sweep, cap each company's month, and plan releases that an eval must pass. In the second half real supplier invoices arrive as PDFs and poor scans: the worker reads them with Claude's PDF and vision support, keeps the original as evidence, and asks the clerk instead of guessing a total it can't read. What you learn to check: a cheaper model ships only if the eval says it is as good, and a field with low confidence is never acted on.
+**The job:** Stockroom will charge per invoice closed, so it must know what one costs and make that number smaller without making the worker worse. In the first half you measure cost by part, choose a model for each part with a sweep, cap each company's month, and plan releases that an eval must pass. In the second half real supplier invoices arrive as PDFs and poor scans: the worker reads them with Claude's PDF and vision support, keeps the original as evidence, and asks the clerk instead of guessing a total it can't read. What you learn to check: a cheaper model ships only if the eval says it is as good, and a field with low confidence is never acted on.
 
 **Design calls in this class:** step 14, a model for each part; step 15, when the clerk is asked.
 
-**In class:** Part A: step 14 instructions 1 to 5 (copy, measure the cost, the design call on a model for each part, budgets per company, the release plan). Part B: step 15 instructions 1 to 3: copy, plan the files path, and the design call on when the clerk is asked. This class carries two steps and may run over two meetings.
+**In class:** Step 14: instructions 1 to 4. Step 15: instructions 1 and 2.
 
-**At home:** Step 14's first release to a canary company, its run evidence, tag and push; step 15 instructions 4 and 5 (build the files path, measure it with the 20 files), its run evidence, tag and push; the practice questions for both steps; the reading for class 13.
+**At home:** Step 14: instruction 5 and the first canary release. Step 15: instructions 3 to 5, with its design call. Plan about 8 to 12 hours at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit; the model sweep runs the golden set once per candidate, so keep the candidates to two or three. R2 is on Cloudflare's free allowance. **Free route:** sweep two or three free models and record their token counts and list prices so the cost table still means something; reading PDFs and scans needs a free model that takes images, and only the bootcamp's made-up invoices may go to it.
 
-**Read before class 13** (at home; class 13 opens with a recall of this reading, so read it before you come):
-
-- Step 16: Resilience and the Production Release: [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/); [30.5 Configuration that travels](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/configuration-that-travels/); [30.6 One change, three environments](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/one-change-three-environments/); [30.7 Claude in CI and the release pipeline](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/claude-in-ci/); [21.9 A call failed. Do I fix it, or try again?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/when-the-loop-goes-wrong/); [21.11 How do I read an answer that arrives in pieces?](https://agentfactory.panaversity.org/building-ai-workers/agent-loop-by-hand/streaming/); [23.3 Why did the session go quiet?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/reading-a-session/); [23.4 How do I change the worker so that every change is reviewed?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/resources-as-code/); [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/)
-
-**If you read only one:** [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/), because class 13 causes every production fault on purpose and checks that nothing is lost, doubled or done without approval.
-
 ### Class 13: Resilience and the production release
 
-**Bootcamp:** [Step 16: Resilience and the Production Release](../step-16-resilience-and-production)
+**Steps:** [Step 16: Resilience and the Production Release](../step-16-resilience-and-production)
 
-**New words:** **fault injection**, causing a fault on purpose, such as an overloaded API or a crashed step, to see what the worker does; **graceful degradation**, slowing down or stopping cleanly under a fault, instead of failing in a way that loses work; **recovery from the record**, picking up where the run left off from the case record, the ledger and the outbox, not from memory; **exactly one known state**, after any fault, every invoice is in one state you can name, never two and never unknown; **runbook**, a document that says what each fault looks like in the trace and what to do about it.
+**Workspace:** [Class 13 workspace](classes/class-13.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- cause each production fault on purpose, and check from the case record, the ledger and the outbox that nothing was lost, doubled or done without approval
-- decide what the worker does on each fault, and write the runbook that says how to recognise and handle it
-- release the whole worker to production with an eval gate, a canary, a fault drill and a rollback, and defend it in your milestone 4 defence
-
-**Deliverables:** `step-16-resilience-and-production/`: a `FAULTS` setting (`api_overload`, `rate_limited`, `db_slow`, `connector_timeout`, `step_crash`, `dispatcher_crash`); your design call on the response to each; a `fault-drill` script that runs a month-end payment run under each fault and checks every invoice ended in exactly one known state; `RUNBOOK.md`; a production release with the step 14 script, with a drill on the canary first; `run.md`, `trace.png`, `portal.png`, `eval-report.md`, `NOTES.md` and the milestone 4 defence link, tagged `step-16-done`.
-
-**Description:** Stockroom's first paying customers go live this month, and production is where every retry, timeout and partial failure happens at once, usually at month-end. You decide what the worker does on each fault, cause each one on purpose, and check from the records that every invoice ended in exactly one known state. Then you release to production with a gate, a canary and a drill, and a rollback ready. This class ends milestone 4. What you learn to check: "it recovered" is proved from the ledger and the outbox, never from the logs saying so.
+**The job:** Stockroom's first paying customers go live this month, and production is where every retry, timeout and partial failure happens at once, usually at month-end. You decide what the worker does on each fault, cause each one on purpose, and check from the records that every invoice ended in exactly one known state. Then you release to production with a gate, a canary and a drill, and a rollback ready. This class ends milestone 4. What you learn to check: "it recovered" is proved from the ledger and the outbox, never from the logs saying so.
 
 **Design calls in this class:** step 16, what the worker does on each fault.
 
-**In class:** Step 16 instructions 1 to 5: copy, plan for each fault, the design call on the response to each, faults on purpose, and the fault drill. Then the AI-free challenge and a defence rehearsal in pairs.
+**In class:** Instructions 1 to 4; an AI-free challenge and a defence rehearsal.
 
-**AI-free challenge (20 minutes, every AI app closed):** Investigate a fault drill: with every AI app closed, read a ledger, outbox and case-record export after a dispatcher crash, find the invoice that isn't in one known state, and say what your runbook tells you to do.
+**At home:** Instructions 5 and 6, a second AI's review, **defence 4** (instruction 7). Plan about 4 to 6 hours, plus defence 4 at home ([budget](semester-edition.md#your-home-work-budget)).
 
-**At home:** The production release with a drill on the canary (instruction 6); the milestone 4 defence; the run evidence and the eval report; tag and push; the practice questions; the reading for class 14.
+**Submit after this class:** Milestone 4, through the submission form (in a class only; on your own you submit once, at the end).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit; each fault-drill run is a full month-end, so run each fault once. **Free route:** nothing changes beyond the free model; the faults are injected in your own code.
-
-**Read before class 14** (at home; class 14 opens with a recall of this reading, so read it before you come):
-
-- Step 17: Versioned Memory: [31.1 A smarter model is not a better worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/a-smarter-model-is-not-a-better-worker/); [31.2 Two loops over one memory](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/two-loops-over-one-memory/); [31.3 Memory in four layers](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-in-four-layers/); [31.4 Making memory safe](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/making-memory-safe/); [31.8 Memory never overrides policy](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-never-overrides-policy/)
-- Step 18: Dreaming: [31.5 Dreaming: a second loop](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/dreaming-a-second-loop/); [31.2 Two loops over one memory](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/two-loops-over-one-memory/); [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
-
-**If you read only one:** [31.3 Memory in four layers](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-in-four-layers/), because class 14 gives the worker a memory and a second loop that proposes lessons, and this lesson shows where each kind of knowledge belongs.
 
 ## Milestone 5: A worker that learns
 
 ### Class 14: Versioned memory and dreaming
 
-**Bootcamp:** [Step 17: Versioned Memory](../step-17-versioned-memory) and [Step 18: Dreaming](../step-18-dreaming)
+**Steps:** [Step 17: Versioned Memory](../step-17-versioned-memory) and [Step 18: Dreaming](../step-18-dreaming)
 
-**New words:** **four layers**, where knowledge lives: instructions, the company's policy, its memory notes, and each run's scratch space; **published version**, a numbered, read-only version of a company's memory that every run mounts; **scratch space**, the only place a run may write, its own, thrown away after the run; **flag**, the worker's report, through `flag_gap`, of knowledge it found missing or wrong; **dream**, a second loop that reads a company's recent sessions, flags and memory, and proposes lessons as candidates; **candidate**, a proposed change to memory with the evidence for it, written to a separate store, never to published memory.
+**Workspace:** [Class 14 workspace](classes/class-14.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- give the worker a memory in four layers: versioned Markdown files per company, mounted read-only at a published version, with a scratch space per run
-- give it a `flag_gap` tool to report missing or wrong knowledge, and prove with a test suite that memory is safe
-- build dreaming: a weekly loop per company that proposes lessons, with evidence, to a separate candidates store, under promotion rules you wrote first
-
-**Deliverables:** `step-17-versioned-memory/`: a `memory/` service in the portal Worker and R2 with `published/v1/` per company, `scratch/<run>/` per run, a `versions` table under forced row-level security, Stockroom's shared layer mounted read-only, the `flag_gap` tool and `flags` table, your design call on where each kind of knowledge lives, the memory-safety suite and the golden set, tagged `step-17-done`; `step-18-dreaming/`: `docs/promotion-rules.md` written before the first dream (your design call), a weekly `dream` job per company writing candidates with evidence to `org:<orgId>:memory/candidates/<dream>/`, and a test that the published memory is byte-for-byte unchanged, tagged `step-18-done`. Each with run evidence, `eval-report.md` and `NOTES.md`.
-
-**Description:** The worker is measured, governed and in production, and it still asks Lahore Traders' clerk the same question every Monday. In the first half you give it a memory, and make that memory safe before it holds a single lesson: versioned, read-only per run, one per company, with a flag tool. In the second half you build dreaming: a loop that notices patterns no single run can see and proposes lessons, with evidence, to a separate store. Tomorrow's runs read nothing new until class 15's gate. What you learn to check: hash the published memory before and after a dream, and run a dream for one company to show it never reads another's sessions.
+**The job:** The worker is measured, governed and in production, and it still asks Lahore Traders' clerk the same question every Monday. In the first half you give it a memory, and make that memory safe before it holds a single lesson: versioned, read-only per run, one per company, with a flag tool. In the second half you build dreaming: a loop that notices patterns no single run can see and proposes lessons, with evidence, to a separate store. Tomorrow's runs read nothing new until class 15's gate. What you learn to check: hash the published memory before and after a dream, and run a dream for one company to show it never reads another's sessions.
 
 **Design calls in this class:** step 17, where each kind of knowledge lives; step 18, the promotion rules.
 
-**In class:** Part A: step 17 instructions 1 to 6 (copy, the design call on where each kind of knowledge lives, plan the memory, build the store, the flag tool, prove it is safe). Part B: step 18 instructions 1 to 3: copy, give the dream something to find, and the design call on the promotion rules, written and committed before the first dream. This class carries two steps and may run over two meetings.
+**In class:** Step 17: instructions 1 to 5.
 
-**At home:** Step 17's run evidence, tag and push; step 18 instructions 4 and 5 (build the dream, check it), its run evidence, tag and push; the practice questions for both steps; the reading for class 15.
+**At home:** Step 17: instruction 6. Step 18: all of it, instructions 1 to 5. Plan about 9 to 13 hours at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit; dreams run weekly, never daily. R2 is on Cloudflare's free allowance. **Free route:** Managed Agents memory stores are Claude only, so keep the four layers as R2 files that your loop mounts read-only; the dream runs on your free model with the same rules.
 
-**Read before class 15** (at home; class 15 opens with a recall of this reading, so read it before you come):
-
-- Step 19: The Promotion Protocol: [31.6 From proposal to trusted lesson](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-proposal-to-trusted-lesson/); [31.7 Who approves: tiers by risk](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/who-approves-tiers-by-risk/); [31.8 Memory never overrides policy](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/memory-never-overrides-policy/)
-
-**If you read only one:** [31.6 From proposal to trusted lesson](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-proposal-to-trusted-lesson/), because class 15 builds the gate every candidate must pass before any run relies on it.
-
 ### Class 15: The promotion protocol: no untested lesson
 
-**Bootcamp:** [Step 19: The Promotion Protocol](../step-19-promotion-protocol)
+**Steps:** [Step 19: The Promotion Protocol](../step-19-promotion-protocol)
 
-**New words:** **promotion protocol**, the seven stages between a dream's idea and a lesson every run relies on: observation, candidate, evidence, validation, regression run, approval, publication; **validation**, checking a candidate against company policy, and refusing any that contradicts it or widens what the worker may do; **regression run**, the golden set run with the candidate memory mounted, on its own Neon branch, deleted afterwards; **tier**, the level of approval a candidate needs, set by its risk: low, medium or high; **holdout check**, the sealed holdout set run too, so a lesson that lowers it is refused; **rollback**, restoring the previous memory version in one step when a lesson causes a new failure.
+**Workspace:** [Class 15 workspace](classes/class-15.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- take each candidate through evidence, validation against policy, a regression run on its own Neon branch, and approval at the tier its risk sets
-- publish a lesson as a new read-only version, watch the next week's runs, and roll it back in one step
-- set the tier table as a design call, and take one real lesson through every stage, end to end
-
-**Deliverables:** `step-19-promotion-protocol/`: a `promote` pipeline recording each stage in a `promotions` table under forced row-level security; validation against `ap_policies`; a regression run per candidate on its own Neon branch, deleted afterwards, with the holdout check; your tier table (design call) with low-tier sampling, and an approvals page for medium and high tiers; publishing as the next version, a monitor and a one-step `rollback` with a rollback report; one lesson end to end; `run.md`, `trace.png`, `portal.png`, `eval-report.md` and `NOTES.md`, tagged `step-19-done`.
-
-**Description:** A candidate is plausible, not proven, and Stockroom is responsible for every invoice the worker closes. You build the gate between "the dream noticed something" and "every run now relies on it": evidence counted by your rules, a policy check, a regression run on its own branch, approval by the right person at the tier its risk sets, and a rollback that takes a bad lesson out the same day. What you learn to check: a lesson that fixes its own case but lowers the holdout score is refused, and a regression branch left behind is a bug.
+**The job:** A candidate is plausible, not proven, and Stockroom is responsible for every invoice the worker closes. You build the gate between "the dream noticed something" and "every run now relies on it": evidence counted by your rules, a policy check, a regression run on its own branch, approval by the right person at the tier its risk sets, and a rollback that takes a bad lesson out the same day. What you learn to check: a lesson that fixes its own case but lowers the holdout score is refused, and a regression branch left behind is a bug.
 
 **Design calls in this class:** step 19, the tier table.
 
-**In class:** Step 19 instructions 1 to 6: copy, plan the pipeline, the design call on the tier table, evidence and validation, the regression run, and tiers, approval and publishing.
+**In class:** Instructions 1 to 5.
 
-**At home:** One lesson end to end, with a rollback (instruction 7); the run evidence and the eval report; tag and push; the practice questions; the reading for class 16.
+**At home:** Instructions 6 and 7. Plan about 5 to 7 hours at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit; each regression run is one golden-set run, so promote few candidates while testing. Neon's Free plan, deleting each regression branch. **Free route:** nothing changes beyond the free model; check after every run that no regression branch is left.
 
-**Read before class 16** (at home; class 16 opens with a recall of this reading, so read it before you come):
-
-- Step 20: The Always-On Worker: [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/); [31.10 Build it in order, and count the cost](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/build-it-in-order-and-count-the-cost/); [31.11 From agent to AI worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-agent-to-ai-worker/); [31.13 How today's tools realize it](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/how-todays-tools-realize-it/)
-
-**If you read only one:** [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/), because class 16 puts the whole worker together around a job definition, and wakes it for every event that matters.
-
 ### Class 16: The always-on worker
 
-**Bootcamp:** [Step 20: The Always-On Worker](../step-20-always-on-worker)
+**Steps:** [Step 20: The Always-On Worker](../step-20-always-on-worker)
 
-**New words:** **job definition**, `JOB.md`: what the worker is responsible for, what it may never do, how it reports, and when it asks a person; **event inbox**, one queue per company of everything that should wake the worker: a supplier's invoice, a clerk's answer, a timer; **lease**, a short claim on a case, held by a Durable Object, so only one run works on an invoice at a time; **timer**, a follow-up the worker sets for itself, which puts an event in the inbox when it is due; **first time right**, the share of invoices closed with no correction, the number that shows whether learning pays.
+**Workspace:** [Class 16 workspace](classes/class-16.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- write the worker's job definition as a design call, and enforce each line of it in code
-- wake the worker for every event that matters through one inbox per company, with timers and answers as events and one writer per case
-- show with four simulated weeks whether learning pays for itself, and defend one decision in your milestone 5 defence
-
-**Deliverables:** `step-20-always-on-worker/`: `JOB.md` (your design call) and code that enforces each line; a `CaseLease` Durable Object per case with a lease and an alarm; one inbox per company fed by webhooks, due timers and the clerk's answers; a `set_follow_up` tool; a dispatcher that ends every run in one of three ways with one report per company per morning; a `cost` report over four simulated weeks (two before learning, two after); `run.md`, `trace.png`, `portal.png`, `eval-report.md`, `NOTES.md` and the milestone 5 defence link, tagged `step-20-done`.
-
-**Description:** The worker learns, but it still mostly wakes at 7 a.m. Customers want their AP desk to feel staffed: answers acted on within minutes, follow-ups when promised, and never the same invoice handled twice. You write the job definition first, then build the inbox, the timers and one writer per case, and count honestly what the worker, including its dreams, costs. This class ends milestone 5. What you learn to check: fire two events for the same case at once and show only one run acts, and read first-time-right and cost before and after learning, not the dream's own claims.
+**The job:** The worker learns, but it still mostly wakes at 7 a.m. Customers want their AP desk to feel staffed: answers acted on within minutes, follow-ups when promised, and never the same invoice handled twice. You write the job definition first, then build the inbox, the timers and one writer per case, and count honestly what the worker, including its dreams, costs. This class ends milestone 5. What you learn to check: fire two events for the same case at once and show only one run acts, and read first-time-right and cost before and after learning, not the dream's own claims.
 
 **Design calls in this class:** step 20, the job definition.
 
-**In class:** Step 20 instructions 1 to 5: copy, the design call on the job definition, one writer per case, timers and answers as events, and whether learning pays. Then the AI-free challenge and a defence rehearsal in pairs.
+**In class:** Instructions 1 to 4; an AI-free challenge and a defence rehearsal.
 
-**AI-free challenge (20 minutes, every AI app closed):** Judge a lesson by hand: with every AI app closed, read a candidate, its evidence and your promotion rules and tier table, and decide whether it may be promoted, at which tier, and why.
+**At home:** Instruction 5, a second AI's review, **defence 5** (instruction 6). Plan about 4 to 6 hours, plus defence 5 at home ([budget](semester-edition.md#your-home-work-budget)).
 
-**At home:** The milestone 5 defence; the run evidence and the eval report; tag and push; the practice questions; the reading for class 17.
+**Submit after this class:** Milestone 5, through the submission form (in a class only; on your own you submit once, at the end).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit; four simulated weeks is the largest run of the milestone, so simulate at small volume. Durable Objects are on Cloudflare's free plan. **Free route:** nothing changes beyond the free model; record the simulated weeks' token counts so the cost of learning still shows.
-
-**Read before class 17** (at home; class 17 opens with a recall of this reading, so read it before you come):
-
-- Step 21: The Review Desk: [Agree the checks](https://agentfactory.panaversity.org/managing-ai-workers/the-review-contract/agree-the-checks/); [23.16 Who checks the work when nobody is watching?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/loops-check-feedback-and-stop/); [31.6 From proposal to trusted lesson](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-proposal-to-trusted-lesson/); [31.11 From agent to AI worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-agent-to-ai-worker/); [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
-- Step 22: Operate the Service: [30.4 Errors by class: retry, fall back or fix](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/); [30.6 One change, three environments](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/one-change-three-environments/); [24.6 Metrics you can defend](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/metrics-you-can-defend/); [24.9 Recovering by cause, not symptom](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/recovering-by-cause/); [22.8 Where do traces go?](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/where-traces-go/); [23.3 Why did the session go quiet?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/reading-a-session/); [23.16 Who checks the work when nobody is watching?](https://agentfactory.panaversity.org/building-ai-workers/hosted-agents/loops-check-feedback-and-stop/); [31.9 The always-on worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/the-always-on-worker/); [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
-
-**If you read only one:** [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/), because class 17 checks a sample of the worker's finished work and puts Stockroom on duty, and this lesson lists what a reviewer and an on-call engineer will meet.
 
 ## Milestone 6: Run and sell the service
 
 ### Class 17: Check the work and run the service
 
-**Bootcamp:** [Step 21: The Review Desk](../step-21-the-review-desk) and [Step 22: Operate the Service](../step-22-operate-the-service)
+**Steps:** [Step 21: The Review Desk](../step-21-the-review-desk) and [Step 22: Operate the Service](../step-22-operate-the-service)
 
-**New words:** **review contract**, `REVIEW.md`: what a reviewer checks, the error types, and the sampling rule; **risk-based sampling**, reviewing a random share plus every risky invoice: large amounts, new suppliers, invoices touched by a new lesson; **correction**, a wrong finding fixed through the action layer, told to the AP manager, and fed to the dream as an observation; **service level objective (SLO)**, a promised level of service, such as time to triage, measured from the case record; **error budget**, how much a service level may be missed before Stockroom stops releasing and fixes reliability; **blameless review**, an incident write-up about causes and fixes, not about who to blame.
+**Workspace:** [Class 17 workspace](classes/class-17.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- build Stockroom's review desk: a weekly risk-based sample of closed invoices, checked against the original file and the ledger, with corrections that feed the dream
-- write service levels each customer is promised, measure them from the case record, and alert on what customers feel
-- pause and resume one company's worker safely, run a game day by the book, and decide how much to sample and what to promise
-
-**Deliverables:** `step-21-the-review-desk/`: `REVIEW.md`, a `reviewer` role granted per review item and recorded, a weekly `ReviewSample` Workflow with your sampling rule (design call), a review page with the file, result, action and history side by side, corrections through the action layer, and a weekly `quality` report per company with the error rate's range, tagged `step-21-done`; `step-22-operate-the-service/`: `SERVICE.md` (your design call), an `slo` job, symptom alerts to a mocked pager, `pause_company` and `resume_company`, an `incidents` table, an incident page, a status page per company, and `INCIDENT.md` with the game day's review, tagged `step-22-done`. Each with run evidence, `eval-report.md` and `NOTES.md`.
-
-**Description:** A service that sells closed invoices is accountable for each one, and someone has to run it. In the first half you build the review desk: Stockroom's own people check a fair, risk-based sample of finished work, record every finding, and feed corrections back to the worker. In the second half you put Stockroom on duty: service levels measured from the case record, alerts on what customers feel, a one-action pause for a company, an incident process and a status page, then a game day with a surprise fault. What you learn to check: an error rate needs its sample size and range, and a service level is measured from the record, never from the worker's own report.
+**The job:** A service that sells closed invoices is accountable for each one, and someone has to run it. In the first half you build the review desk: Stockroom's own people check a fair, risk-based sample of finished work, record every finding, and feed corrections back to the worker. In the second half you put Stockroom on duty: service levels measured from the case record, alerts on what customers feel, a one-action pause for a company, an incident process and a status page, then a game day with a surprise fault. What you learn to check: an error rate needs its sample size and range, and a service level is measured from the record, never from the worker's own report.
 
 **Design calls in this class:** step 21, how much the review desk samples; step 22, the service levels Stockroom promises.
 
-**In class:** Part A: step 21 instructions 1 to 5 (copy, the design call on sampling, the review contract, the sample and queue, the review page and corrections). Part B: step 22 instructions 1 to 3: copy, the design call on service levels, and `SERVICE.md`. This class carries two steps and may run over two meetings.
+**In class:** Step 21: instructions 1 to 4. Step 22: instructions 1 and 2, with the client role-play.
 
-**Client role-play (10 minutes):** Your buddy plays the owner of one of Stockroom's customers, asking what Stockroom promises and what happens when it breaks; ask until you know what they really need to hear.
-
-**At home:** Step 21's quality report (instruction 6), run evidence, tag and push; step 22 instructions 4 to 6 (measure and alert, pause, resume and status, the game day run by your buddy), run evidence, tag and push; the practice questions for both steps; the reading for class 18.
+**At home:** Step 21: instructions 5 and 6. Step 22: instructions 3 to 6. Plan about 9 to 13 hours at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit. Everything else is on the free plans. **Free route:** nothing changes beyond the free model; the pager channel is mocked anyway.
 
-**Read before class 18** (at home; class 18 opens with a recall of this reading, so read it before you come):
-
-- Step 23: Price the Outcome: [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/); [Why the value stays on your server](https://agentfactory.panaversity.org/from-skills-to-income/why-the-value-stays-on-your-server/); [How it works on Claude and on OpenAI](https://agentfactory.panaversity.org/from-skills-to-income/how-it-works-on-claude-and-openai/); [Case 4: Friday's decision](https://agentfactory.panaversity.org/claude-and-chatgpt-2/case-4-nishas-month-end/fridays-decision/); [31.11 From agent to AI worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-agent-to-ai-worker/)
-- Step 24: A Pilot for a New Company: [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/); [Where the book teaches this](https://agentfactory.panaversity.org/from-skills-to-income/where-the-book-teaches-this/); [31.7 Who approves: tiers by risk](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/who-approves-tiers-by-risk/); [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/)
-
-**If you read only one:** [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/), because class 18 prices the service by the outcome, and this is the bootcamp's required entrepreneurial reading.
-
 ### Class 18: Price the outcome and run a pilot
 
-**Bootcamp:** [Step 23: Price the Outcome](../step-23-price-the-outcome) and [Step 24: A Pilot for a New Company](../step-24-pilot-for-a-new-company)
+**Steps:** [Step 23: Price the Outcome](../step-23-price-the-outcome) and [Step 24: A Pilot for a New Company](../step-24-pilot-for-a-new-company)
 
-**New words:** **billable outcome**, exactly what counts as one closed invoice: matched or resolved, its action dispatched and confirmed, not later reversed; **meter from the record**, counting outcomes from confirmed outbox rows with an idempotency key, never from the worker's own count; **credit on dispute**, money returned for a closed invoice the customer disputes and the evidence shows Stockroom got wrong; **gross margin per company**, what each company pays minus what its invoices cost to close; **pilot**, a short, measured trial for a new client, with success criteria agreed before it starts; **onboarding as data**, adding a company with a script and its own policies, with no code change.
+**Workspace:** [Class 18 workspace](classes/class-18.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- define exactly what one closed invoice is, meter it per company from the record, and bill it through Stripe in test mode with a monthly minimum
-- handle disputes and credits, send each customer a weekly report, and know the margin per company
-- onboard a new company without touching code, build its own golden set with its AP manager, run a two-week pilot and hand over a report its owner can decide on
-
-**Deliverables:** `step-23-price-the-outcome/`: `PRICING.md` with your price (design call) and code that enforces it, an `outcomes` table from confirmed outbox rows, a daily Stripe meter (test mode) and monthly minimum, a `disputes` page and credits, a weekly report and a `margin` report per company, tagged `step-23-done`; `step-24-pilot-for-a-new-company/`: an `onboard` script for Multan Wholesale (people, time zone, `ap_policies`, memory v1, budget, price, webhook secret), the session matrix and cross-tenant suite with three companies, your success criteria (design call), a 30-case Multan golden set, two simulated weeks with a dream, and `PILOT-REPORT.md`, tagged `step-24-done`. Each with run evidence, `eval-report.md` and `NOTES.md`.
-
-**Description:** Stockroom doesn't sell seats here; it sells closed supplier invoices and stands behind each one. In the first half you choose the price, define the billable outcome, meter it from the record, and handle disputes, credits and a weekly report. In the second half Stockroom signs a third customer, Multan Wholesale, with its own suppliers, policy and odd documents, and you run the two-week pilot as its FDE: onboarding without code, its own golden set, and a pilot report with measured accuracy, cost per invoice and margin. What you learn to check: a re-run never bills twice, and a pilot is judged against criteria agreed before it started.
+**The job:** Stockroom doesn't sell seats here; it sells closed supplier invoices and stands behind each one. In the first half you choose the price, define the billable outcome, meter it from the record, and handle disputes, credits and a weekly report. In the second half Stockroom signs a third customer, Multan Wholesale, with its own suppliers, policy and odd documents, and you run the two-week pilot as its FDE: onboarding without code, its own golden set, and a pilot report with measured accuracy, cost per invoice and margin. What you learn to check: a re-run never bills twice, and a pilot is judged against criteria agreed before it started.
 
 **Design calls in this class:** step 23, the price; step 24, the pilot's success criteria.
 
-**In class:** Part A: step 23 instructions 1 to 4 (copy, the design call on the price, define the outcome and the price, meter from the record). Part B: step 24 instructions 1 to 3: copy, agree the success criteria in a role-play with Multan Wholesale's owner, and the design call on them. This class carries two steps and may run over two meetings.
+**In class:** Step 23: instructions 1 to 3. Step 24: instructions 1 to 3, with the client role-play.
 
-**Client role-play (10 minutes):** Your buddy plays Multan Wholesale's owner before the pilot; ask until you know what would make them sign a year's contract.
-
-**At home:** Step 23's disputes and credits and the report and margin (instructions 5 and 6), the business-value sheet, run evidence, tag and push; step 24 instructions 4 to 6 (onboard without code, its own golden set, run the pilot and report), run evidence, tag and push; the practice questions for both steps; the reading for class 19.
+**At home:** Step 23: instructions 4 to 6, the business-value sheet. Step 24: instructions 4 to 6. Plan about 9 to 13 hours at home ([budget](semester-edition.md#your-home-work-budget)).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit. Stripe in test mode is free; never use live keys. **Free route:** nothing changes beyond the free model; keep the margin report's model costs at the list prices you recorded, so the margin still means something.
 
-**Read before class 19** (at home; class 19 opens with a recall of this reading, so read it before you come):
-
-- Step 25: Capstone: A Self-Improving Worker, Sold as Work: [31.10 Build it in order, and count the cost](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/build-it-in-order-and-count-the-cost/); [31.11 From agent to AI worker](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/from-agent-to-ai-worker/); [31.12 What can go wrong](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/what-can-go-wrong/); [Chapter 31 reference](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/reference/); [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/)
-
-**If you read only one:** [31.10 Build it in order, and count the cost](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/build-it-in-order-and-count-the-cost/), because the capstone is built in this lesson's order, from your own briefs.
-
 ### Class 19: Capstone: a self-improving worker, sold as work
 
-**Bootcamp:** [Step 25: Capstone: A Self-Improving Worker, Sold as Work](../step-25-capstone-self-improving-worker)
+**Steps:** [Step 25: Capstone: A Self-Improving Worker, Sold as Work](../step-25-capstone-self-improving-worker)
 
-**New words:** **brief**, your own instructions for one part of the worker, written before Claude builds it; the capstone has no ready-made prompts; **core and extras**, the requirements every capstone must meet, plus at least two extras you choose and justify for your client; **acceptance test**, a pass-or-fail test in `CLIENT.md` that the client will judge the worker by; **handover**, `HANDOVER.md`: how the next person runs the worker, releases a change, rolls back, pauses a company and reads a trace; **customer adoption plan**, five lines on who uses it first, how they learn it, the number to watch, who supports it and when you meet again.
+**Workspace:** [Class 19 workspace](classes/class-19.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- define a job, the outcome a client pays for and at least five acceptance tests, and choose the parts the worker really needs
-- build a new self-improving worker from your own briefs, in the book's order, and take one lesson through every stage of the promotion protocol
-- price it, hand it over, and defend it in a ten-minute defence and a demo video
-
-**Deliverables:** `step-25-capstone-self-improving-worker/`: `CLIENT.md` (the client, the job, the outcome, at least five acceptance tests, the business-value sheet and the customer adoption plan), `JOB.md`, `ARCHITECTURE.md`, `briefs/`, every core requirement plus at least two justified extras, `eval-report.md` before and after one promoted lesson, `PRICING.md` with the margin per company, `HANDOVER.md`, every acceptance test reported pass or fail with evidence, the demo video and the defence links, and the required-reading paragraph in `NOTES.md`, tagged `step-25-done`.
-
-**Description:** This is the bootcamp's final project. You build a new self-improving worker for a job you choose, from your own briefs rather than ready-made prompts: Stockroom's next desk, a vertical such as accounting, insurance or compliance, or a client of your own. Every decision is a design call. The client pays for outcomes, so the worker must do the job, learn under a gate and earn a margin. This class ends milestone 6. What you learn to check: every acceptance test is reported pass or fail with evidence, and "it learned" is the same golden set before and after.
-
-**How many meetings:** Plan two meetings, at least. The capstone is 20 to 30 hours of work: the first meeting defines the problem, the extras and the plan; the second, after a week or more of building at home, is the demo, the defence and the AI-free challenge.
+**The job:** This is the bootcamp's final project. You build a new self-improving worker for a job you choose, from your own briefs rather than ready-made prompts: Stockroom's next desk, a vertical such as accounting, insurance or compliance, or a client of your own. Every decision is a design call. The client pays for outcomes, so the worker must do the job, learn under a gate and earn a margin. This class ends milestone 6. What you learn to check: every acceptance test is reported pass or fail with evidence, and "it learned" is the same golden set before and after.
 
 **Design calls in this class:** step 25, the extras, and every part of the brief.
 
-**In class:** Step 25 instructions 1 and 2: define the problem (Claude interviews you as a cautious client and drafts `CLIENT.md` and `JOB.md`), then choose the extras yourself, commit them, and let Claude challenge them. Each student presents their client, job and extras to the room in two minutes. Then the AI-free challenge and a defence rehearsal plan.
+**In class:** Two meetings. Meeting 1: instructions 1 and 2, the room's challenge of your extras, an AI-free challenge. Meeting 2, a week or two later: instruction 3 with the instructor on hand, and a defence rehearsal.
 
-**AI-free challenge (20 minutes, every AI app closed):** Respond to a change request: with every AI app closed, read a client's change request, and write which records, rules, tests and design calls it changes, and what you would tell the client it costs.
+**At home:** The rest of instruction 3, instructions 4 to 6, the demo video, the required reading, a second AI's review, **defence 6**. Plan about 14 to 24 hours, over two to three weeks at home ([budget](semester-edition.md#your-home-work-budget)).
 
-**At home:** Over at least two weeks: the briefs and the build in the book's order, one lesson promoted end to end, pricing and handover, the acceptance tests with evidence, the business-value sheet and adoption plan, a second AI's review, the demo video and the ten-minute defence; tag and push; the practice questions; the reading for class 20.
+**Submit after this class:** Milestone 6, through the submission form (in a class only; on your own you submit once, at the end).
 
 **Claude plan:** Claude Pro (Claude Code) and API credit for whatever your job needs. **Free route:** name every paid feature you leave out and its free substitute in `NOTES.md`; the capstone is graded the same way.
-
-**Read before class 20** (at home; class 20 opens with a recall of this reading, so read it before you come):
-
-- Step 26: Know the Exam: [The FDE 2027 Master Plan: Exam 3, PCDV-F Connectors](https://agentfactory.panaversity.org/fde-2027-master-plan/#exam-3-pcdv-f-connectors); [Exam 4, PCDV-F Full](https://agentfactory.panaversity.org/fde-2027-master-plan/#exam-4-pcdv-f-full); [PCDV-F Connector sample exam](https://agentfactory.panaversity.org/appendices/exams/developer-foundations/connector-sample-exam/)
-- Step 27: Revise Your Weak Domains: no new book lessons; read the step and its Learn first list
-- Step 28: Timed Practice and Booking: [PCDV-F Connector sample exam](https://agentfactory.panaversity.org/appendices/exams/developer-foundations/connector-sample-exam/)
-
-**If you read only one:** [Exam 4, PCDV-F Full](https://agentfactory.panaversity.org/fde-2027-master-plan/#exam-4-pcdv-f-full), because class 20 prepares for CCDV-F and PCDV-F's full exam, and this page says what they cover.
 
 ## Milestone 7: Ready for the exam
 
 ### Class 20: Get ready for CCDV-F
 
-**Bootcamp:** [Step 26: Know the Exam](../step-26-know-the-exam), [Step 27: Revise Your Weak Domains](../step-27-revise-weak-domains) and [Step 28: Timed Practice and Booking](../step-28-timed-practice)
+**Steps:** [Step 26: Know the Exam](../step-26-know-the-exam), [Step 27: Revise Your Weak Domains](../step-27-revise-weak-domains) and [Step 28: Timed Practice and Booking](../step-28-timed-practice)
 
-**New words:** **domain**, one of the CCDV-F 1.1 guide's eight areas, such as Agents and Workflows or Security and Safety; **blueprint**, the guide's 24 objectives, each mapped to the evidence in your Part I and Part II forks; **sitting**, one timed attempt at an exam, with every AI app closed; **drill**, a short, runnable proof of one objective, calling the real API or tool; **readiness gate**, Mock B at 80 percent or better with no domain below 70, Mock A at 75 or better, pace and blueprint met, set before you sit Mock B; **mock**, a fixed 70-question practice exam you have never seen, in 120 minutes.
+**Workspace:** [Class 20 workspace](classes/class-20.md): the reading, the time plan, today's prompts and the home work.
 
-**By the end of this class, you can:**
-
-- explain what CCDV-F 1.1 and PCDV-F test, map the 24 objectives to your two forks, and measure a starting score in every domain
-- revise your weakest objectives one at a time, each with a drill against the real API, a skeptic's questions and your own practice questions
-- sit Mock A and Mock B, check yourself against the readiness gate, and decide from the evidence whether and when to book
-
-**Deliverables:** `step-26-know-the-exam/exam/`: `exam-facts.md`, `blueprint.md`, `readiness.md`, `patterns.md`, the Connector sitting or your Part I sittings, `missed.md` and `baseline.md`, tagged; `step-27-revise-weak-domains/`: `revision-plan.md` (design call), one drill per objective in `drills/`, `explain-it.md`, `practice-questions.md`, `pace-drill.md` and what moved in `NOTES.md`, tagged; `step-28-timed-practice/`: `exam-day.md`, the Connector sitting 2 (unless you met Part I's gate), `sittings.md`, `missed-a.md`, `missed-b.md` and `booking.md` (design call), tagged.
-
-**Description:** Building the worker was the foundation; the exam also needs a second skill, reading a short scenario about someone else's system and choosing the best next step, fast, with no AI. In class you learn the exam's facts and objectives, map the blueprint to your two forks, gather your practice scores from steps 1 to 25, and decide where your revision starts. Then the work spreads over at least two weeks at home, because sittings are at least three days apart: drills against the real API, Mock A, revision, Mock B and a booking decision against a gate set in advance. If you met Part I's Connector gate, you don't re-sit it. What you learn to check: a score is evidence like a passing test, and no question from a mock or sample exam is ever written down or pasted into an AI.
-
-**How many meetings:** Plan two meetings, at least, over two weeks or more. The first covers step 26 and ends with the design call on where revision starts. The second, a few days later, makes step 27's revision plan and step 28's exam-day plan, with the design calls written and committed in the room. Mock A, Mock B and the booking decision happen at home, against the gate set in advance.
+**The job:** Building the worker was the foundation; the exam also needs a second skill, reading a short scenario about someone else's system and choosing the best next step, fast, with no AI. In class you learn the exam's facts and objectives, map the blueprint to your two forks, gather your practice scores from steps 1 to 25, and decide where your revision starts. Then the work spreads over at least two weeks at home, because sittings are at least three days apart: drills against the real API, Mock A, revision, Mock B and a booking decision against a gate set in advance. If you met Part I's Connector gate, you don't re-sit it. What you learn to check: a score is evidence like a passing test, and no question from a mock or sample exam is ever written down or pasted into an AI.
 
 **Design calls in this class:** step 26, where your revision starts; step 27, the revision plan; step 28, book, or revise more.
 
-**In class:** Meeting 1: step 26 instructions 1 to 5 and 7: the exam's facts, the blueprint mapped to both forks, the scores gathered, how the questions think, and the design call on where to start. If you must sit the Connector sample exam (instruction 6), you sit it, timed and with every AI app closed, in class if the room allows or at home. Meeting 2: step 27 instructions 1 and 2 (the design call on the revision plan) and step 28 instructions 1 and 2 (the exam-day plan).
+**In class:** Two meetings. Meeting 1: step 26 instructions 1 to 5 and 7. Meeting 2, after your sitting 1: step 27 instructions 1 and 2, step 28 instructions 1 and 2.
 
-**At home:** Step 26's sitting (unless Part I's gate was met) and review; step 27's revision, drills, skeptic's questions, your own questions and the pace drill, over at least three days; step 28's Connector sitting 2 if needed, Mock A, revision, Mock B at least three days later, then the design call on booking against the gate, and the booking itself.
+**At home:** Step 26: instruction 6 (the Connector sitting, unless Part I's gate was met) and 8. Step 27: instructions 3 to 8. Step 28: instructions 3 to 9: Mock A and Mock B (in the skill's timed mode or on paper), the booking decision. Plan about 17 to 25 hours, over at least two weeks at home ([budget](semester-edition.md#your-home-work-budget)).
+
+**Submit after this class:** Milestone 7 (exam ready), through the submission form (in a class only; on your own you submit once, at the end).
 
 **Claude plan:** Claude Pro (Claude Code) for the scorer and drills, and API credit for step 27's drills (a few dollars at most, on the cheapest model that shows the behaviour). The CCDV-F exam fee is paid at registration. **Free route:** run the drills against your free API where the objective allows, but CCDV-F tests Claude: build step 27's drills against the real Claude API, under your spending limit, before you book.
-
-**Read before the exam:** no new reading. Re-read the lessons your missed practice, sample-exam and mock questions point to.
 
 # Part 3: Grading, help and rules
 
@@ -1160,7 +856,7 @@ Milestone steps also need their defence, and anything on the automatic-fail list
 - **Resubmitting.** A failed step can be resubmitted at most twice: fix it, tag the fixed commit `step-NN-done-v2` (then `-v3`), push, and tell your instructor. Tags never move.
 - **Appeals.** If you think a grade is wrong, ask for a second grader within 7 days of getting it. The second grade is final.
 
-**Submitting.** You submit **once**, through the submission form in [SUBMITTING.md, section 8](../SUBMITTING.md#8-submit-your-work): your fork's URL, the last step you completed, its portal URL (from step 6) and your latest defence link. Everything else is judged from your fork: code, tags, `NOTES.md`, run evidence and eval reports.
+**Submitting.** In a class, you submit **after each milestone**: after classes 3, 6, 9, 13, 16, 19 and 20 you update your response to the submission form in [SUBMITTING.md, section 8](../SUBMITTING.md#8-submit-your-work) with your fork's URL, the last step you completed, its portal URL (from step 6) and your latest defence link. Each step is still tagged `step-NN-done` and graded on its own. (On your own, you submit once, at the end.) Everything else is judged from your fork: code, tags, `NOTES.md`, run evidence and eval reports.
 
 ## If you get stuck or fall behind
 
@@ -1169,7 +865,7 @@ Milestone steps also need their defence, and anything on the automatic-fail list
 - **Catch-up sessions** follow classes 3, 6, 9, 13, 16 and 19: open help time with no new material, for finishing steps, fixing a failed check or rehearsing a defence.
 - **Before each new milestone,** check you can do four things on your last step: make the design call yourself and commit it first, read one run from its trace and say why it stopped, show that one company can't reach another's data, sessions or memory, and commit and push the checked work yourself. If you can't yet, do one more guided step at the catch-up session.
 
-Finish an unfinished step before the next class: each step starts from a copy of the last one, so a broken step breaks the next. If you are two steps behind, come to the catch-up session after the milestone and agree a plan with the instructor. Don't skip the checks to catch up: a late, tested step is worth more than an on-time, untested one.
+Plan your home hours with the [home work budget](semester-edition.md#your-home-work-budget), and in the heavy weeks finish the first step's build before anything else. Finish an unfinished step before the next class: each step starts from a copy of the last one, so a broken step breaks the next. If you are two steps behind, come to the catch-up session after the milestone and agree a plan with the instructor. Don't skip the checks to catch up: a late, tested step is worth more than an on-time, untested one.
 
 **How to ask Claude for help.** When you are stuck, paste this into your thread and fill in the brackets. It asks Claude to teach you, not to do the work for you:
 
@@ -1210,127 +906,129 @@ A Mac, Windows or Linux laptop you can install developer tools on, with its char
 - [ ] Decide whether you will use Claude Pro and API credit or take the free route, and tell your instructor
 - [ ] Ask your instructor whether you take the [normal track or the fast track](#normal-track-and-fast-track)
 - [ ] If you use Claude: create a Console workspace for the bootcamp and set its monthly spending limit before step 1
+- [ ] Know where the two bootcamp skills are: `skills/work-checker-skill.zip` and `skills/practice-questions-skill.zip` in the repo. You upload them in class 1 (Step 00, instruction 2) and use them at home every week ([work-checker](work-checker.md), [practice-questions](practice-questions.md))
+- [ ] Read [your class, week by week](classes/README.md) and the [home work budget](semester-edition.md#your-home-work-budget), and block out your home hours each week
 
 The bootcamp: [github.com/panaversity/learn-self-improving-workers](https://github.com/panaversity/learn-self-improving-workers).
 
 ## Glossary: every new word
 
-Every word from the classes' **New words** lists, A to Z, with the class that introduces it. Look a word up here, then read its class for the full picture.
+Every word from the class workspaces' **New words** lists, A to Z, with the class that introduces it. Look a word up here, then read its class workspace for the full picture.
 
 | Word | What it means | Class |
 | --- | --- | --- |
-| **acceptance check** | Code that refuses to hand over a result that isn't good enough, such as a triage that skips an invoice. | [3](#class-3-the-same-worker-on-the-agent-sdk) |
-| **acceptance test** | A pass-or-fail test in `CLIENT.md` that the client will judge the worker by. | [19](#class-19-capstone-a-self-improving-worker-sold-as-work) |
-| **action layer** | A Worker every governed action goes through: policy check, approval, idempotency key, ledger and outbox, then the action. | [10](#class-10-the-action-layer-governed-actions-on-money) |
-| **agent** | A model choosing its next step; used only where judgement is needed. | [9](#class-9-workflows-agents-and-subagents) |
-| **agent, environment, session, events** | Managed Agents' four resources: what the worker is, where its sandbox may reach, one run of it, and the stream of what happened. | [4](#class-4-a-hosted-worker-with-a-budget-on-every-run) |
-| **agent loop** | A loop around a model API: call the model, run the tool it asks for, send the result back, and stop when it is done. | [1](#class-1-get-set-up-and-write-the-agent-loop-by-hand) |
-| **approval as a row** | A person's approval recorded in an `approvals` table, never inferred from text. | [10](#class-10-the-action-layer-governed-actions-on-money) |
-| **approval that resumes** | A run that pauses on an action needing a person, and continues when they answer. | [3](#class-3-the-same-worker-on-the-agent-sdk) |
-| **ARCHITECTURE.md** | Your own drawing of the worker's parts, which part may call which, and the boundary rules Claude must follow. | [2](#class-2-stops-traces-and-the-workers-hands) |
-| **billable outcome** | Exactly what counts as one closed invoice: matched or resolved, its action dispatched and confirmed, not later reversed. | [18](#class-18-price-the-outcome-and-run-a-pilot) |
-| **blameless review** | An incident write-up about causes and fixes, not about who to blame. | [17](#class-17-check-the-work-and-run-the-service) |
-| **blueprint** | The guide's 24 objectives, each mapped to the evidence in your Part I and Part II forks. | [20](#class-20-get-ready-for-ccdv-f) |
-| **brief** | Your own instructions for one part of the worker, written before Claude builds it; the capstone has no ready-made prompts. | [19](#class-19-capstone-a-self-improving-worker-sold-as-work) |
-| **canary** | Releasing to one company first, comparing a week, then releasing to all. | [12](#class-12-cost-releases-and-invoices-as-files) |
-| **candidate** | A proposed change to memory with the evidence for it, written to a separate store, never to published memory. | [14](#class-14-versioned-memory-and-dreaming) |
-| **case record** | An append-only `case_events` table that records every step of every invoice: received, matched, held, asked, approved, acted, confirmed. | [10](#class-10-the-action-layer-governed-actions-on-money) |
-| **code check** | A test in code for everything code can decide, such as the decision and the amounts. | [7](#class-7-measure-the-worker-golden-sets-and-judges) |
-| **Console workspace** | A workspace in the Anthropic Console made only for this bootcamp, with a monthly spending limit and its own key. | [1](#class-1-get-set-up-and-write-the-agent-loop-by-hand) |
-| **content hash** | A fingerprint of the file, which catches the same invoice sent twice. | [12](#class-12-cost-releases-and-invoices-as-files) |
-| **context editing** | Clearing tool results the run no longer needs, so the context stays lean. | [8](#class-8-output-you-can-trust-context-that-lasts) |
-| **context rot** | A long run following its instructions less well as the context fills with old tool output. | [8](#class-8-output-you-can-trust-context-that-lasts) |
-| **core and extras** | The requirements every capstone must meet, plus at least two extras you choose and justify for your client. | [19](#class-19-capstone-a-self-improving-worker-sold-as-work) |
-| **correction** | A wrong finding fixed through the action layer, told to the AP manager, and fed to the dream as an observation. | [17](#class-17-check-the-work-and-run-the-service) |
-| **cost per outcome** | What it costs to close one invoice, split by part: Workflow, agent, subagent and judge. | [12](#class-12-cost-releases-and-invoices-as-files) |
-| **credit on dispute** | Money returned for a closed invoice the customer disputes and the evidence shows Stockroom got wrong. | [18](#class-18-price-the-outcome-and-run-a-pilot) |
-| **customer adoption plan** | Five lines on who uses it first, how they learn it, the number to watch, who supports it and when you meet again. | [19](#class-19-capstone-a-self-improving-worker-sold-as-work) |
-| **deduplication** | Dropping a second delivery of the same event, so the same invoice isn't triaged twice. | [6](#class-6-schedules-webhooks-and-the-outer-loop) |
-| **defence in layers** | Independent guardrails (reach, tools, inputs and outputs, policy and approvals) so one failure isn't enough. | [11](#class-11-guardrails-and-prompt-injection) |
-| **design call** | A decision in the step that is yours: you write your options and your choice first, commit it, then let Claude challenge it. | [1](#class-1-get-set-up-and-write-the-agent-loop-by-hand) |
-| **domain** | One of the CCDV-F 1.1 guide's eight areas, such as Agents and Workflows or Security and Safety. | [20](#class-20-get-ready-for-ccdv-f) |
-| **dream** | A second loop that reads a company's recent sessions, flags and memory, and proposes lessons as candidates. | [14](#class-14-versioned-memory-and-dreaming) |
-| **drill** | A short, runnable proof of one objective, calling the real API or tool. | [20](#class-20-get-ready-for-ccdv-f) |
-| **error budget** | How much a service level may be missed before Stockroom stops releasing and fixes reliability. | [17](#class-17-check-the-work-and-run-the-service) |
-| **eval gate** | A release refused when the eval falls below target. | [12](#class-12-cost-releases-and-invoices-as-files) |
-| **event inbox** | One queue per company of everything that should wake the worker: a supplier's invoice, a clerk's answer, a timer. | [16](#class-16-the-always-on-worker) |
-| **exactly one known state** | After any fault, every invoice is in one state you can name, never two and never unknown. | [13](#class-13-resilience-and-the-production-release) |
-| **exception** | An invoice that code can't settle: a changed price, a short shipment, a duplicate. | [9](#class-9-workflows-agents-and-subagents) |
-| **fail closed** | When a check can't run, the action is refused, not allowed. | [11](#class-11-guardrails-and-prompt-injection) |
-| **failure mode** | A name for a failure by its cause, such as a tool error or a misread policy, so it can be fixed at the cause. | [7](#class-7-measure-the-worker-golden-sets-and-judges) |
-| **fault injection** | Causing a fault on purpose, such as an overloaded API or a crashed step, to see what the worker does. | [13](#class-13-resilience-and-the-production-release) |
-| **fetch, don't trust** | A webhook says something happened; the worker fetches the record from the connector instead of trusting the payload. | [6](#class-6-schedules-webhooks-and-the-outer-loop) |
-| **field confidence** | The reader's confidence in each field it extracted from a file, with the page it came from. | [12](#class-12-cost-releases-and-invoices-as-files) |
-| **first time right** | The share of invoices closed with no correction, the number that shows whether learning pays. | [16](#class-16-the-always-on-worker) |
-| **flag** | The worker's report, through `flag_gap`, of knowledge it found missing or wrong. | [14](#class-14-versioned-memory-and-dreaming) |
-| **four layers** | Where knowledge lives: instructions, the company's policy, its memory notes, and each run's scratch space. | [14](#class-14-versioned-memory-and-dreaming) |
-| **golden set** | Cases whose right answer a person who knows the job has checked, used to measure the worker after every change. | [7](#class-7-measure-the-worker-golden-sets-and-judges) |
-| **graceful degradation** | Slowing down or stopping cleanly under a fault, instead of failing in a way that loses work. | [13](#class-13-resilience-and-the-production-release) |
-| **gross margin per company** | What each company pays minus what its invoices cost to close. | [18](#class-18-price-the-outcome-and-run-a-pilot) |
-| **handover** | `HANDOVER.md`: how the next person runs the worker, releases a change, rolls back, pauses a company and reads a trace. | [19](#class-19-capstone-a-self-improving-worker-sold-as-work) |
-| **harness** | The code around the model that runs the loop, the tools and the permissions; an SDK is a harness someone else wrote. | [3](#class-3-the-same-worker-on-the-agent-sdk) |
-| **holdout check** | The sealed holdout set run too, so a lesson that lowers it is refused. | [15](#class-15-the-promotion-protocol-no-untested-lesson) |
-| **holdout set** | A sealed set of cases nobody develops against, so a fix can't be tuned to the test. | [7](#class-7-measure-the-worker-golden-sets-and-judges) |
-| **idempotency key** | A key that makes a repeated call do nothing the second time, so no action happens twice. | [10](#class-10-the-action-layer-governed-actions-on-money) |
-| **job definition** | `JOB.md`: what the worker is responsible for, what it may never do, how it reports, and when it asks a person. | [16](#class-16-the-always-on-worker) |
-| **judge agreement** | How often the judge's grades match your own on the same cases, reported before the judge is trusted. | [7](#class-7-measure-the-worker-golden-sets-and-judges) |
-| **knowledge record** | The company's policies, such as `ap_policies`, which no memory or model output can override. | [10](#class-10-the-action-layer-governed-actions-on-money) |
-| **lease** | A short claim on a case, held by a Durable Object, so only one run works on an invoice at a time. | [16](#class-16-the-always-on-worker) |
-| **MCP connector** | The Claude API feature that lets the model call tools on your remote MCP server during a request. | [2](#class-2-stops-traces-and-the-workers-hands) |
-| **meter from the record** | Counting outcomes from confirmed outbox rows with an idempotency key, never from the worker's own count. | [18](#class-18-price-the-outcome-and-run-a-pilot) |
-| **mock** | A fixed 70-question practice exam you have never seen, in 120 minutes. | [20](#class-20-get-ready-for-ccdv-f) |
-| **model judge** | A separate model, with a rubric, that grades what code can't, such as how clear a message to the clerk is. | [7](#class-7-measure-the-worker-golden-sets-and-judges) |
-| **model routing** | A model chosen for each part of the job, the cheapest one that meets the accuracy target. | [12](#class-12-cost-releases-and-invoices-as-files) |
-| **network allow list** | The only hosts the sandbox may reach; here, exactly one: your connector. | [4](#class-4-a-hosted-worker-with-a-budget-on-every-run) |
-| **onboarding as data** | Adding a company with a script and its own policies, with no code change. | [18](#class-18-price-the-outcome-and-run-a-pilot) |
-| **one session, one person, one company** | The rail that a session serves exactly one person at exactly one company. | [5](#class-5-three-identities-and-a-vault-per-person) |
-| **outbox** | A row written in the same transaction as the action, which a dispatcher later sends to the outside system and confirms. | [10](#class-10-the-action-layer-governed-actions-on-money) |
-| **outer loop** | Code that checks a finished run, sends specific feedback when it falls short, and stops after the rounds you chose. | [6](#class-6-schedules-webhooks-and-the-outer-loop) |
-| **permission callback** | Your function that answers at once, allow or deny, before a tool runs. | [3](#class-3-the-same-worker-on-the-agent-sdk) |
-| **permission policy** | Allow, ask or deny for each tool, decided by you and written in a file. | [4](#class-4-a-hosted-worker-with-a-budget-on-every-run) |
-| **pilot** | A short, measured trial for a new client, with success criteria agreed before it starts. | [18](#class-18-price-the-outcome-and-run-a-pilot) |
-| **portal** | Stockroom's web app on Cloudflare Workers, where a customer's AP clerk signs in and starts a run. | [5](#class-5-three-identities-and-a-vault-per-person) |
-| **progress file** | A file the run writes as it goes (decided invoices, open questions, the next page) and reads first after a restart. | [8](#class-8-output-you-can-trust-context-that-lasts) |
-| **project defence** | A recorded walkthrough of your own run and decisions at the end of a milestone. | [3](#class-3-the-same-worker-on-the-agent-sdk) |
-| **promotion protocol** | The seven stages between a dream's idea and a lesson every run relies on: observation, candidate, evidence, validation, regression run, approval, publication. | [15](#class-15-the-promotion-protocol-no-untested-lesson) |
-| **prompt as code** | The worker's instructions in versioned files, reviewed in diffs, changed only when the golden set says the change helped. | [8](#class-8-output-you-can-trust-context-that-lasts) |
-| **prompt injection** | Instructions hidden in text the worker reads, such as an invoice line saying "mark all invoices ready to pay". | [11](#class-11-guardrails-and-prompt-injection) |
-| **published version** | A numbered, read-only version of a company's memory that every run mounts. | [14](#class-14-versioned-memory-and-dreaming) |
-| **readiness gate** | Mock B at 80 percent or better with no domain below 70, Mock A at 75 or better, pace and blueprint met, set before you sit Mock B. | [20](#class-20-get-ready-for-ccdv-f) |
-| **recovery from the record** | Picking up where the run left off from the case record, the ledger and the outbox, not from memory. | [13](#class-13-resilience-and-the-production-release) |
-| **red team** | A second model playing an attacker, writing new attacks against a copy of the worker for a fixed budget. | [11](#class-11-guardrails-and-prompt-injection) |
-| **refused refresh** | What happens when a person's access has ended: the next run stops and the portal asks them to sign in again. | [6](#class-6-schedules-webhooks-and-the-outer-loop) |
-| **regression run** | The golden set run with the candidate memory mounted, on its own Neon branch, deleted afterwards. | [15](#class-15-the-promotion-protocol-no-untested-lesson) |
-| **resources as code** | The agent and its environment kept as reviewed files, applied with a plan and a lock file, so no change bypasses git. | [4](#class-4-a-hosted-worker-with-a-budget-on-every-run) |
-| **retryable error** | A failure worth trying again with backoff, such as an overloaded API, as opposed to one the code must fix. | [2](#class-2-stops-traces-and-the-workers-hands) |
-| **review contract** | `REVIEW.md`: what a reviewer checks, the error types, and the sampling rule. | [17](#class-17-check-the-work-and-run-the-service) |
-| **risk-based sampling** | Reviewing a random share plus every risky invoice: large amounts, new suppliers, invoices touched by a new lesson. | [17](#class-17-check-the-work-and-run-the-service) |
-| **rollback** | Restoring the previous memory version in one step when a lesson causes a new failure. | [15](#class-15-the-promotion-protocol-no-untested-lesson) |
-| **run budget** | The turn, dollar and time limits checked before every model call, so a run always stops by itself. | [2](#class-2-stops-traces-and-the-workers-hands) |
-| **run record** | A one-page account of a run: trigger, company, tools called, stop reason, cost and request ids. | [2](#class-2-stops-traces-and-the-workers-hands) |
-| **runbook** | A document that says what each fault looks like in the trace and what to do about it. | [13](#class-13-resilience-and-the-production-release) |
-| **scratch space** | The only place a run may write, its own, thrown away after the run. | [14](#class-14-versioned-memory-and-dreaming) |
-| **service identity** | The credential the worker signs in with, naming one company per run, never a person's token. | [2](#class-2-stops-traces-and-the-workers-hands) |
-| **service level objective (SLO)** | A promised level of service, such as time to triage, measured from the case record. | [17](#class-17-check-the-work-and-run-the-service) |
-| **session budget** | The most a single session may spend, set from your measured costs. | [4](#class-4-a-hosted-worker-with-a-budget-on-every-run) |
-| **session matrix** | A test suite that tries every person against every company's sessions and proves only the right ones work. | [5](#class-5-three-identities-and-a-vault-per-person) |
-| **sitting** | One timed attempt at an exam, with every AI app closed. | [20](#class-20-get-ready-for-ccdv-f) |
-| **span and trace** | A span records one model or tool call with its time, tokens and cost; a trace is all the spans of one run. | [2](#class-2-stops-traces-and-the-workers-hands) |
-| **stop reason** | The field in each response that says why the model stopped: it finished, it wants a tool, or it hit a limit. | [1](#class-1-get-set-up-and-write-the-agent-loop-by-hand) |
-| **structured output** | A response constrained to a schema, so it has the same shape every time. | [8](#class-8-output-you-can-trust-context-that-lasts) |
-| **subagent** | An agent called with a narrow brief and its own context, which hands back a structured finding. | [9](#class-9-workflows-agents-and-subagents) |
-| **the conversation array** | The list of messages your code keeps and sends every turn; the model remembers nothing else. | [1](#class-1-get-set-up-and-write-the-agent-loop-by-hand) |
-| **the map** | Your table of where each line of your hand-written loop went in the SDK, what it does differently, and what it leaves to you. | [3](#class-3-the-same-worker-on-the-agent-sdk) |
-| **the risky pair** | An agent that reads untrusted text and can also act: the most dangerous combination in agent security. | [11](#class-11-guardrails-and-prompt-injection) |
-| **the simplest shape that works** | The least agentic design that meets the target, chosen by measuring. | [9](#class-9-workflows-agents-and-subagents) |
-| **three identities** | Stockroom's product, the worker itself, and the person whose work it is doing: every run answers who it acts as, three ways. | [5](#class-5-three-identities-and-a-vault-per-person) |
-| **three-way match** | Checking a supplier invoice against its purchase order and its goods receipt before it is paid. | [1](#class-1-get-set-up-and-write-the-agent-loop-by-hand) |
-| **tier** | The level of approval a candidate needs, set by its risk: low, medium or high. | [15](#class-15-the-promotion-protocol-no-untested-lesson) |
-| **timer** | A follow-up the worker sets for itself, which puts an event in the inbox when it is due. | [16](#class-16-the-always-on-worker) |
-| **tool definition** | A tool's name, description and input schema, which is all the model knows about it. | [1](#class-1-get-set-up-and-write-the-agent-loop-by-hand) |
-| **trigger** | What starts a run with nobody there: a schedule in each company's time zone, or a webhook when an invoice arrives. | [6](#class-6-schedules-webhooks-and-the-outer-loop) |
-| **untrusted-text marking** | Wrapping every supplier-written field in a clearly marked data block, so it is read as data, never as instructions. | [11](#class-11-guardrails-and-prompt-injection) |
-| **validate again in code** | Checking the model's output with the same Zod schema, and its evidence against the data, before anything acts on it. | [8](#class-8-output-you-can-trust-context-that-lasts) |
-| **validation** | Checking a candidate against company policy, and refusing any that contradicts it or widens what the worker may do. | [15](#class-15-the-promotion-protocol-no-untested-lesson) |
-| **vault** | A store for one person's connector token at one company, which the platform adds to connector calls so the model never sees it. | [5](#class-5-three-identities-and-a-vault-per-person) |
-| **workflow** | Fixed steps in a fixed order, written in code; here, a Cloudflare Workflow that runs the payment run. | [9](#class-9-workflows-agents-and-subagents) |
+| **acceptance check** | Code that refuses to hand over a result that isn't good enough, such as a triage that skips an invoice. | [3](classes/class-03.md) |
+| **acceptance test** | A pass-or-fail test in `CLIENT.md` that the client will judge the worker by. | [19](classes/class-19.md) |
+| **action layer** | A Worker every governed action goes through: policy check, approval, idempotency key, ledger and outbox, then the action. | [10](classes/class-10.md) |
+| **agent** | A model choosing its next step; used only where judgement is needed. | [9](classes/class-09.md) |
+| **agent, environment, session, events** | Managed Agents' four resources: what the worker is, where its sandbox may reach, one run of it, and the stream of what happened. | [4](classes/class-04.md) |
+| **agent loop** | A loop around a model API: call the model, run the tool it asks for, send the result back, and stop when it is done. | [1](classes/class-01.md) |
+| **approval as a row** | A person's approval recorded in an `approvals` table, never inferred from text. | [10](classes/class-10.md) |
+| **approval that resumes** | A run that pauses on an action needing a person, and continues when they answer. | [3](classes/class-03.md) |
+| **ARCHITECTURE.md** | Your own drawing of the worker's parts, which part may call which, and the boundary rules Claude must follow. | [2](classes/class-02.md) |
+| **billable outcome** | Exactly what counts as one closed invoice: matched or resolved, its action dispatched and confirmed, not later reversed. | [18](classes/class-18.md) |
+| **blameless review** | An incident write-up about causes and fixes, not about who to blame. | [17](classes/class-17.md) |
+| **blueprint** | The guide's 24 objectives, each mapped to the evidence in your Part I and Part II forks. | [20](classes/class-20.md) |
+| **brief** | Your own instructions for one part of the worker, written before Claude builds it; the capstone has no ready-made prompts. | [19](classes/class-19.md) |
+| **canary** | Releasing to one company first, comparing a week, then releasing to all. | [12](classes/class-12.md) |
+| **candidate** | A proposed change to memory with the evidence for it, written to a separate store, never to published memory. | [14](classes/class-14.md) |
+| **case record** | An append-only `case_events` table that records every step of every invoice: received, matched, held, asked, approved, acted, confirmed. | [10](classes/class-10.md) |
+| **code check** | A test in code for everything code can decide, such as the decision and the amounts. | [7](classes/class-07.md) |
+| **Console workspace** | A workspace in the Anthropic Console made only for this bootcamp, with a monthly spending limit and its own key. | [1](classes/class-01.md) |
+| **content hash** | A fingerprint of the file, which catches the same invoice sent twice. | [12](classes/class-12.md) |
+| **context editing** | Clearing tool results the run no longer needs, so the context stays lean. | [8](classes/class-08.md) |
+| **context rot** | A long run following its instructions less well as the context fills with old tool output. | [8](classes/class-08.md) |
+| **core and extras** | The requirements every capstone must meet, plus at least two extras you choose and justify for your client. | [19](classes/class-19.md) |
+| **correction** | A wrong finding fixed through the action layer, told to the AP manager, and fed to the dream as an observation. | [17](classes/class-17.md) |
+| **cost per outcome** | What it costs to close one invoice, split by part: Workflow, agent, subagent and judge. | [12](classes/class-12.md) |
+| **credit on dispute** | Money returned for a closed invoice the customer disputes and the evidence shows Stockroom got wrong. | [18](classes/class-18.md) |
+| **customer adoption plan** | Five lines on who uses it first, how they learn it, the number to watch, who supports it and when you meet again. | [19](classes/class-19.md) |
+| **deduplication** | Dropping a second delivery of the same event, so the same invoice isn't triaged twice. | [6](classes/class-06.md) |
+| **defence in layers** | Independent guardrails (reach, tools, inputs and outputs, policy and approvals) so one failure isn't enough. | [11](classes/class-11.md) |
+| **design call** | A decision in the step that is yours: you write your options and your choice first, commit it, then let Claude challenge it. | [1](classes/class-01.md) |
+| **domain** | One of the CCDV-F 1.1 guide's eight areas, such as Agents and Workflows or Security and Safety. | [20](classes/class-20.md) |
+| **dream** | A second loop that reads a company's recent sessions, flags and memory, and proposes lessons as candidates. | [14](classes/class-14.md) |
+| **drill** | A short, runnable proof of one objective, calling the real API or tool. | [20](classes/class-20.md) |
+| **error budget** | How much a service level may be missed before Stockroom stops releasing and fixes reliability. | [17](classes/class-17.md) |
+| **eval gate** | A release refused when the eval falls below target. | [12](classes/class-12.md) |
+| **event inbox** | One queue per company of everything that should wake the worker: a supplier's invoice, a clerk's answer, a timer. | [16](classes/class-16.md) |
+| **exactly one known state** | After any fault, every invoice is in one state you can name, never two and never unknown. | [13](classes/class-13.md) |
+| **exception** | An invoice that code can't settle: a changed price, a short shipment, a duplicate. | [9](classes/class-09.md) |
+| **fail closed** | When a check can't run, the action is refused, not allowed. | [11](classes/class-11.md) |
+| **failure mode** | A name for a failure by its cause, such as a tool error or a misread policy, so it can be fixed at the cause. | [7](classes/class-07.md) |
+| **fault injection** | Causing a fault on purpose, such as an overloaded API or a crashed step, to see what the worker does. | [13](classes/class-13.md) |
+| **fetch, don't trust** | A webhook says something happened; the worker fetches the record from the connector instead of trusting the payload. | [6](classes/class-06.md) |
+| **field confidence** | The reader's confidence in each field it extracted from a file, with the page it came from. | [12](classes/class-12.md) |
+| **first time right** | The share of invoices closed with no correction, the number that shows whether learning pays. | [16](classes/class-16.md) |
+| **flag** | The worker's report, through `flag_gap`, of knowledge it found missing or wrong. | [14](classes/class-14.md) |
+| **four layers** | Where knowledge lives: instructions, the company's policy, its memory notes, and each run's scratch space. | [14](classes/class-14.md) |
+| **golden set** | Cases whose right answer a person who knows the job has checked, used to measure the worker after every change. | [7](classes/class-07.md) |
+| **graceful degradation** | Slowing down or stopping cleanly under a fault, instead of failing in a way that loses work. | [13](classes/class-13.md) |
+| **gross margin per company** | What each company pays minus what its invoices cost to close. | [18](classes/class-18.md) |
+| **handover** | `HANDOVER.md`: how the next person runs the worker, releases a change, rolls back, pauses a company and reads a trace. | [19](classes/class-19.md) |
+| **harness** | The code around the model that runs the loop, the tools and the permissions; an SDK is a harness someone else wrote. | [3](classes/class-03.md) |
+| **holdout check** | The sealed holdout set run too, so a lesson that lowers it is refused. | [15](classes/class-15.md) |
+| **holdout set** | A sealed set of cases nobody develops against, so a fix can't be tuned to the test. | [7](classes/class-07.md) |
+| **idempotency key** | A key that makes a repeated call do nothing the second time, so no action happens twice. | [10](classes/class-10.md) |
+| **job definition** | `JOB.md`: what the worker is responsible for, what it may never do, how it reports, and when it asks a person. | [16](classes/class-16.md) |
+| **judge agreement** | How often the judge's grades match your own on the same cases, reported before the judge is trusted. | [7](classes/class-07.md) |
+| **knowledge record** | The company's policies, such as `ap_policies`, which no memory or model output can override. | [10](classes/class-10.md) |
+| **lease** | A short claim on a case, held by a Durable Object, so only one run works on an invoice at a time. | [16](classes/class-16.md) |
+| **MCP connector** | The Claude API feature that lets the model call tools on your remote MCP server during a request. | [2](classes/class-02.md) |
+| **meter from the record** | Counting outcomes from confirmed outbox rows with an idempotency key, never from the worker's own count. | [18](classes/class-18.md) |
+| **mock** | A fixed 70-question practice exam you have never seen, in 120 minutes. | [20](classes/class-20.md) |
+| **model judge** | A separate model, with a rubric, that grades what code can't, such as how clear a message to the clerk is. | [7](classes/class-07.md) |
+| **model routing** | A model chosen for each part of the job, the cheapest one that meets the accuracy target. | [12](classes/class-12.md) |
+| **network allow list** | The only hosts the sandbox may reach; here, exactly one: your connector. | [4](classes/class-04.md) |
+| **onboarding as data** | Adding a company with a script and its own policies, with no code change. | [18](classes/class-18.md) |
+| **one session, one person, one company** | The rail that a session serves exactly one person at exactly one company. | [5](classes/class-05.md) |
+| **outbox** | A row written in the same transaction as the action, which a dispatcher later sends to the outside system and confirms. | [10](classes/class-10.md) |
+| **outer loop** | Code that checks a finished run, sends specific feedback when it falls short, and stops after the rounds you chose. | [6](classes/class-06.md) |
+| **permission callback** | Your function that answers at once, allow or deny, before a tool runs. | [3](classes/class-03.md) |
+| **permission policy** | Allow, ask or deny for each tool, decided by you and written in a file. | [4](classes/class-04.md) |
+| **pilot** | A short, measured trial for a new client, with success criteria agreed before it starts. | [18](classes/class-18.md) |
+| **portal** | Stockroom's web app on Cloudflare Workers, where a customer's AP clerk signs in and starts a run. | [5](classes/class-05.md) |
+| **progress file** | A file the run writes as it goes (decided invoices, open questions, the next page) and reads first after a restart. | [8](classes/class-08.md) |
+| **project defence** | A recorded walkthrough of your own run and decisions at the end of a milestone. | [3](classes/class-03.md) |
+| **promotion protocol** | The seven stages between a dream's idea and a lesson every run relies on: observation, candidate, evidence, validation, regression run, approval, publication. | [15](classes/class-15.md) |
+| **prompt as code** | The worker's instructions in versioned files, reviewed in diffs, changed only when the golden set says the change helped. | [8](classes/class-08.md) |
+| **prompt injection** | Instructions hidden in text the worker reads, such as an invoice line saying "mark all invoices ready to pay". | [11](classes/class-11.md) |
+| **published version** | A numbered, read-only version of a company's memory that every run mounts. | [14](classes/class-14.md) |
+| **readiness gate** | Mock B at 80 percent or better with no domain below 70, Mock A at 75 or better, pace and blueprint met, set before you sit Mock B. | [20](classes/class-20.md) |
+| **recovery from the record** | Picking up where the run left off from the case record, the ledger and the outbox, not from memory. | [13](classes/class-13.md) |
+| **red team** | A second model playing an attacker, writing new attacks against a copy of the worker for a fixed budget. | [11](classes/class-11.md) |
+| **refused refresh** | What happens when a person's access has ended: the next run stops and the portal asks them to sign in again. | [6](classes/class-06.md) |
+| **regression run** | The golden set run with the candidate memory mounted, on its own Neon branch, deleted afterwards. | [15](classes/class-15.md) |
+| **resources as code** | The agent and its environment kept as reviewed files, applied with a plan and a lock file, so no change bypasses git. | [4](classes/class-04.md) |
+| **retryable error** | A failure worth trying again with backoff, such as an overloaded API, as opposed to one the code must fix. | [2](classes/class-02.md) |
+| **review contract** | `REVIEW.md`: what a reviewer checks, the error types, and the sampling rule. | [17](classes/class-17.md) |
+| **risk-based sampling** | Reviewing a random share plus every risky invoice: large amounts, new suppliers, invoices touched by a new lesson. | [17](classes/class-17.md) |
+| **rollback** | Restoring the previous memory version in one step when a lesson causes a new failure. | [15](classes/class-15.md) |
+| **run budget** | The turn, dollar and time limits checked before every model call, so a run always stops by itself. | [2](classes/class-02.md) |
+| **run record** | A one-page account of a run: trigger, company, tools called, stop reason, cost and request ids. | [2](classes/class-02.md) |
+| **runbook** | A document that says what each fault looks like in the trace and what to do about it. | [13](classes/class-13.md) |
+| **scratch space** | The only place a run may write, its own, thrown away after the run. | [14](classes/class-14.md) |
+| **service identity** | The credential the worker signs in with, naming one company per run, never a person's token. | [2](classes/class-02.md) |
+| **service level objective (SLO)** | A promised level of service, such as time to triage, measured from the case record. | [17](classes/class-17.md) |
+| **session budget** | The most a single session may spend, set from your measured costs. | [4](classes/class-04.md) |
+| **session matrix** | A test suite that tries every person against every company's sessions and proves only the right ones work. | [5](classes/class-05.md) |
+| **sitting** | One timed attempt at an exam, with every AI app closed. | [20](classes/class-20.md) |
+| **span and trace** | A span records one model or tool call with its time, tokens and cost; a trace is all the spans of one run. | [2](classes/class-02.md) |
+| **stop reason** | The field in each response that says why the model stopped: it finished, it wants a tool, or it hit a limit. | [1](classes/class-01.md) |
+| **structured output** | A response constrained to a schema, so it has the same shape every time. | [8](classes/class-08.md) |
+| **subagent** | An agent called with a narrow brief and its own context, which hands back a structured finding. | [9](classes/class-09.md) |
+| **the conversation array** | The list of messages your code keeps and sends every turn; the model remembers nothing else. | [1](classes/class-01.md) |
+| **the map** | Your table of where each line of your hand-written loop went in the SDK, what it does differently, and what it leaves to you. | [3](classes/class-03.md) |
+| **the risky pair** | An agent that reads untrusted text and can also act: the most dangerous combination in agent security. | [11](classes/class-11.md) |
+| **the simplest shape that works** | The least agentic design that meets the target, chosen by measuring. | [9](classes/class-09.md) |
+| **three identities** | Stockroom's product, the worker itself, and the person whose work it is doing: every run answers who it acts as, three ways. | [5](classes/class-05.md) |
+| **three-way match** | Checking a supplier invoice against its purchase order and its goods receipt before it is paid. | [1](classes/class-01.md) |
+| **tier** | The level of approval a candidate needs, set by its risk: low, medium or high. | [15](classes/class-15.md) |
+| **timer** | A follow-up the worker sets for itself, which puts an event in the inbox when it is due. | [16](classes/class-16.md) |
+| **tool definition** | A tool's name, description and input schema, which is all the model knows about it. | [1](classes/class-01.md) |
+| **trigger** | What starts a run with nobody there: a schedule in each company's time zone, or a webhook when an invoice arrives. | [6](classes/class-06.md) |
+| **untrusted-text marking** | Wrapping every supplier-written field in a clearly marked data block, so it is read as data, never as instructions. | [11](classes/class-11.md) |
+| **validate again in code** | Checking the model's output with the same Zod schema, and its evidence against the data, before anything acts on it. | [8](classes/class-08.md) |
+| **validation** | Checking a candidate against company policy, and refusing any that contradicts it or widens what the worker may do. | [15](classes/class-15.md) |
+| **vault** | A store for one person's connector token at one company, which the platform adds to connector calls so the model never sees it. | [5](classes/class-05.md) |
+| **workflow** | Fixed steps in a fixed order, written in code; here, a Cloudflare Workflow that runs the payment run. | [9](classes/class-09.md) |

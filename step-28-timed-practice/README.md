@@ -4,6 +4,8 @@ The last exam-preparation step. You plan exam day, sit the Connector sample exam
 
 > 🏬 **Stockroom's ask:** Stockroom pays for the attempt, so it wants a booking decision backed by numbers: two timed sittings of a full-length exam, a score in every domain, and a date you chose because you were ready, not because the calendar said so.
 
+> 🎓 **In a class?** This step is part of **class 20 of 20** (two meetings), with steps 26 and 27. Open the [class 20 workspace](../docs/classes/class-20.md) for the day's plan and prompts. In class (meeting 2): instructions 1 and 2. At home: instructions 3 to 9, with Mock A and Mock B in the practice-questions skill's timed mode or on paper. Then submit milestone 7. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 > ⏱️ **About 8 to 10 hours**, over at least a week: two hours for each of the three sittings, and time between them to revise. Mock B must come at least three days after Mock A.
 
 > 🔗 **If you did Part I's exam steps.** Part I's [step 24](https://github.com/panaversity/learn-mcp/tree/main/step-24-timed-practice) has its own Mock A and Mock B. This step's two mocks are different: new questions, in the CCDV-F guide's domain weights, covering Part II's chapters as well as Part I's, so they are still unseen. If you met Part I's Connector gate, you skip the Connector sitting here (instruction 3), and your Part I scores go into `sittings.md` as earlier rows.
@@ -59,7 +61,7 @@ The mocks live in this folder: [Mock A](mock-a/questions.md) with its [answers](
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Claude helps you plan and revise, but it never sees a sample exam or mock question. Close every AI app while you sit one, and never paste one into an AI chat, now or later.
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Claude helps you plan and revise, but it never sees a sample exam question, and you never paste a mock question into an AI chat, now or later. Close every AI app while you sit the sample exam, and while you sit a mock on paper; the practice-questions skill's timed mode is the one exception for Mock A and Mock B, because it shows each question only during the timed sitting and gives no help until it ends.
 
 **1. Start a new thread for this step.** Sync your fork, pull in GitHub Desktop, and start a new thread for this step in your Claude project. Work in `step-28-timed-practice/`.
 
@@ -71,11 +73,11 @@ Read step-28-timed-practice/exam-day.md and my step-27 pace-drill.md. I'll paste
 
 **3. Sitting 2 of the Connector sample exam.** If step 26 used your Part I sittings because you met Part I's readiness gate, skip this sitting: start `sittings.md` with your last two Part I Connector sittings and your Part I Mock A and Mock B scores from that fork's `step-24-timed-practice/work/trend.md`, marked "Part I", and go to instruction 4. Otherwise, at least three days after sitting 1, close every AI app and sit the [Connector sample exam](https://agentfactory.panaversity.org/appendices/exams/developer-foundations/connector-sample-exam/) again, in one sitting, against its clock, following your exam-day plan. Save the results page as `connector-sitting-2.png`. You have seen these questions once, so read this score as a check on Domains 3 and 8 and your pace, not as a measure of readiness. Start `sittings.md` with both Connector sittings.
 
-**4. Mock A.** On another day, set a 120-minute clock, close every AI app, put away your notes, and sit [Mock A](mock-a/questions.md), following your exam-day plan. Write your answers on paper or in a plain text file. When the clock stops, open [its answers](mock-a/answers.md), score yourself by domain with its table, and add the row to `sittings.md`. In `missed-a.md`, list each missed item's number, domain and the book section its answer names.
+**4. Mock A.** On another day, sit [Mock A](mock-a/questions.md) in one 120-minute sitting with your notes put away, following your exam-day plan, in one of two ways. **On paper:** set a 120-minute clock, close every AI app, write your answers on paper or in a plain text file, and when the clock stops, open [its answers](mock-a/answers.md) and score yourself by domain with its table. **In the [practice-questions skill](../docs/practice-questions.md)'s timed mode:** start a new chat and say `Mock A`; it shows one question at a time, records your answer with no verdict and no help of any kind until you finish or the 120 minutes run out, saves your answers as `my-answers-a.md` in this folder, then scores you by domain and goes through what you missed. Either way, add the row to `sittings.md`. In `missed-a.md`, list each missed item's number, domain and the book section its answer names.
 
 **5. Revise what Mock A found.** For each domain under 70 percent, and each objective with two or more misses, go back to step 27's method: re-read the sections in `missed-a.md`, redo or extend the drill, and explain the objective to the skeptical examiner again. Add what you did to `missed-a.md`. Don't re-read Mock A's questions to memorise them: a score on questions you remember measures memory, not readiness.
 
-**6. Mock B.** At least three days after Mock A, sit [Mock B](mock-b/questions.md) the same way, score it with [its answers](mock-b/answers.md), add it to `sittings.md`, and write `missed-b.md`.
+**6. Mock B.** At least three days after Mock A, sit [Mock B](mock-b/questions.md) the same way, on paper or in the skill's timed mode (say `Mock B`; your answers go in `my-answers-b.md`), score it with [its answers](mock-b/answers.md), add it to `sittings.md`, and write `missed-b.md`.
 
 **7. Your design call: book, or revise more.** The rails: the readiness gate below, set before you see your Mock B score, and the guide's rules on fees and retakes. Yours: whether to book now, and for which date, or to go back to step 27 first, and for how long. The gate:
 
@@ -96,7 +98,7 @@ Read step-28-timed-practice/sittings.md, booking.md and my design call in NOTES.
 
 ## Testing targets
 
-- Three timed sittings (Connector 2, Mock A, Mock B), or two if you met Part I's Connector gate, each in one sitting with no AI app open, each in `sittings.md` with a score in every domain
+- Three timed sittings (Connector 2, Mock A, Mock B), or two if you met Part I's Connector gate, each in one sitting with no AI app open (or a mock in the practice-questions skill's timed mode), each in `sittings.md` with a score in every domain
 - Mock B at least three days after Mock A
 - `missed-a.md`, `missed-b.md` and every prompt in this thread hold no exam or mock question
 

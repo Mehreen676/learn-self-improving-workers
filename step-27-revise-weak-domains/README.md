@@ -4,6 +4,8 @@ The second exam-preparation step. Step 26 measured where you stand; this step ra
 
 > 🏬 **Stockroom's ask:** Stockroom has seen your baseline. Before it pays for an exam, it wants to see that the weak spots were worked on, one objective at a time, and that the scores moved.
 
+> 🎓 **In a class?** This step is part of **class 20 of 20** (two meetings), with steps 26 and 28. Open the [class 20 workspace](../docs/classes/class-20.md) for the day's plan and prompts. In class (meeting 2): instructions 1 and 2. At home: instructions 3 to 8. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 > ⏱️ **About 10 to 14 hours.** Spread it over at least three days: step 28's next sitting must come at least three days after step 26's.
 
 ## Learn first

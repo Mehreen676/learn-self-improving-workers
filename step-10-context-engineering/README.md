@@ -4,6 +4,8 @@ Month-end is a long run: hundreds of invoices for one company, far more tool res
 
 > 🏬 **Stockroom's ask:** Its biggest customer sends 600 supplier invoices at month-end. The worker must close them in one job, without forgetting early decisions, without slowing to a crawl, and without the cost growing with the square of the pile.
 
+> 🎓 **In a class?** This step is part of **class 8 of 20**, with step 09. Open the [class 8 workspace](../docs/classes/class-08.md) for the day's plan and prompts. Class time goes to step 09, so this step is all home work: instructions 1 to 5, with its design call written and committed before you ask Claude, the run evidence, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 ## Learn first
 
 - [26.1 Why long sessions drift and bloat](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/why-long-sessions-drift-and-bloat/). Why a long run loses its rules, and why a bigger window cures neither problem.
@@ -113,7 +115,7 @@ Run the long golden set three ways: everything in context, context editing, and 
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 10` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
 
 **1.** A long-running reconciliation worker follows the rule "never close a period with unmatched items" for the first hour, then closes one anyway. What should the developer check first? *Choose one.*
 

@@ -4,6 +4,8 @@ No single run can see that the worker asked the same question six times in two w
 
 > 🏬 **Stockroom's ask:** Stockroom wants the worker to notice its own patterns, the repeated questions, the tool it keeps calling wrongly, the supplier that always needs a second look, and to propose fixes. It must never change what tomorrow's runs read on its own.
 
+> 🎓 **In a class?** This step is part of **class 14 of 20**, with step 17. Open the [class 14 workspace](../docs/classes/class-14.md) for the day's plan and prompts. Class time goes to step 17, so this step is all home work: instructions 1 to 5, with its design call written and committed before you ask Claude, the run evidence, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 ## Learn first
 
 - [31.5 Dreaming: a second loop](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/dreaming-a-second-loop/). What a dream reads and does, how often, which sessions it may read, and why it writes somewhere separate.
@@ -104,7 +106,7 @@ Run a dream for each company. Show me each candidate and check its evidence agai
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does.
+> 📝 **Practice in the CCDV-F 1.1 style.** Thirteen scenario questions, written like the exam's: each shows a developer's system at the moment something goes wrong, and says how many answers to choose. Answer on your own, without AI, in about two minutes each, then check them all against the answers at the end. They were written for this bootcamp, not taken from the exam, and they aren't graded. Record your score in `NOTES.md` ([step 26](../step-26-know-the-exam/) brings the scores together), and for every miss read the section the answer names. A question marked *PCDV-F only* tests a part of the book that CCDV-F doesn't cover; Panaversity's PCDV-F does. Once you have answered on your own, you can also practise with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 18` and it asks one question at a time, marks your answer from the key and explains it, gives you the `Practice:` lines for `NOTES.md`, offers the book's own quiz questions for this step, and can write new questions on its topics. In a class, practice questions are home work.
 
 **1.** A team asks its morning AP worker to spend the end of each run tidying its memory too. The runs now overrun their budget, and the memory changes repeat whatever happened that day. What design fixes both problems? *Choose one.*
 
