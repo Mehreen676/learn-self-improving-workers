@@ -13,6 +13,7 @@ One idea sits under all five steps: **AI does most of the work, and a person dec
 ## Contents
 
 - [The five steps at a glance](#the-five-steps-at-a-glance)
+- [What each step leaves behind](#what-each-step-leaves-behind)
 - [Your first time](#your-first-time)
 - [Words you need](#words-you-need)
 - [How much of the method to use](#how-much-of-the-method-to-use)
@@ -36,6 +37,31 @@ One idea sits under all five steps: **AI does most of the work, and a person dec
 | **3. Write the four-part brief** | Outcome, context, format and constraints, with the checks the work must pass. | Each step's prompts under **Build it with Claude Code** are briefs written for you. Read each one before you paste it, so you know what "done" means. In the capstone, you write your own. |
 | **4. Improve the work with the Dr. Gilsdorf method** | Grade and improve the work in rounds toward 9.5 out of 10, run the checks, and get an independent review from a second AI. | Before you commit each step, use the [end-of-step prompt](#a-prompt-for-the-end-of-each-step). The step's tests and checklist are the pass-or-fail checks. For milestone steps (4, 7, 11, 16, 20 and 25), ask a second AI to review your code too. |
 | **5. Check and commit** | A person checks the final result, approves it and saves it as the official version. | Run the worker for real and save its run evidence, read the diff in GitHub Desktop, then commit, tag `step-NN-done` and push it yourself. Write what you learned in the step's `NOTES.md`, and submit as [SUBMITTING.md](../SUBMITTING.md) says. |
+
+## What each step leaves behind
+
+Every step leaves behind something the next step can use and you can check: a file, test results, an approved plan or a saved version of the work. The next step, and the next thread, starts from these records rather than from a long chat. Together they show what was meant, what was done, what was checked and who approved it.
+
+| Step | What it leaves behind | Check it before |
+| --- | --- | --- |
+| **1. Define** | Your "Done when" sentence, at the top of the step's `NOTES.md` | You start the brief |
+| **2. Set up** | Your Claude project's instructions and the fork's `CLAUDE.md` | The first thread starts (set up once, improved when needed) |
+| **3. Brief** | The step's prompts, and the plan Claude writes before a big change. Ask for the plan first, and read it before you say go | Claude does the work |
+| **4. Improve** | The code with its tests passing, the worker's run evidence, the checklist results, Claude's grades and, for a milestone step, the second AI's review | You commit |
+| **5. Check and commit** | The commit and its `step-NN-done` tag, with what you learned in `NOTES.md` | You submit |
+
+Check the plan and the evidence first. When the plan is right and the checks pass, you don't need to understand every detail of the code. But before you commit, read every changed line in GitHub Desktop, looking for changes you didn't expect, secrets or private data, and work outside the plan. Grades guide the improvement, tests give the evidence, and you approve: a 9.8 with one failed test is not ready.
+
+When Claude makes the same mistake twice, improve your Claude project's instructions. When it gets the same procedure wrong again and again, turn the procedure into a skill. When a mistake must never happen again, act the first time: add a check that blocks it and a test that shows if it ever comes back, and when the worker's own judgment went wrong (a wrong rule, tool or escalation), add an eval case that catches it. New instructions make a mistake less likely, not impossible, so run the checks again after every correction. You approve changes to the instructions, skills, rules and checks before the worker uses them in its next job. For a client's live worker, the person the client names approves them.
+
+The book explains this in [What does each step leave behind?](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/#what-does-each-step-leave-behind). Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) describes the same habit for large software teams. It is one company's view, about its own products, but the habit works for one person too. This bootcamp goes one step further, as the book does: the playbook teaches how AI builds software, and here you also learn how people build, govern, verify and improve AI Workers that do a profession's work, with the same loop.
+
+**Build, govern, verify and improve.** The five steps are how you work with AI. Building, governing, verifying and improving are your responsibilities for what you make with them, and you use the five steps for each. The book's [How do you build an AI Worker for any profession?](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/#how-do-you-build-an-ai-worker-for-any-profession) follows one example, the bank reconciliation in an accountant's month-end close, through the four parts of the loop. In this bootcamp you do each part for an AI Worker:
+
+- **Build** in steps [1](../step-01-agent-loop-by-hand/README.md), [4](../step-04-agent-sdk/README.md) and [11](../step-11-workflows-agents-subagents/README.md): the agent loop, the worker on the Agent SDK, and workflows and subagents.
+- **Govern** in steps [6](../step-06-identities-and-vaults/README.md), [12](../step-12-action-layer/README.md) and [13](../step-13-guardrails-and-injection/README.md): identities and vaults, the action layer, and guardrails against injection.
+- **Verify** in steps [8](../step-08-golden-sets-and-judges/README.md) and [21](../step-21-the-review-desk/README.md): golden sets and judges, and the review desk where a person checks closed work.
+- **Improve** in steps [17](../step-17-versioned-memory/README.md), [18](../step-18-dreaming/README.md) and [19](../step-19-promotion-protocol/README.md): versioned memory, dreaming and the promotion protocol that decides what the worker may rely on.
 
 ## Your first time
 
