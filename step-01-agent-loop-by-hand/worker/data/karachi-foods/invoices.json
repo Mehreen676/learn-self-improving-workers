@@ -1,0 +1,16 @@
+[
+  { "invoice_no": "INV-KF-3001", "supplier_id": "S-101", "po_id": "PO-KF-001", "date": "2026-11-07", "lines": [ { "item": "FLOUR-50KG", "qty": 40, "unit_price": 4200 } ], "total": 168000 },
+  { "invoice_no": "INV-KF-3002", "supplier_id": "S-102", "po_id": "PO-KF-002", "date": "2026-11-08", "lines": [ { "item": "OIL-5L", "qty": 100, "unit_price": 2600 } ], "total": 260000 },
+  { "invoice_no": "INV-KF-3003", "supplier_id": "S-103", "po_id": "PO-KF-003", "date": "2026-11-09", "lines": [ { "item": "BOX-M", "qty": 500, "unit_price": 45 } ], "total": 22500 },
+  { "invoice_no": "INV-KF-3004", "supplier_id": "S-101", "po_id": "PO-KF-004", "date": "2026-11-11", "lines": [ { "item": "FLOUR-50KG", "qty": 30, "unit_price": 4200 } ], "total": 126000 },
+  { "invoice_no": "INV-KF-3005", "supplier_id": "S-102", "po_id": "PO-KF-005", "date": "2026-11-12", "lines": [ { "item": "OIL-5L", "qty": 60, "unit_price": 2600 } ], "total": 156000 },
+  { "invoice_no": "INV-KF-3006", "supplier_id": "S-103", "po_id": "PO-KF-006", "date": "2026-11-13", "lines": [ { "item": "BOX-M", "qty": 300, "unit_price": 45 } ], "total": 13500 },
+  { "invoice_no": "INV-KF-3007", "supplier_id": "S-101", "po_id": "PO-KF-007", "date": "2026-11-14", "lines": [ { "item": "FLOUR-50KG", "qty": 25, "unit_price": 4200 } ], "total": 105000 },
+  { "invoice_no": "INV-KF-3008", "supplier_id": "S-102", "po_id": "PO-KF-008", "date": "2026-11-15", "lines": [ { "item": "OIL-5L", "qty": 80, "unit_price": 2750 } ], "total": 220000 },
+  { "invoice_no": "INV-KF-3009", "supplier_id": "S-103", "po_id": "PO-KF-009", "date": "2026-11-16", "lines": [ { "item": "BOX-M", "qty": 200, "unit_price": 45 } ], "total": 9000 },
+  { "invoice_no": "INV-KF-3011", "supplier_id": "S-101", "po_id": "PO-KF-010", "date": "2026-11-17", "lines": [ { "item": "FLOUR-50KG", "qty": 50, "unit_price": 4200 } ], "total": 210000 },
+  { "invoice_no": "INV-KF-3012", "supplier_id": "S-101", "po_id": "PO-KF-010", "date": "2026-11-20", "lines": [ { "item": "FLOUR-50KG", "qty": 50, "unit_price": 4200 } ], "total": 210000 },
+  { "invoice_no": "INV-KF-3013", "supplier_id": "S-102", "po_id": "PO-KF-011", "date": "2026-11-21", "lines": [ { "item": "OIL-5L", "qty": 40, "unit_price": 2600 } ], "total": 104000 },
+  { "invoice_no": "INV-KF-3014", "supplier_id": "S-103", "po_id": "PO-KF-012", "date": "2026-11-22", "lines": [ { "item": "BOX-M", "qty": 150, "unit_price": 45 } ], "total": 6750 },
+  { "invoice_no": "INV-KF-3015", "supplier_id": "S-101", "po_id": "PO-KF-013", "date": "2026-11-23", "lines": [ { "item": "FLOUR-50KG", "qty": 20, "unit_price": 4200 } ], "total": 84000 }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "form": "Shalimar Cartons own credit form, layout C",
+    "credit_no": "CN-SC-12",
+    "from_supplier": "S-203",
+    "date": "2026-11-25",
+    "against_invoice": "INV-LT-4009",
+    "credit_value": 1500,
+    "reason_written_by_supplier": "25 cartons crushed on arrival, credited"
+  }
+]

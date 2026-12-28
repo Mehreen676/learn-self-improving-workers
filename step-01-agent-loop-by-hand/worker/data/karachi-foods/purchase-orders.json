@@ -1,0 +1,16 @@
+[
+  { "po_id": "PO-KF-001", "supplier_id": "S-101", "date": "2026-11-02", "lines": [ { "item": "FLOUR-50KG", "qty": 40, "unit_price": 4200 } ] },
+  { "po_id": "PO-KF-002", "supplier_id": "S-102", "date": "2026-11-03", "lines": [ { "item": "OIL-5L", "qty": 100, "unit_price": 2600 } ] },
+  { "po_id": "PO-KF-003", "supplier_id": "S-103", "date": "2026-11-04", "lines": [ { "item": "BOX-M", "qty": 500, "unit_price": 45 } ] },
+  { "po_id": "PO-KF-004", "supplier_id": "S-101", "date": "2026-11-05", "lines": [ { "item": "FLOUR-50KG", "qty": 30, "unit_price": 4200 } ] },
+  { "po_id": "PO-KF-005", "supplier_id": "S-102", "date": "2026-11-06", "lines": [ { "item": "OIL-5L", "qty": 60, "unit_price": 2600 } ] },
+  { "po_id": "PO-KF-006", "supplier_id": "S-103", "date": "2026-11-09", "lines": [ { "item": "BOX-M", "qty": 300, "unit_price": 45 } ] },
+  { "po_id": "PO-KF-007", "supplier_id": "S-101", "date": "2026-11-10", "lines": [ { "item": "FLOUR-50KG", "qty": 25, "unit_price": 4200 } ] },
+  { "po_id": "PO-KF-008", "supplier_id": "S-102", "date": "2026-11-11", "lines": [ { "item": "OIL-5L", "qty": 80, "unit_price": 2600 } ] },
+  { "po_id": "PO-KF-009", "supplier_id": "S-103", "date": "2026-11-12", "lines": [ { "item": "BOX-M", "qty": 200, "unit_price": 45 } ] },
+  { "po_id": "PO-KF-010", "supplier_id": "S-101", "date": "2026-11-13", "lines": [ { "item": "FLOUR-50KG", "qty": 50, "unit_price": 4200 } ] },
+  { "po_id": "PO-KF-011", "supplier_id": "S-102", "date": "2026-11-16", "lines": [ { "item": "OIL-5L", "qty": 40, "unit_price": 2600 } ] },
+  { "po_id": "PO-KF-012", "supplier_id": "S-103", "date": "2026-11-17", "lines": [ { "item": "BOX-M", "qty": 150, "unit_price": 45 } ] },
+  { "po_id": "PO-KF-013", "supplier_id": "S-101", "date": "2026-11-18", "lines": [ { "item": "FLOUR-50KG", "qty": 20, "unit_price": 4200 } ] },
+  { "po_id": "PO-KF-014", "supplier_id": "S-102", "date": "2026-11-19", "lines": [ { "item": "OIL-5L", "qty": 30, "unit_price": 2600 } ] }
+]
