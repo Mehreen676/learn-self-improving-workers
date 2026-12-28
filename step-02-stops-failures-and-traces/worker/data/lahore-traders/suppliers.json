@@ -1,0 +1,5 @@
+[
+  { "supplier_id": "S-201", "name": "Punjab Rice Traders", "city": "Lahore" },
+  { "supplier_id": "S-202", "name": "Ravi Sugar Depot", "city": "Gujranwala" },
+  { "supplier_id": "S-203", "name": "Shalimar Cartons", "city": "Lahore" }
+]

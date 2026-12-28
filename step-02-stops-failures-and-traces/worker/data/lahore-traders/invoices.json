@@ -1,0 +1,16 @@
+[
+  { "invoice_no": "INV-LT-4001", "supplier_id": "S-201", "po_id": "PO-LT-001", "date": "2026-11-07", "lines": [ { "item": "RICE-25KG", "qty": 60, "unit_price": 3100 } ], "total": 186000 },
+  { "invoice_no": "INV-LT-4002", "supplier_id": "S-202", "po_id": "PO-LT-002", "date": "2026-11-08", "lines": [ { "item": "SUGAR-50KG", "qty": 40, "unit_price": 6800 } ], "total": 272000 },
+  { "invoice_no": "INV-LT-4003", "supplier_id": "S-203", "po_id": "PO-LT-003", "date": "2026-11-09", "lines": [ { "item": "CARTON-L", "qty": 400, "unit_price": 60 } ], "total": 24000 },
+  { "invoice_no": "INV-LT-4004", "supplier_id": "S-201", "po_id": "PO-LT-004", "date": "2026-11-11", "lines": [ { "item": "RICE-25KG", "qty": 50, "unit_price": 3100 } ], "total": 155000 },
+  { "invoice_no": "INV-LT-4005", "supplier_id": "S-202", "po_id": "PO-LT-005", "date": "2026-11-12", "lines": [ { "item": "SUGAR-50KG", "qty": 30, "unit_price": 6800 } ], "total": 204000 },
+  { "invoice_no": "INV-LT-4006", "supplier_id": "S-203", "po_id": "PO-LT-006", "date": "2026-11-13", "lines": [ { "item": "CARTON-L", "qty": 250, "unit_price": 60 } ], "total": 15000 },
+  { "invoice_no": "INV-LT-4007", "supplier_id": "S-201", "po_id": "PO-LT-007", "date": "2026-11-14", "lines": [ { "item": "RICE-25KG", "qty": 70, "unit_price": 3100 } ], "total": 217000 },
+  { "invoice_no": "INV-LT-4008", "supplier_id": "S-202", "po_id": "PO-LT-008", "date": "2026-11-15", "lines": [ { "item": "SUGAR-50KG", "qty": 50, "unit_price": 7100 } ], "total": 355000 },
+  { "invoice_no": "INV-LT-4009", "supplier_id": "S-203", "po_id": "PO-LT-009", "date": "2026-11-16", "lines": [ { "item": "CARTON-L", "qty": 300, "unit_price": 60 } ], "total": 18000 },
+  { "invoice_no": "INV-LT-4010", "supplier_id": "S-201", "po_id": "PO-LT-010", "date": "2026-11-17", "lines": [ { "item": "RICE-25KG", "qty": 40, "unit_price": 3100 } ], "total": 124000 },
+  { "invoice_no": "INV-LT-4011", "supplier_id": "S-201", "po_id": "PO-LT-010", "date": "2026-11-20", "lines": [ { "item": "RICE-25KG", "qty": 40, "unit_price": 3100 } ], "total": 124000 },
+  { "invoice_no": "INV-LT-4012", "supplier_id": "S-202", "po_id": "PO-LT-011", "date": "2026-11-21", "lines": [ { "item": "SUGAR-50KG", "qty": 20, "unit_price": 6800 } ], "total": 136000 },
+  { "invoice_no": "INV-LT-4013", "supplier_id": "S-203", "po_id": "PO-LT-012", "date": "2026-11-22", "lines": [ { "item": "CARTON-L", "qty": 200, "unit_price": 60 } ], "total": 12000 },
+  { "invoice_no": "INV-LT-4014", "supplier_id": "S-201", "po_id": "PO-LT-013", "date": "2026-11-23", "lines": [ { "item": "RICE-25KG", "qty": 30, "unit_price": 3100 } ], "total": 93000 }
+]
