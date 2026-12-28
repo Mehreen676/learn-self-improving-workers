@@ -31,11 +31,14 @@ Every limit is checked before every model call.
 | Run time limit reached | `time_limit` | no | stop the entire batch; keep completed results; mark the remaining invoices Needs a person |
 | Retry-after longer than remaining run time | `time_limit` | no wait, no retry | stop the entire batch; keep completed results; mark the remaining invoices Needs a person |
 | Run-time deadline reached during retry | `time_limit` | no | stop the entire batch; keep completed results; mark the remaining invoices Needs a person |
-| Model-call retries exhausted in a shared conversation (fixed maximum attempts) | `failed` | no | stop the entire batch; keep completed results; mark the remaining or potentially affected invoices Needs a person |
-| Model refused | `model_declined` | no | the invoices of this run are Needs a person |
-| Output cut at max_tokens | `failed` | no | the invoices of this run are Needs a person |
-| Authentication failure | `failed` | no | stop the entire batch |
-| Invalid request (400), excluding spend-limit errors | `failed` | no | stop the entire batch |
+| Model-call retries exhausted in a shared conversation (fixed maximum attempts) | `failed` | no | stop the entire batch; terminal shared model-call failure, so Decision 23 applies: keep completed invoice results based on acknowledged facts; mark incomplete and potentially affected invoices Needs a person |
+| Model refused | `model_declined` | no | all invoices in the run are Needs a person, including invoices whose facts were already read |
+| Output cut at max_tokens | `failed` | no | all invoices in the run are Needs a person, including invoices whose facts were already read |
+| stop_sequence or model_context_window_exceeded | `failed` | no | all invoices in the run are Needs a person, including invoices whose facts were already read |
+| list_open_invoices fails 3 times in a row | `failed` | no | stop the entire batch; preserve previously completed results. If the invoice list was retrieved, mark all remaining identified invoices Needs a person. If the invoice list was never retrieved, do not invent records or claim that any invoices were marked |
+| Unhandled or missing stop reason (Decision 31) | `failed` | no | all invoices in the run are Needs a person, including invoices whose facts were already read |
+| Authentication failure | `failed` | no | stop the entire batch; terminal shared model-call failure, so Decision 23 applies: keep completed invoice results based on acknowledged facts; mark incomplete and potentially affected invoices Needs a person |
+| Invalid request (400), excluding spend-limit errors | `failed` | no | stop the entire batch; terminal shared model-call failure, so Decision 23 applies: keep completed invoice results based on acknowledged facts; mark incomplete and potentially affected invoices Needs a person |
 | Spend-limit error (400, or 429 without retry-after) | `failed` | no | stop the entire batch |
 | Tool guard: 3 consecutive failures of the same tool (per invoice) | `failed` | no | stop processing the current invoice; mark it Needs a person; continue with the other invoices |
 
@@ -51,6 +54,7 @@ Every limit is checked before every model call.
 - If the run-time deadline is reached during a retry, the entire batch stops with `time_limit` (see the table). It is not `failed`.
 - Before every retry, check whether the estimated next-call cost would exceed the remaining cost budget. If it would, do not retry; the entire batch stops with `cost_cap`.
 - The method for estimating the next call's cost: pending.
+- A failed attempt keeps its cost reservation unless official evidence confirms it was free. The reservation counts against the run's cost budget, and it is replaced by the actual usage when the call succeeds.
 - Maximum number of attempts per model call: pending.
 - Backoff timing: pending.
 
@@ -59,6 +63,7 @@ Every limit is checked before every model call.
 - A tool error goes back to the model with `is_error: true`. The run continues.
 - A tool that throws is caught, sent back with `is_error: true`, and the run continues.
 - Guard: 3 consecutive failures of the same tool stop processing the current invoice (see the table above).
+- The `list_open_invoices` tool has no PO. Its 3 consecutive failures stop the entire batch with `failed` (see the table above).
 
 ### Records
 
@@ -72,7 +77,7 @@ Every limit is checked before every model call.
 
 ## Decisions
 
-Decisions 12 to 25 are the stop and failure decisions for this step. They are recorded here before the code that builds them. Decisions 20 to 24 were added on 2026-12-28 after the challenge round; decisions 12 to 19 are unchanged.
+Decisions 12 to 31 are the stop and failure decisions for this step. Decision 30 is pending approval. They are recorded here before the code that builds them. Decisions 20 to 24 were added on 2026-12-28 after the challenge round; decisions 12 to 19 are unchanged.
 
 | Decision | Options I considered | Who decided | Why | What would change it |
 | --- | --- | --- | --- | --- |
@@ -87,9 +92,15 @@ Decisions 12 to 25 are the stop and failure decisions for this step. They are re
 | 20. Turn limit design (added 2026-12-28): one loop per company, with a maximum of 20 turns per run. If the turn limit is reached, the entire batch stops: completed results are kept, and the remaining invoices are marked Needs a person. A large batch (for example, 600 invoices) may not finish. I accept this trade-off. | (a) One loop per company, 20 turns, batch stop, as decided (chosen). (b) One run per invoice, each with its own 20 turns. | Me | I prefer one controlled run because separate runs for every invoice could increase API costs and overhead. Safety and preserving incomplete work are more important than automatically finishing the entire batch. | Not specified yet |
 | 21. Retry-after longer than the remaining run time (added 2026-12-28): the wrapper does not wait and does not retry. The run stops with `time_limit`, and the entire batch stops. | (a) Stop the run with `time_limit` and stop the batch, as decided (chosen). (b) Wait anyway. | Me | I chose not to wait because the retry-after delay exceeds the time remaining in the run. Waiting would violate the run deadline, so stopping the batch with time_limit is safer. | Not specified yet |
 | 22. Retry stop conditions (added 2026-12-28): a fixed maximum number of attempts per model call, and the remaining run-time deadline. Retrying stops when either limit is reached. If the run-time deadline is reached, the entire batch stops with `time_limit`. | (a) Both limits, as decided (chosen). (b) Attempts only. (c) Run time only. | Me | I chose both limits because the maximum attempt count prevents unlimited retries, while the run-time deadline ensures retries do not continue beyond the time available for the batch. | Not specified yet |
-| 23. Model-call retry exhaustion (fixed maximum attempts) in a shared conversation (added 2026-12-28): the entire batch stops with status `failed`. Completed results are kept, and remaining or potentially affected invoices are marked Needs a person. This replaces the earlier per-invoice rule for model-call retry exhaustion. | (a) Stop the entire batch with `failed`, as decided (chosen). (b) Mark only the current invoice as failed (the earlier rule; it cannot identify the invoices of a shared call). | Me | The failed call may affect multiple invoices and we cannot reliably identify which invoices were affected, so continuing could produce incomplete or misleading results. | Not specified yet |
+| 23. Terminal shared model-call failures (added 2026-12-28; updated after the scope and definition review). Definitions: acknowledged facts are facts successfully sent to the model before a successful model reply; potentially affected facts are facts sent in a shared model request that failed without a successful reply. The entire batch stops with status `failed`. Completed invoice results are preserved, based on acknowledged facts. Incomplete and potentially affected invoices are marked Needs a person. This rule applies to all terminal shared model-call failures: authentication failures, invalid requests, retry exhaustion, and other non-retryable model-call errors. Budget, cost and time-limit stops keep their separate rules. This replaces the earlier per-invoice rule for model-call retry exhaustion. | (a) Stop the entire batch with `failed`, with the acknowledged-facts rule above, as decided (chosen). (b) Mark only the current invoice as failed (the earlier rule; it cannot identify the invoices of a shared call). | Me | The failed call may affect multiple invoices and we cannot reliably identify which invoices were affected, so continuing could produce incomplete or misleading results. | Not specified yet |
 | 24. Tool failure guard stays per-invoice (added 2026-12-28): 3 consecutive failures of the same tool mark the current invoice as failed and Needs a person, and the batch continues. | (a) Per-invoice, as decided (chosen). (b) Stop the entire batch. | Me | Tool calls can be associated with a specific PO and invoice. | Not specified yet |
 | 25. Cost-cap check before retries (added 2026-12-28): before every retry, check whether the estimated next-call cost would exceed the remaining cost budget. If it would, do not retry, and stop the entire batch with `cost_cap`. | (a) Check the estimated next-call cost before every retry, and stop the entire batch with `cost_cap` if it would exceed the remaining budget, as decided (chosen). (b) Retry without a pre-check. | Me | I chose the pre-check to prevent a retry from exceeding the run's approved cost budget. | Not specified yet |
+| 26. Failed-attempt reservation (added 2026-12-28): count the full reservation against the run's cost budget unless official evidence confirms the attempt was free. On success, replace the reservation with the actual usage. The method for computing the input upper bound is pending. | (a) Keep the reservation unless official evidence confirms the attempt was free, as decided (chosen). (b) Release the reservation on failure. | Me | I chose to keep the reservation because failed attempts may still incur costs, and releasing it without evidence could allow the run to exceed its approved budget. | Not specified yet |
+| 27. list_open_invoices (added 2026-12-28): after 3 consecutive failures, stop the entire batch with status `failed`. Preserve previously completed results. If the invoice list was retrieved, mark all remaining identified invoices Needs a person. If the invoice list was never retrieved, do not invent records or claim that any invoices were marked. | (a) Stop the entire batch with `failed`, as decided (chosen). (b) Skip the tool and continue. | Me | I chose to stop the batch because without the invoice list, the worker cannot safely identify or process the invoices. | Not specified yet |
+| 28. Model refused, or output cut at max_tokens (added 2026-12-28): all invoices in the run are Needs a person, including invoices whose facts were already read. | (a) All invoices in the run Needs a person, as decided (chosen). (b) Keep the invoices already decided. | Me | I chose to mark every invoice Needs a person because a refusal or truncated response means the run cannot be trusted to have completed its decisions consistently. | Not specified yet |
+| 29. stop_sequence or model_context_window_exceeded (added 2026-12-28): status `failed`, and all invoices in the run are Needs a person, with human review. | (a) `failed`, all run invoices Needs a person, with human review, as decided (chosen). (b) Needs a person without `failed`. | Me | I chose to require human review because these unexpected response conditions do not provide a reliable completed result for the run. | Not specified yet |
+| 30. Backoff: exponential, without jitter. Numbers pending. | (a) Exponential, no jitter (pending approval). (b) Exponential with jitter. | Pending approval | Pending approval | Not specified yet |
+| 31. Unhandled or missing stop reason (added 2026-12-28): any unhandled or missing stop reason produces status `failed`, and all invoices in the run are marked Needs a person. | (a) `failed`, all run invoices Needs a person, as decided (chosen). (b) Needs a person without `failed`. | Me | I chose this conservative fallback because an unexpected stop reason may leave the entire run incomplete or unreliable. Human review is safer than treating potentially affected invoices as successfully processed. | Not specified yet |
 
 ## Open items (pending)
 
@@ -99,6 +110,8 @@ Decisions 12 to 25 are the stop and failure decisions for this step. They are re
 - Maximum number of retry attempts per model call.
 - Backoff timing.
 - Method for estimating the next call's cost (used by the cost check before a retry).
+- Method for computing the input upper bound used by the cost reservation (Decision 26).
+- Backoff policy: exponential, without jitter, pending approval (Decision 30). No attempt counts or timing values are set.
 
 ## Practice
 
