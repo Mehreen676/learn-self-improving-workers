@@ -39,7 +39,7 @@ Every limit is checked before every model call.
 | Unhandled or missing stop reason (Decision 31) | `failed` | no | all invoices in the run are Needs a person, including invoices whose facts were already read |
 | Authentication failure | `failed` | no | stop the entire batch; terminal shared model-call failure, so Decision 23 applies: keep completed invoice results based on acknowledged facts; mark incomplete and potentially affected invoices Needs a person |
 | Invalid request (400), excluding spend-limit errors | `failed` | no | stop the entire batch; terminal shared model-call failure, so Decision 23 applies: keep completed invoice results based on acknowledged facts; mark incomplete and potentially affected invoices Needs a person |
-| Spend-limit error (400, or 429 without retry-after) | `failed` | no | stop the entire batch |
+| Spend-limit error (400, or 429 without retry-after) | `failed` | no | stop the entire batch; terminal shared model-call failure, so Decision 23 applies: keep completed invoice results based on acknowledged facts; mark incomplete and potentially affected invoices Needs a person |
 | Tool guard: 3 consecutive failures of the same tool (per invoice) | `failed` | no | stop processing the current invoice; mark it Needs a person; continue with the other invoices |
 
 ### Retries
