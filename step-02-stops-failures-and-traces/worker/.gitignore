@@ -1,0 +1,2 @@
+# Run traces hold request ids and token counts for real runs. Keep them on this machine.
+traces/

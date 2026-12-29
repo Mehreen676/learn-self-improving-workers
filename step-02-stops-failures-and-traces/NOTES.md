@@ -8,7 +8,7 @@ Hours: not recorded yet
 
 ## What I built and how to run it
 
-Not finished. Task 1 (copy of the Step 01 worker and its checks) is done. Task 2 (this plan) is written. The stops, retries and tracing code comes later.
+Not finished. Tasks 1 to 5 are done in code: the Step 01 copy, the stop and failure plan, the budget and retry code, and tracing (with 108 tests passing in the fake-client suite). Task 6 (a real API run, with its cache check, run notes and trace image) is not done, because it needs a key and a spending limit that I have not created.
 
 ## Stops and failures (Task 2)
 
@@ -69,6 +69,19 @@ Every limit is checked before every model call.
 
 - One span for every attempt: attempt number, status, error type, request id (when there is one), wait time, and tokens and cost (when the call completes).
 - Never recorded: the API key, or the body of an invoice.
+
+### Tracing (Task 5)
+
+- One trace per run. The root span is `lsiw.run <company>`. Every model attempt is a `chat <model>` span (CLIENT). Every tool call is an `execute_tool <tool>` span (INTERNAL).
+- Convention pin: OpenTelemetry GenAI semantic conventions, repository `open-telemetry/semantic-conventions-genai`, commit `56cac97c800e7b669d0328098cf036583083690d`, status Development. The pin is also written into every trace file.
+- Packages (exact): `@opentelemetry/api` 1.9.1 (1.10.0 does not match the SDK's peer range), `@opentelemetry/sdk-trace-base` 2.12.0. Transitive: `@opentelemetry/semantic-conventions` 1.45.0, used only to confirm the `error.type` name.
+- GenAI attributes used: `gen_ai.operation.name`, `gen_ai.provider.name`, `gen_ai.request.model`, `gen_ai.response.model`, `gen_ai.response.id`, `gen_ai.response.finish_reasons`, `gen_ai.usage.input_tokens` (includes cache read and cache write tokens, as the spec's Anthropic note says), `gen_ai.usage.output_tokens`, `gen_ai.usage.cache_read.input_tokens`, `gen_ai.usage.cache_write.input_tokens`, `gen_ai.tool.name`, `gen_ai.tool.call.id`, `gen_ai.tool.type`, `error.type`.
+- Custom attributes (`lsiw.*`): request id, cost in USD, attempt number, attempt outcome, tool input summary, tool outcome, run company, run stop reason, run turns, run cost.
+- Never recorded: `gen_ai.tool.call.arguments` and `gen_ai.tool.call.result` (opt-in in the spec, and they may hold sensitive data), raw tool input, tool results, API keys, and invoice bodies. The tool input summary holds at most 160 characters, short IDs only, and drops keys that look like secrets.
+- Each retry attempt is its own span with its own attempt number. Retry behaviour is unchanged.
+- Trace files are written to `worker/traces/` and ignored by `worker/.gitignore`. Format: `lsiw-trace-v1`.
+- To view a trace: `npm run trace:view -- traces/<file>.json`, then open the `.html` file it writes in a browser. The viewer is a static file with no server and no network calls. I have not yet checked it in a browser.
+- Tests: `test/trace.test.ts` (fake client only, no API call).
 
 ### Step 01 rules kept
 

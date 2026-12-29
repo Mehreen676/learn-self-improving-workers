@@ -1,9 +1,20 @@
 import type Anthropic from "@anthropic-ai/sdk";
+import { SpanKind, SpanStatusCode } from "@opentelemetry/api";
 import { MODEL } from "./config.ts";
 import type { RunBudget, StopReason } from "./budget.ts";
 import { costOfUsage } from "./pricing.ts";
 import { callWithRetries, type AttemptRecord, type RetryPolicy } from "./retry.ts";
 import { cloneFacts, emptyFacts, type Facts, type ToolRunner } from "./tools.ts";
+import {
+  ATTR,
+  OPERATION_CHAT,
+  OPERATION_TOOL,
+  PROVIDER_ANTHROPIC,
+  TOOL_TYPE_FUNCTION,
+  errorTypeOf,
+  summarizeToolInput,
+  type RunTrace,
+} from "./trace.ts";
 
 // The loop owns the conversation array. Every model call goes through the budget
 // and the retry wrapper. A run ends with exactly one stop reason.
@@ -36,6 +47,8 @@ export interface RunOptions {
   sleep: (ms: number) => Promise<void>;
   // The facts the tools fill in. Needed to know which facts were acknowledged by a successful reply.
   facts?: Facts;
+  // Optional tracing for this run. Without it, the loop runs untraced.
+  trace?: RunTrace;
 }
 
 export interface RunResult {
@@ -100,19 +113,53 @@ export async function runLoop(options: RunOptions): Promise<RunResult> {
 
   for (;;) {
     const outcome = await callWithRetries(
-      async (timeoutMs) => {
-        const response = await options.client.create(
-          {
-            model: MODEL,
-            max_tokens: MAX_TOKENS,
-            system: options.system,
-            tools: options.tools,
-            messages,
-          },
-          { timeout: timeoutMs },
-        );
-        const requestId = (response as { _request_id?: string | null })._request_id ?? null;
-        return { value: response, requestId, costUsd: costOfUsage(MODEL, response.usage) };
+      async (timeoutMs, attempt) => {
+        // One span per attempt (Decision 13). A failed attempt keeps its span, with its error.
+        const span = options.trace?.startChild(`${OPERATION_CHAT} ${MODEL}`, SpanKind.CLIENT, {
+          [ATTR.operationName]: OPERATION_CHAT,
+          [ATTR.providerName]: PROVIDER_ANTHROPIC,
+          [ATTR.requestModel]: MODEL,
+          [ATTR.attempt]: attempt,
+        });
+        try {
+          const response = await options.client.create(
+            {
+              model: MODEL,
+              max_tokens: MAX_TOKENS,
+              system: options.system,
+              tools: options.tools,
+              messages,
+            },
+            { timeout: timeoutMs },
+          );
+          const requestId = (response as { _request_id?: string | null })._request_id ?? null;
+          const costUsd = costOfUsage(MODEL, response.usage);
+          const cacheRead = response.usage.cache_read_input_tokens ?? 0;
+          const cacheWrite = response.usage.cache_creation_input_tokens ?? 0;
+          span?.setAttributes({
+            [ATTR.responseModel]: response.model,
+            [ATTR.responseId]: response.id,
+            // Anthropic reports cache tokens apart from input_tokens; the convention adds them back.
+            [ATTR.inputTokens]: response.usage.input_tokens + cacheRead + cacheWrite,
+            [ATTR.outputTokens]: response.usage.output_tokens,
+            [ATTR.cacheReadTokens]: cacheRead,
+            [ATTR.cacheWriteTokens]: cacheWrite,
+            [ATTR.finishReasons]: response.stop_reason ? [response.stop_reason] : [],
+            [ATTR.costUsd]: costUsd,
+            [ATTR.attemptOutcome]: "ok",
+          });
+          if (requestId) span?.setAttribute(ATTR.requestId, requestId);
+          span?.setStatus({ code: SpanStatusCode.OK });
+          span?.end();
+          return { value: response, requestId, costUsd };
+        } catch (error) {
+          const requestId = (error as { requestID?: string | null }).requestID ?? null;
+          span?.setAttributes({ [ATTR.errorType]: errorTypeOf(error), [ATTR.attemptOutcome]: "error" });
+          if (requestId) span?.setAttribute(ATTR.requestId, requestId);
+          span?.setStatus({ code: SpanStatusCode.ERROR });
+          span?.end();
+          throw error;
+        }
       },
       {
         budget: options.budget,
@@ -147,7 +194,18 @@ export async function runLoop(options: RunOptions): Promise<RunResult> {
             ? (block.input as { po_id: string }).po_id
             : undefined;
 
+          const span = options.trace?.startChild(`${OPERATION_TOOL} ${block.name}`, SpanKind.INTERNAL, {
+            [ATTR.operationName]: OPERATION_TOOL,
+            [ATTR.toolName]: block.name,
+            [ATTR.toolCallId]: block.id,
+            [ATTR.toolType]: TOOL_TYPE_FUNCTION,
+            [ATTR.toolInputSummary]: summarizeToolInput(block.input),
+          });
+
           if (po && blocked.has(po)) {
+            span?.setAttributes({ [ATTR.toolOutcome]: "blocked" });
+            span?.setStatus({ code: SpanStatusCode.ERROR });
+            span?.end();
             results.push({
               type: "tool_result",
               tool_use_id: block.id,
@@ -166,12 +224,18 @@ export async function runLoop(options: RunOptions): Promise<RunResult> {
 
           if (toolOutcome.ok) {
             failures.set(block.name, 0);
+            span?.setAttributes({ [ATTR.toolOutcome]: "ok" });
+            span?.setStatus({ code: SpanStatusCode.OK });
+            span?.end();
             results.push({ type: "tool_result", tool_use_id: block.id, content: toolOutcome.content });
             continue;
           }
 
           const count = (failures.get(block.name) ?? 0) + 1;
           failures.set(block.name, count);
+          span?.setAttributes({ [ATTR.toolOutcome]: "error", [ATTR.errorType]: "tool_error" });
+          span?.setStatus({ code: SpanStatusCode.ERROR });
+          span?.end();
 
           // Global guard (Decision 27): the invoice list has no PO, so its failures stop the batch.
           if (!po && GLOBAL_GUARD_TOOLS.has(block.name) && count >= TOOL_GUARD_LIMIT) {

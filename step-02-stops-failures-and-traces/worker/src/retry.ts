@@ -87,7 +87,7 @@ export interface RetryContext {
 // op receives the per-request timeout. On success it returns the value, the request id
 // and the actual cost, which settles the reservation for that attempt.
 export async function callWithRetries<T>(
-  op: (timeoutMs: number) => Promise<{ value: T; requestId: string | null; costUsd: number }>,
+  op: (timeoutMs: number, attempt: number) => Promise<{ value: T; requestId: string | null; costUsd: number }>,
   ctx: RetryContext,
 ): Promise<CallOutcome<T>> {
   const attempts: AttemptRecord[] = [];
@@ -99,7 +99,7 @@ export async function callWithRetries<T>(
 
     const reservation = ctx.budget.reserve(estimate);
     try {
-      const result = await op(ctx.budget.requestTimeoutMs());
+      const result = await op(ctx.budget.requestTimeoutMs(), attempt);
       ctx.budget.settle(reservation, result.costUsd);
       attempts.push({ attempt, outcome: "ok", status: 200, errorType: "none", requestId: result.requestId, waitMs: null });
       return { ok: true, value: result.value, attempts };

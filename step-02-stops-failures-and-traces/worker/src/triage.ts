@@ -1,4 +1,8 @@
 import { parseArgs } from "node:util";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { RunTrace, traceFileOf, traceRun, type SpanRecord } from "./trace.ts";
 import { loadCompany } from "./data.ts";
 import { RunBudget } from "./budget.ts";
 import { LimitsMissingError, loadProductionLimits } from "./limits.ts";
@@ -15,6 +19,16 @@ const SYSTEM = [
   "First call list_open_invoices. Then call get_purchase_order and get_goods_receipt for the po_id of every invoice.",
   "When every invoice has its facts, reply with one short sentence.",
 ].join(" ");
+
+// One trace file per run, written to traces/ (git-ignored by worker/.gitignore).
+function writeTraceFile(slug: string, spans: SpanRecord[]): void {
+  const tracesDir = fileURLToPath(new URL("../traces", import.meta.url));
+  mkdirSync(tracesDir, { recursive: true });
+  const tracePath = join(tracesDir, `${slug}-${Date.now()}.json`);
+  writeFileSync(tracePath, JSON.stringify(traceFileOf(spans), null, 2), "utf8");
+  console.log(`Trace: ${tracePath}`);
+  console.log(`View it: npm run trace:view -- ${tracePath}`);
+}
 
 function usage(): never {
   console.error("Usage: npm run triage -- --company karachi-foods   (or lahore-traders)");
@@ -53,27 +67,38 @@ async function main(): Promise<void> {
     runTimeMs: limits.runTimeSeconds * 1000,
     requestDeadlineMs: limits.requestDeadlineSeconds * 1000,
   });
-  const run = await runLoop({
-    client: anthropicClient(),
-    tools: TOOL_DEFINITIONS,
-    run: createToolRunner(company, facts),
-    facts,
-    system: SYSTEM,
-    userPrompt: `Collect the facts for company ${slug}.`,
-    budget,
-    retry: {
-      maxAttempts: limits.retryMaxAttempts,
-      // Unreachable: loadProductionLimits refuses while no backoff policy is approved (Decision 30).
-      waitMs: () => {
-        throw new Error("no backoff policy is implemented");
-      },
-    },
-    // Unreachable while no estimation method is implemented: loadProductionLimits refuses first.
-    estimateNextCallUsd: () => {
-      throw new Error("the cost estimation method is not implemented");
-    },
-    sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
-  });
+  // The trace is finished and written even if the run throws; the original error still propagates.
+  const trace = new RunTrace(slug);
+  const run = await traceRun(
+    trace,
+    () =>
+      runLoop({
+        client: anthropicClient(),
+        tools: TOOL_DEFINITIONS,
+        run: createToolRunner(company, facts),
+        facts,
+        trace,
+        system: SYSTEM,
+        userPrompt: `Collect the facts for company ${slug}.`,
+        budget,
+        retry: {
+          maxAttempts: limits.retryMaxAttempts,
+          // Unreachable: loadProductionLimits refuses while no backoff policy is approved (Decision 30).
+          waitMs: () => {
+            throw new Error("no backoff policy is implemented");
+          },
+        },
+        // Unreachable while no estimation method is implemented: loadProductionLimits refuses first.
+        estimateNextCallUsd: () => {
+          throw new Error("the cost estimation method is not implemented");
+        },
+        sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+      }),
+    (result) => ({ stopReason: result.status, turns: result.turns, costUsd: result.costUsd }),
+    // The run threw before it returned: record what the budget had counted so far.
+    () => ({ stopReason: "unhandled_error", turns: budget.turns, costUsd: budget.spentUsdSoFar }),
+    (spans) => writeTraceFile(slug, spans),
+  );
 
   console.log(
     `Run: ${run.status}${run.reason ? ` (${run.reason})` : ""}. Turns: ${run.turns}. Cost: USD ${run.costUsd.toFixed(6)}. Still reserved (failed attempts): USD ${run.reservedUsd.toFixed(6)}.`,
