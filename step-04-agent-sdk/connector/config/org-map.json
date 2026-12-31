@@ -1,0 +1,7 @@
+{
+  "_comment": "Step 03 demo tenants. Created as organizations in this step's own auth database (lsiw-step-03-connector-auth) with system-generated IDs. They are not Part I records. The seed loader refuses any entry that is not confirmed.",
+  "companies": {
+    "karachi-foods": { "org_id": "408ed64a-8645-470d-b5a4-af0440ff8e00", "name": "Karachi Foods", "status": "confirmed" },
+    "lahore-traders": { "org_id": "21ab9864-0ce1-4d3b-9ffe-72ae2d1fbc14", "name": "Lahore Traders", "status": "confirmed" }
+  }
+}

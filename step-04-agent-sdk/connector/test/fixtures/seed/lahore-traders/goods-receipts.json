@@ -1,0 +1,16 @@
+[
+  { "grn_id": "GRN-LT-001", "po_id": "PO-LT-001", "date": "2026-11-04", "lines": [ { "item": "RICE-25KG", "qty_received": 60 } ] },
+  { "grn_id": "GRN-LT-002", "po_id": "PO-LT-002", "date": "2026-11-05", "lines": [ { "item": "SUGAR-50KG", "qty_received": 40 } ] },
+  { "grn_id": "GRN-LT-003", "po_id": "PO-LT-003", "date": "2026-11-06", "lines": [ { "item": "CARTON-L", "qty_received": 400 } ] },
+  { "grn_id": "GRN-LT-004", "po_id": "PO-LT-004", "date": "2026-11-08", "lines": [ { "item": "RICE-25KG", "qty_received": 50 } ] },
+  { "grn_id": "GRN-LT-005", "po_id": "PO-LT-005", "date": "2026-11-09", "lines": [ { "item": "SUGAR-50KG", "qty_received": 30 } ] },
+  { "grn_id": "GRN-LT-006", "po_id": "PO-LT-006", "date": "2026-11-11", "lines": [ { "item": "CARTON-L", "qty_received": 250 } ] },
+  { "grn_id": "GRN-LT-007", "po_id": "PO-LT-007", "date": "2026-11-12", "lines": [ { "item": "RICE-25KG", "qty_received": 60 } ] },
+  { "grn_id": "GRN-LT-008", "po_id": "PO-LT-008", "date": "2026-11-13", "lines": [ { "item": "SUGAR-50KG", "qty_received": 50 } ] },
+  { "grn_id": "GRN-LT-009", "po_id": "PO-LT-009", "date": "2026-11-14", "lines": [ { "item": "CARTON-L", "qty_received": 300 } ] },
+  { "grn_id": "GRN-LT-010", "po_id": "PO-LT-010", "date": "2026-11-15", "lines": [ { "item": "RICE-25KG", "qty_received": 40 } ] },
+  { "grn_id": "GRN-LT-011", "po_id": "PO-LT-011", "date": "2026-11-18", "lines": [ { "item": "SUGAR-50KG", "qty_received": 20 } ] },
+  { "grn_id": "GRN-LT-012", "po_id": "PO-LT-012", "date": "2026-11-19", "lines": [ { "item": "CARTON-L", "qty_received": 200 } ] },
+  { "grn_id": "GRN-LT-013", "po_id": "PO-LT-013", "date": "2026-11-20", "lines": [ { "item": "RICE-25KG", "qty_received": 30 } ] },
+  { "grn_id": "GRN-LT-014", "po_id": "PO-LT-014", "date": "2026-11-21", "lines": [ { "item": "SUGAR-50KG", "qty_received": 10 } ] }
+]

@@ -1,0 +1,12 @@
+{
+  "_comment": "Copy to run-limits.json (git-ignored) and fill in every null. A real run refuses while any value is null or invalid. Do not put real values in this file.",
+  "maxTurns": 20,
+  "costCapUsd": null,
+  "runTimeSeconds": null,
+  "requestDeadlineSeconds": null,
+  "retryMaxAttempts": null,
+  "maxInputTokensPerCall": null,
+  "backoffBaseSeconds": null,
+  "costEstimateMethod": "pricing-ceiling-v1",
+  "backoffPolicy": "exponential-no-jitter-v1"
+}
