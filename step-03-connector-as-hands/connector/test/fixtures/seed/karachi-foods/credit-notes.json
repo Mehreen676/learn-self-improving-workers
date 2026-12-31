@@ -1,0 +1,11 @@
+[
+  {
+    "form": "Bolan Packaging own credit form, layout B",
+    "credit_no": "CN-BP-77",
+    "from_supplier": "S-103",
+    "date": "2026-11-25",
+    "against_invoice": "INV-KF-3009",
+    "credit_value": 4500,
+    "reason_written_by_supplier": "100 cartons damaged in transit, credited"
+  }
+]
