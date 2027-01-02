@@ -1,0 +1,5 @@
+# Run traces hold request ids and token counts for real runs. Keep them on this machine.
+traces/
+
+# Your run limits: the numbers you decide. Keep them on this machine, never in Git.
+run-limits.json

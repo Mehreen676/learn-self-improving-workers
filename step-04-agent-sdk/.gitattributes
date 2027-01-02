@@ -1,0 +1,4 @@
+# Scoped to Step 04 only: keep the committed LF line endings on every checkout, so the
+# skill files and the architecture script are byte-identical to what the tests compare.
+connector/skills/**/SKILL.md text eol=lf
+connector/scripts/*.sh text eol=lf

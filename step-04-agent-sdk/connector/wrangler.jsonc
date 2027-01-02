@@ -1,0 +1,226 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// This step's own Worker (Step 03, the connector). It deploys beside
+	// (never over) the earlier steps' Workers, which keep their own names.
+	"name": "lsiw-step-04-connector",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-12",
+	// Step 17: Workers Logs + traces for structured tool-call logs.
+	"observability": {
+		"enabled": true,
+		"logs": { "enabled": true, "invocation_logs": true },
+		"traces": { "enabled": true, "head_sampling_rate": 1 }
+	},
+	// Better Auth imports Zod both as "zod" and as "zod/v4"; aliasing
+	// guarantees a single Zod copy in the bundle (see step 04's notes).
+	"alias": {
+		"zod/v4": "zod"
+	},
+	"vars": {
+		"BETTER_AUTH_URL": "https://todo-step-04-public-base-url.invalid",
+		// Step 20 billing: where the limit message / get_my_plan sends
+		// people to upgrade — OUTSIDE the chat (Stripe Checkout itself
+		// is started by the admin-only upgrade_plan tool; no checkout
+		// ever renders inside a widget). For a ChatGPT directory
+		// listing set BILLING_SHOW_UPGRADE_LINK to "false": limits
+		// still apply, but no plan promotion / upgrade link is shown
+		// (OpenAI plugin guidelines, commerce section). See
+		// Part I's DISTRIBUTION.md (not copied into this step).
+		"BILLING_SHOW_UPGRADE_LINK": "true"
+	},
+	// Better Auth's database — this step's OWN D1 database, bound as
+	// AUTH_DB. Create it with:
+	//   npx wrangler d1 create lsiw-step-04-connector-auth
+	// and paste the database_id it prints in place of the placeholder.
+	// Apply BOTH auth migrations (0000 the Better Auth schema, 0001 the
+	// per-company tier column) with `npm run db:migrate:local` /
+	// `npm run db:migrate:remote`.
+	//
+		// Hyperdrive (Step 04): the connector reaches the AP database ONLY through HYPERDRIVE_AP. The Worker
+	// holds no connection string (AGENTS.md, "Copying a step"). The sales bindings (HYPERDRIVE, the shared
+	// sales database, and HYPERDRIVE_DEDICATED, an enterprise company's own database) are removed in Step 04:
+	// the tenant router answers a sales tool with a clear "not configured" error when a binding is missing
+	// (src/index.ts, getRoutes), and the sales report workflow reads them with optional chaining.
+	// Create the AP config for the step-04 Neon branch (neondb, role stockroom_app, caching off) with:
+	//   npx wrangler hyperdrive create lsiw-step-04-connector-ap --connection-string="<step-04 neondb URL as stockroom_app>" --caching-disabled
+	// and paste its id below.
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE_AP",
+			"id": "0a90e96e68de426cbcb368451365ec7b"
+		}
+	],
+	// Per-company settings cache (step 14): settings are stored in
+	// Neon (company_settings) and cached here under tenant-scoped keys
+	// org:<orgId>:settings. This step's OWN namespace — create it with:
+	//   npx wrangler kv namespace create lsiw-step-04-connector-settings
+	// and paste the id it prints in place of the placeholder.
+	"kv_namespaces": [
+		{
+			"binding": "SETTINGS_KV",
+			"id": "ee68d965175e4378b0dedbbd7f61a1bb"
+		}
+	],
+	// Workers AI (step 14): the AI binding the search tools embed
+	// questions and new policy documents with (@cf/baai/bge-m3,
+	// 1,024 dimensions). No id to paste — the binding is by name.
+	// Set EMBEDDER=test instead for local runs that must use the
+	// deterministic test embedder with no Cloudflare login.
+	"ai": {
+		"binding": "AI"
+	},
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "lsiw-step-04-connector-auth",
+			"database_id": "093935a8-9767-4af9-9329-c3119d6d71b1",
+			"migrations_dir": "migrations"
+		}
+	],
+	// Durable Objects (step 14): per-user state — a draft order and a
+	// rate-limit counter — in the UserState class (src/user-state.ts).
+	// One object per signed-in user, named org:<orgId>:user:<userId>
+	// from the VERIFIED tenant context (never from tool input), via
+	// the tenantObjectName helper in src/tenant.ts. No id to paste —
+	// the binding is by class name — but the class needs its migration
+	// (tag v1, SQLite-backed storage, the default for new classes):
+	// deploy applies it, and `wrangler dev` applies it locally.
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "USER_STATE",
+				"class_name": "UserState"
+			},
+			{
+				"name": "USAGE_COUNTER",
+				"class_name": "UsageCounter"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["UserState", "UsageCounter"]
+		}
+	],
+	// Queues (step 14): bulk order imports run in the background.
+	// This Worker is BOTH producer (bulk_import_orders sends batches)
+	// and consumer (the queue() handler in src/index.ts). The step
+	// number in the queue names keeps later steps, which copy this
+	// config, from taking this step's messages — a queue has ONE
+	// consumer. Create both queues first:
+	//   npx wrangler queues create lsiw-step-04-connector-order-imports
+	//   npx wrangler queues create lsiw-step-04-connector-order-imports-dlq
+	// No ids to paste — queues bind by name. The dead-letter queue
+	// also has this Worker as consumer, so rows whose messages ran
+	// out of retries are marked failed instead of vanishing.
+	"queues": {
+		"producers": [
+			{
+				"binding": "ORDER_IMPORTS_QUEUE",
+				"queue": "lsiw-step-04-connector-order-imports"
+			},
+			// Step 15 events queue: create_order publishes outbox
+			// event ids here after committing, so webhook fan-out
+			// never blocks a tool call. Create both queues first:
+			//   npx wrangler queues create lsiw-step-04-connector-events
+			//   npx wrangler queues create lsiw-step-04-connector-events-dlq
+			{
+				"binding": "EVENTS_QUEUE",
+				"queue": "lsiw-step-04-connector-events"
+			}
+		],
+		"consumers": [
+			{
+				"queue": "lsiw-step-04-connector-order-imports",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5,
+				"max_retries": 3,
+				"dead_letter_queue": "lsiw-step-04-connector-order-imports-dlq"
+			},
+			{
+				"queue": "lsiw-step-04-connector-order-imports-dlq",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5,
+				"max_retries": 3
+			},
+			{
+				"queue": "lsiw-step-04-connector-events",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5,
+				"max_retries": 3,
+				"dead_letter_queue": "lsiw-step-04-connector-events-dlq"
+			},
+			{
+				"queue": "lsiw-step-04-connector-events-dlq",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5,
+				"max_retries": 3
+			}
+		]
+	}
+	,
+	// Workflows (step 14): the generate_sales_report durable job.
+	// The class is SalesReportWorkflow (src/report-workflow.ts),
+	// bound as SALES_REPORT_WORKFLOW so the tools can start runs,
+	// read their status and send the approval event. No id to
+	// paste and nothing to create first — deploying registers the
+	// Workflow. The step number in the name keeps later steps'
+	// runs separate from this step's.
+	"workflows": [
+		{
+			"name": "lsiw-step-04-connector-sales-report",
+			"binding": "SALES_REPORT_WORKFLOW",
+			"class_name": "SalesReportWorkflow"
+		}
+	],
+	// Environments: top-level config IS production
+	// (lsiw-step-04-connector). Staging is a separate Worker with its
+	// OWN D1/KV/Hyperdrive/queues/workflow — no tenant data or
+	// settings shared between environments. Deploy staging with
+	// `npm run deploy:staging`, production with `npm run deploy`.
+	// Secrets are per environment: `wrangler secret put NAME
+	// --env staging` sets the staging value only.
+	"env": {
+		"staging": {
+			"name": "lsiw-step-04-connector-staging",
+			"vars": {
+				"BETTER_AUTH_URL": "https://todo-step-04-staging-public-base-url.invalid",
+				"BILLING_SHOW_UPGRADE_LINK": "true"
+			},
+			"hyperdrive": [
+				{ "binding": "HYPERDRIVE_AP", "id": "TODO-staging-hyperdrive-ap-id" }
+			],
+			"kv_namespaces": [
+				{ "binding": "SETTINGS_KV", "id": "TODO-staging-kv-id" }
+			],
+			"ai": { "binding": "AI" },
+			"d1_databases": [
+				{
+					"binding": "AUTH_DB",
+					"database_name": "lsiw-step-04-connector-staging-auth",
+					"database_id": "TODO-staging-d1-id",
+					"migrations_dir": "migrations"
+				}
+			],
+			"durable_objects": {
+				"bindings": [{ "name": "USER_STATE", "class_name": "UserState" }, { "name": "USAGE_COUNTER", "class_name": "UsageCounter" }]
+			},
+			"queues": {
+				"producers": [
+					{ "binding": "ORDER_IMPORTS_QUEUE", "queue": "lsiw-step-04-connector-staging-order-imports" },
+					{ "binding": "EVENTS_QUEUE", "queue": "lsiw-step-04-connector-staging-events" }
+				],
+				"consumers": [
+					{ "queue": "lsiw-step-04-connector-staging-order-imports", "max_batch_size": 10, "max_batch_timeout": 5, "max_retries": 3, "dead_letter_queue": "lsiw-step-04-connector-staging-order-imports-dlq" },
+					{ "queue": "lsiw-step-04-connector-staging-order-imports-dlq", "max_batch_size": 10, "max_batch_timeout": 5, "max_retries": 3 },
+					{ "queue": "lsiw-step-04-connector-staging-events", "max_batch_size": 10, "max_batch_timeout": 5, "max_retries": 3, "dead_letter_queue": "lsiw-step-04-connector-staging-events-dlq" },
+					{ "queue": "lsiw-step-04-connector-staging-events-dlq", "max_batch_size": 10, "max_batch_timeout": 5, "max_retries": 3 }
+				]
+			},
+			"workflows": [
+				{ "name": "lsiw-step-04-connector-staging-sales-report", "binding": "SALES_REPORT_WORKFLOW", "class_name": "SalesReportWorkflow" }
+			]
+		}
+	}
+}
