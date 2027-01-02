@@ -251,7 +251,7 @@ export { UsageCounter } from "./usage-counter";
  *
  * - Step 12 adds background work (Queues): bulk_import_orders
  *   validates a CSV header, records the import in Neon, queues the
- *   rows in batches of 50 on lsiw-step-03-connector-order-imports and
+ *   rows in batches of 50 on lsiw-step-04-connector-order-imports and
  *   answers at once with the import id; get_import_status reports
  *   rows done/failed with reasons. The same Worker's queue()
  *   consumer writes each batch idempotently (import id + row number)
@@ -1550,7 +1550,7 @@ const WIDGETS = [
 ] as const;
 
 function createServer(identity: Identity): McpServer {
-	const server = new McpServer({ name: "lsiw-step-03-connector", version: "1.0.0" });
+	const server = new McpServer({ name: "lsiw-step-04-connector", version: "1.0.0" });
 
 	// Step 16: one wrapper around every tool registration, so no
 	// tool can forget the guards: (1) the per-tool scope check
@@ -2610,7 +2610,7 @@ function createServer(identity: Identity): McpServer {
 			if (!queue) {
 				return toolError(
 					"The order-imports queue is not configured on this server yet (the ORDER_IMPORTS_QUEUE binding is missing). " +
-						"Create the lsiw-step-03-connector-order-imports queue and its dead-letter queue, bind them in wrangler.jsonc, redeploy, then try again.",
+						"Create the lsiw-step-04-connector-order-imports queue and its dead-letter queue, bind them in wrangler.jsonc, redeploy, then try again.",
 				);
 			}
 			let rows;
@@ -3820,7 +3820,7 @@ const handler = createMcpHandler((options) => {
 	if (!extra?.identity) {
 		// Unreachable in practice: /mcp is only ever called through
 		// requireMcpAuth below. Fail closed with an empty server.
-		return new McpServer({ name: "lsiw-step-03-connector", version: "1.0.0" });
+		return new McpServer({ name: "lsiw-step-04-connector", version: "1.0.0" });
 	}
 	// Machine tokens get exactly the four read-only AP tools. User tokens keep the existing server.
 	if (extra.identity.role === "machine" && extra.apDb) {
@@ -3842,7 +3842,7 @@ export function createWorkerHandlers(deps: WorkerDeps = {}) {
 	return {
 	/**
 	 * Step 12 queue consumer: the same Worker that serves /mcp also
-	 * consumes lsiw-step-03-connector-order-imports (and its dead-letter
+	 * consumes lsiw-step-04-connector-order-imports (and its dead-letter
 	 * queue). Each message is validated against the message schema,
 	 * routed to the envelope company's database tier, and processed
 	 * idempotently; per-message ack/retry keeps one bad message from

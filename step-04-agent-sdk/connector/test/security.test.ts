@@ -30,8 +30,8 @@ const ORG_B = "org-demo-b";
 
 describe("token audience / issuer / expiry", () => {
 	const check = {
-		issuer: "https://lsiw-step-03-connector.test",
-		audience: "https://lsiw-step-03-connector.test/mcp",
+		issuer: "https://lsiw-step-04-connector.test",
+		audience: "https://lsiw-step-04-connector.test/mcp",
 		nowSeconds: 1_800_000_000,
 	};
 	it("accepts a token issued for this server", () => {

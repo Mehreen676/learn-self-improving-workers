@@ -1,6 +1,6 @@
 import { bindings, defineConfig, exports, triggers } from "cf/config";
 
-// Production Worker for Step 03. Staging is deferred, so only the production configuration is here.
+// Production Worker for Step 04. Staging is deferred, so only the production configuration is here.
 // Durable Objects and the Workflow stay as env bindings (approved decision), and their classes are
 // exported below. D1 migrations (migrations_dir) stay in wrangler.jsonc, which the D1 migration
 // commands read, because this config schema has no migrations_dir field.
@@ -23,56 +23,52 @@ export default defineConfig({
     },
     triggers: [
       triggers.queue({
-        deadLetterQueue: "lsiw-step-03-connector-order-imports-dlq",
+        deadLetterQueue: "lsiw-step-04-connector-order-imports-dlq",
         maxBatchSize: 10,
         maxBatchTimeout: 5,
         maxRetries: 3,
-        name: "lsiw-step-03-connector-order-imports",
+        name: "lsiw-step-04-connector-order-imports",
       }),
       triggers.queue({
         maxBatchSize: 10,
         maxBatchTimeout: 5,
         maxRetries: 3,
-        name: "lsiw-step-03-connector-order-imports-dlq",
+        name: "lsiw-step-04-connector-order-imports-dlq",
       }),
       triggers.queue({
-        deadLetterQueue: "lsiw-step-03-connector-events-dlq",
+        deadLetterQueue: "lsiw-step-04-connector-events-dlq",
         maxBatchSize: 10,
         maxBatchTimeout: 5,
         maxRetries: 3,
-        name: "lsiw-step-03-connector-events",
+        name: "lsiw-step-04-connector-events",
       }),
       triggers.queue({
         maxBatchSize: 10,
         maxBatchTimeout: 5,
         maxRetries: 3,
-        name: "lsiw-step-03-connector-events-dlq",
+        name: "lsiw-step-04-connector-events-dlq",
       }),
     ],
     env: {
       BETTER_AUTH_URL: bindings.text("https://todo-step-04-public-base-url.invalid"),
       BILLING_SHOW_UPGRADE_LINK: bindings.text("true"),
+      // with `npx cf` or Wrangler, apply the migrations, then replace name and id.
       AUTH_DB: bindings.d1({
-        name: "lsiw-step-03-connector-auth",
-        id: "e163d9f5-c678-4218-bef5-066f795e5280",
+        name: "lsiw-step-04-connector-auth",
+        id: "093935a8-9767-4af9-9329-c3119d6d71b1",
       }),
-      HYPERDRIVE: bindings.hyperdrive({
-        id: "e48d78b297c048bba7f69e9b91e351b4",
-      }),
-      HYPERDRIVE_DEDICATED: bindings.hyperdrive({
-        id: "4f0fc41daf5541cab86eb383ef93419a",
-      }),
+      // step-04 branch as stockroom_app (the learner runs the command), then replace this id.
       HYPERDRIVE_AP: bindings.hyperdrive({
-        id: "fec76de1c84e4a319f56727871983b0f",
+        id: "0a90e96e68de426cbcb368451365ec7b",
       }),
       SETTINGS_KV: bindings.kv({
-        id: "7b314a0d779a4ffc95430d047cbf27b7",
+        id: "ee68d965175e4378b0dedbbd7f61a1bb",
       }),
       ORDER_IMPORTS_QUEUE: bindings.queue({
-        name: "lsiw-step-03-connector-order-imports",
+        name: "lsiw-step-04-connector-order-imports",
       }),
       EVENTS_QUEUE: bindings.queue({
-        name: "lsiw-step-03-connector-events",
+        name: "lsiw-step-04-connector-events",
       }),
       USER_STATE: bindings.durableObject({
         worker: "lsiw-step-04-connector",
@@ -83,7 +79,7 @@ export default defineConfig({
         exportName: "UsageCounter",
       }),
       SALES_REPORT_WORKFLOW: bindings.workflow({
-        name: "lsiw-step-03-connector-sales-report",
+        name: "lsiw-step-04-connector-sales-report",
         worker: "lsiw-step-04-connector",
         exportName: "SalesReportWorkflow",
       }),
@@ -97,7 +93,7 @@ export default defineConfig({
         storage: "sqlite",
       }),
       SalesReportWorkflow: exports.workflow({
-        name: "lsiw-step-03-connector-sales-report",
+        name: "lsiw-step-04-connector-sales-report",
       }),
     },
   },

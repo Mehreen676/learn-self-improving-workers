@@ -32,6 +32,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { checkWorkerUrl } from "./deploy-guard";
 
 export interface EvalCase {
 	id: number;
@@ -297,6 +298,12 @@ async function main(): Promise<number> {
 	const apiKey = process.env.ANTHROPIC_API_KEY!;
 	const mcpUrl = process.env.EVAL_MCP_URL!;
 	const mcpToken = process.env.EVAL_MCP_TOKEN!;
+	// The token is sent to this URL, so a URL that names a Step 03 resource is refused before any request.
+	const refusal = checkWorkerUrl(mcpUrl);
+	if (refusal) {
+		console.error(`Evals NOT run: ${refusal}. Point EVAL_MCP_URL at the Step 04 Worker.`);
+		return 1;
+	}
 
 	let evals: EvalCase[];
 	try {

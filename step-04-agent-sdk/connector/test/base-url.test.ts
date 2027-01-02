@@ -10,7 +10,7 @@ describe("the public base URL is validated at runtime", () => {
 
 	it("refuses a value that is not an absolute http or https URL", () => {
 		expect(() => assertServableBaseUrl("not a url")).toThrow(/absolute http or https/);
-		expect(() => assertServableBaseUrl("ftp://lsiw-step-03-connector.test")).toThrow(/http or https/);
+		expect(() => assertServableBaseUrl("ftp://lsiw-step-04-connector.test")).toThrow(/http or https/);
 	});
 
 	it("refuses the Step 03 placeholder, for production and staging", () => {
@@ -19,7 +19,7 @@ describe("the public base URL is validated at runtime", () => {
 	});
 
 	it("accepts a real absolute URL and removes a trailing slash", () => {
-		expect(assertServableBaseUrl("https://lsiw-step-03-connector.test/")).toBe("https://lsiw-step-03-connector.test");
+		expect(assertServableBaseUrl("https://lsiw-step-04-connector.test/")).toBe("https://lsiw-step-04-connector.test");
 	});
 
 	it("accepts a local development URL", () => {

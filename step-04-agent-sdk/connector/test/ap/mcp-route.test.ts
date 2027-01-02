@@ -17,7 +17,7 @@ import { createWorkerHandlers } from "../../src/index";
 
 vi.setConfig({ testTimeout: 60_000 });
 
-const BASE = "https://lsiw-step-03-connector.test";
+const BASE = "https://lsiw-step-04-connector.test";
 const MCP = `${BASE}/mcp`;
 const ORG_A = "org-route-a";
 const ORG_B = "org-route-b";

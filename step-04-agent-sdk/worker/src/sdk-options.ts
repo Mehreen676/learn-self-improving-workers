@@ -1,10 +1,12 @@
 import { BUILTIN_TOOL_NAMES, type CanUseTool, type McpSdkServerConfigWithInstance, type Options } from "@anthropic-ai/claude-agent-sdk";
-import { ALLOWED_TOOL_IDS, CONNECTOR_SERVER_NAME, PROPOSE_SERVER_NAME } from "./gate.ts";
+import { CONNECTOR_SERVER_NAME, PROPOSE_SERVER_NAME } from "./gate.ts";
 
-// The options for the Agent SDK. Built-in tools are removed from the model's context (disallowedTools),
-// the four connector tools and the proposal tool are auto-allowed (allowedTools), and every other call
-// goes through canUseTool, which denies it. Whether the SDK also needs a `tools` restriction is not
-// documented, so this step does not rely on one (see NOTES.md).
+// The options for the Agent SDK. Three settings keep every tool call behind canUseTool (the gate):
+// - `allowedTools` is empty. A tool in this list runs without asking canUseTool, so the five worker
+//   tools are not listed here. Documented: canUseTool is called for each tool no earlier rule decided.
+// - `tools: []` and `disallowedTools` remove every built-in tool from the model's context.
+// - `settingSources: []` loads no user, project or local settings. Those files can add hooks and allow
+//   rules, which would run tools without the gate. Documented: all sources load by default.
 
 export interface SdkOptionsInput {
   connectorUrl: string;
@@ -14,12 +16,16 @@ export interface SdkOptionsInput {
   canUseTool: CanUseTool;
   maxTurns: number;
   maxBudgetUsd: number;
+  // The session to continue after a person's decision (the session id from an earlier run).
+  resume?: string;
 }
 
 export function buildSdkOptions(input: SdkOptionsInput): Options {
   return {
+    tools: [],
     disallowedTools: [...BUILTIN_TOOL_NAMES],
-    allowedTools: [...ALLOWED_TOOL_IDS],
+    allowedTools: [],
+    settingSources: [],
     mcpServers: {
       [CONNECTOR_SERVER_NAME]: {
         type: "http",
@@ -32,5 +38,6 @@ export function buildSdkOptions(input: SdkOptionsInput): Options {
     maxTurns: input.maxTurns,
     maxBudgetUsd: input.maxBudgetUsd,
     permissionMode: "default",
+    ...(input.resume !== undefined ? { resume: input.resume } : {}),
   };
 }

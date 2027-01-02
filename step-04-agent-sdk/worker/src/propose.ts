@@ -23,8 +23,10 @@ export function proposeReadyToPay(path: string, input: ProposeInput): ProposalRo
   if (!isFullMatch(input.status)) throw new ProposalRefused("only a full match can be proposed for payment");
   if (input.invoice_no.trim() === "") throw new ProposalRefused("the invoice number is empty");
   const state = readApprovals(path);
-  if (state.proposals.some((p) => p.run_id === input.run_id && p.invoice_no === input.invoice_no)) {
-    throw new ProposalRefused("this invoice already has a proposal in this run");
+  // One proposal per company and invoice, across all runs: a retry or a new run cannot ask again,
+  // whether the earlier proposal is pending, approved or rejected.
+  if (state.proposals.some((p) => p.company === input.company && p.invoice_no === input.invoice_no)) {
+    throw new ProposalRefused("this invoice already has a proposal for this company (pending or decided); it cannot be proposed again");
   }
   const row: ProposalRow = {
     proposal_id: `${input.run_id}/${input.invoice_no}`,

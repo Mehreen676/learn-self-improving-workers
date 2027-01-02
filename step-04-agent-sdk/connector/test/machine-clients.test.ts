@@ -17,7 +17,7 @@ const ADMIN_A = "u-admin-a";
 const MEMBER_A = "u-member-a";
 const DEMOTED_A = "u-demoted-a";
 const ADMIN_B = "u-admin-b";
-const BASE = "https://lsiw-step-03-connector.test";
+const BASE = "https://lsiw-step-04-connector.test";
 
 async function seed(): Promise<void> {
 	const statements = migrationSql.split("--> statement-breakpoint").map((s) => s.trim()).filter(Boolean);

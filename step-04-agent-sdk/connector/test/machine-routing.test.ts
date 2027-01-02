@@ -14,7 +14,7 @@ import auditMigrationSql from "../migrations/0002_machine_client_audit.sql?raw";
 import { createAuth } from "../src/auth";
 import { handleMachineClientAdmin } from "../src/machine-clients";
 
-const BASE = "https://lsiw-step-03-connector.test";
+const BASE = "https://lsiw-step-04-connector.test";
 const SECRET = (env as unknown as { BETTER_AUTH_SECRET: string }).BETTER_AUTH_SECRET;
 
 async function seed(): Promise<void> {

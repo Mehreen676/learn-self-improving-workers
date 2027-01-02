@@ -102,6 +102,15 @@ export function recordDecision(path: string, decision: DecisionRow): void {
   appendRow(path, "decision", { proposal_id: decision.proposal_id, decision: decision.decision, decided_by: decision.decided_by, recorded_at: decision.recorded_at });
 }
 
+// The proposals a person rejected, for one company. The runner and the propose prompt both use this lookup.
+export function rejectedProposalsFor(path: string, company: string): Array<{ invoice_no: string; proposal_id: string }> {
+  const state = readApprovals(path);
+  const rejectedIds = new Set(state.decisions.filter((d) => d.decision === "rejected").map((d) => d.proposal_id));
+  return state.proposals
+    .filter((p) => p.company === company && rejectedIds.has(p.proposal_id))
+    .map((p) => ({ invoice_no: p.invoice_no, proposal_id: p.proposal_id }));
+}
+
 export function pendingProposals(state: ApprovalsState): ProposalRow[] {
   const decided = new Set(state.decisions.map((d) => d.proposal_id));
   return state.proposals.filter((p) => !decided.has(p.proposal_id));

@@ -26,15 +26,29 @@ test("every built-in SDK tool is removed from the model's context", () => {
   for (const name of BUILTIN_TOOL_NAMES) assert.ok(options.disallowedTools?.includes(name), `${name} is disallowed`);
 });
 
-test("the auto-allowed tools are exactly the four connector tools and the proposal tool", () => {
+test("no tool is auto-allowed, so every worker tool call reaches the permission callback", () => {
   const options = build();
-  assert.deepEqual([...(options.allowedTools ?? [])].sort(), [...ALLOWED_TOOL_IDS].sort());
-  assert.equal(options.allowedTools?.length, 5);
+  assert.deepEqual(options.allowedTools, [], "allowedTools is empty");
+  for (const id of ALLOWED_TOOL_IDS) assert.ok(!((options.allowedTools ?? []) as string[]).includes(id), `${id} is not auto-allowed`);
 });
 
-test("no built-in tool appears in the allow list", () => {
+test("no built-in tool is in the model context: tools is empty and every built-in is disallowed", () => {
   const options = build();
-  for (const name of BUILTIN_TOOL_NAMES) assert.equal(options.allowedTools?.includes(name), false);
+  assert.deepEqual(options.tools, []);
+  assert.equal(options.allowedTools?.some((name) => (BUILTIN_TOOL_NAMES as readonly string[]).includes(name)), false);
+});
+
+test("no settings file is loaded, so no hook or allow rule from a file can run a tool without the gate", () => {
+  assert.deepEqual(build().settingSources, []);
+});
+
+test("a resume id is passed only when one is given", () => {
+  assert.equal("resume" in build(), false);
+  const resumed = buildSdkOptions({
+    connectorUrl: "https://connector.example.invalid/mcp", connectorToken: TOKEN, proposeServer: fakeProposeServer,
+    canUseTool, maxTurns: 20, maxBudgetUsd: 11, resume: "session-abc",
+  });
+  assert.equal(resumed.resume, "session-abc");
 });
 
 test("the connector is reached over HTTP with the company token only in its Authorization header", () => {

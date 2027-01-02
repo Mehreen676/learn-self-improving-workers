@@ -38,14 +38,21 @@ test("only the exact full-match status is eligible", () => {
 test("the same invoice cannot be proposed twice in one run", () => {
   const path = tempLog();
   proposeReadyToPay(path, base);
-  assert.throws(() => proposeReadyToPay(path, base), /already has a proposal in this run/);
+  assert.throws(() => proposeReadyToPay(path, base), /already has a proposal for this company/);
   assert.equal(readApprovals(path).proposals.length, 1);
 });
 
-test("the same invoice can be proposed in a different run", () => {
+test("the same invoice cannot be proposed again in a different run, even after a rejection", () => {
   const path = tempLog();
   proposeReadyToPay(path, base);
-  proposeReadyToPay(path, { ...base, run_id: "run-2" });
+  assert.throws(() => proposeReadyToPay(path, { ...base, run_id: "run-2" }), /cannot be proposed again/);
+  assert.equal(readApprovals(path).proposals.length, 1);
+});
+
+test("the same invoice number for another company is a different invoice", () => {
+  const path = tempLog();
+  proposeReadyToPay(path, base);
+  proposeReadyToPay(path, { ...base, company: "lahore-traders", run_id: "run-2" });
   assert.equal(readApprovals(path).proposals.length, 2);
 });
 

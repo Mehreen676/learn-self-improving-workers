@@ -17,7 +17,7 @@ import { handleMachineClientAdmin } from "../src/machine-clients";
 
 const ORG = "org-lib-token";
 const ADMIN = "u-lib-admin";
-const BASE = "https://lsiw-step-03-connector.test";
+const BASE = "https://lsiw-step-04-connector.test";
 
 async function seed(): Promise<void> {
 	const statements = migrationSql.split("--> statement-breakpoint").map((s) => s.trim()).filter(Boolean);

@@ -23,7 +23,7 @@ function refusal(message: string) {
 }
 
 export function createApMcpServer(args: { identity: ApMachineIdentity; apDb: ApDb }): McpServer {
-	const server = new McpServer({ name: "lsiw-step-03-connector", version: "1.0.0" });
+	const server = new McpServer({ name: "lsiw-step-04-connector", version: "1.0.0" });
 	const ctx = { orgId: args.identity.orgId, clientId: args.identity.clientId };
 
 	server.registerTool(
