@@ -1,0 +1,16 @@
+[
+  { "po_id": "PO-LT-001", "supplier_id": "S-201", "date": "2026-11-02", "lines": [ { "item": "RICE-25KG", "qty": 60, "unit_price": 3100 } ] },
+  { "po_id": "PO-LT-002", "supplier_id": "S-202", "date": "2026-11-03", "lines": [ { "item": "SUGAR-50KG", "qty": 40, "unit_price": 6800 } ] },
+  { "po_id": "PO-LT-003", "supplier_id": "S-203", "date": "2026-11-04", "lines": [ { "item": "CARTON-L", "qty": 400, "unit_price": 60 } ] },
+  { "po_id": "PO-LT-004", "supplier_id": "S-201", "date": "2026-11-05", "lines": [ { "item": "RICE-25KG", "qty": 50, "unit_price": 3100 } ] },
+  { "po_id": "PO-LT-005", "supplier_id": "S-202", "date": "2026-11-06", "lines": [ { "item": "SUGAR-50KG", "qty": 30, "unit_price": 6800 } ] },
+  { "po_id": "PO-LT-006", "supplier_id": "S-203", "date": "2026-11-09", "lines": [ { "item": "CARTON-L", "qty": 250, "unit_price": 60 } ] },
+  { "po_id": "PO-LT-007", "supplier_id": "S-201", "date": "2026-11-10", "lines": [ { "item": "RICE-25KG", "qty": 70, "unit_price": 3100 } ] },
+  { "po_id": "PO-LT-008", "supplier_id": "S-202", "date": "2026-11-11", "lines": [ { "item": "SUGAR-50KG", "qty": 50, "unit_price": 6800 } ] },
+  { "po_id": "PO-LT-009", "supplier_id": "S-203", "date": "2026-11-12", "lines": [ { "item": "CARTON-L", "qty": 300, "unit_price": 60 } ] },
+  { "po_id": "PO-LT-010", "supplier_id": "S-201", "date": "2026-11-13", "lines": [ { "item": "RICE-25KG", "qty": 40, "unit_price": 3100 } ] },
+  { "po_id": "PO-LT-011", "supplier_id": "S-202", "date": "2026-11-16", "lines": [ { "item": "SUGAR-50KG", "qty": 20, "unit_price": 6800 } ] },
+  { "po_id": "PO-LT-012", "supplier_id": "S-203", "date": "2026-11-17", "lines": [ { "item": "CARTON-L", "qty": 200, "unit_price": 60 } ] },
+  { "po_id": "PO-LT-013", "supplier_id": "S-201", "date": "2026-11-18", "lines": [ { "item": "RICE-25KG", "qty": 30, "unit_price": 3100 } ] },
+  { "po_id": "PO-LT-014", "supplier_id": "S-202", "date": "2026-11-19", "lines": [ { "item": "SUGAR-50KG", "qty": 10, "unit_price": 6800 } ] }
+]

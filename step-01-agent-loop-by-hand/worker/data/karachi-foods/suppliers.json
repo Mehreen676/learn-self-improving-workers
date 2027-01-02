@@ -1,0 +1,5 @@
+[
+  { "supplier_id": "S-101", "name": "Indus Flour Mills", "city": "Karachi" },
+  { "supplier_id": "S-102", "name": "Sindh Edible Oils", "city": "Hyderabad" },
+  { "supplier_id": "S-103", "name": "Bolan Packaging Co", "city": "Quetta" }
+]
